@@ -9,7 +9,6 @@ const VOUCHER_STEPS=(ma,code,codeNote,imgs,kq)=>[
  {t:'Ấn <b>Kiểm tra</b>, thấy báo áp dụng được thì ấn <b>Áp dụng</b>'},
  {t:'Đối chiếu dòng <b>Tổng CK</b> trước khi chuyển thanh toán',i:kq}];
 const MUANGAY=kq=>[{h:'Thao tác trên hệ thống',s:VOUCHER_STEPS('CTKM_MUANGAY_T1_2027','MUANGAY27','',['v3'],kq)}];
-const NOVIP='Khách thuộc nhóm VIP (xem CT12)';
 const ALONE='Không cộng với CTKM khác. Mỗi bill lấy một mức cao nhất, tính cả loyalty.';
 const P=[
 {id:'ct1',no:1,g:'ngay',n:'Khách Mới miền Bắc, website',amt:'50K',per:'mỗi bill',who:['moi'],at:['mb','web','so'],win:[['2027-01-01','2027-02-28']],
@@ -18,7 +17,7 @@ const P=[
  gi:'Tất cả nhóm hàng. Đơn bán ngay, hàng có sẵn, giá trị trên 100.000đ.',
  dau:'Cửa hàng miền Bắc và toàn bộ đơn Socom, kể cả giao toàn quốc.',
  muc:'50.000đ mỗi bill.',gh:'1 bill mỗi khách mỗi ngày. Chỉ dùng một trong hai chương trình CT1 và CT2.',
- no_:[NOVIP,'Đơn đặt trước'],cong:ALONE,vd:[['Mua lần đầu tại Hà Nội, 2 chỉ','50.000đ']],hd:MUANGAY(['r1'])},
+ no_:['Đơn đặt trước'],cong:ALONE,vd:[['Mua lần đầu tại Hà Nội, 2 chỉ','50.000đ']],hd:MUANGAY(['r1'])},
 {id:'ct2',no:2,g:'ngay',n:'Khách Mới TP.HCM',amt:'50K',per:'mỗi bill hoặc mỗi chỉ',who:['moi'],at:['mn'],win:[['2027-01-01','2027-02-28']],
  sum:'Có 0 hoặc 1 bill, lấy mức cao hơn trong hai mức',
  ai:'Khách có 0 hoặc 1 bill trên toàn hệ thống, tính từ 01/01/2026 đến ngày mua.',
@@ -26,7 +25,7 @@ const P=[
  dau:'Cửa hàng miền Nam.',
  muc:'Lấy mức cao hơn: 50.000đ mỗi bill (tất cả nhóm hàng) hoặc 50.000đ mỗi chỉ (vàng tích luỹ, KGBG), không giới hạn số chỉ.',
  gh:'1 bill mỗi khách mỗi ngày. Chỉ dùng một trong hai chương trình CT1 và CT2.',
- no_:[NOVIP,'Đơn đặt trước'],cong:ALONE,
+ no_:['Đơn đặt trước'],cong:ALONE,
  warn:'Bill có cả vàng tích luỹ và trang sức chỉ lấy một mức cao hơn, không cộng thêm 50K/bill.',
  vd:[['Mua 3 chỉ','150.000đ'],['Mua 0,5 chỉ hoặc mua trang sức','50.000đ']],hd:MUANGAY(['r2'])},
 {id:'ct3',no:3,g:'ngay',n:'Khách Quen mua ngay',amt:'50K',per:'mỗi chỉ',who:['quen'],at:['mb','mn','so'],win:[['2027-01-01','2027-02-28']],
@@ -35,17 +34,17 @@ const P=[
  gi:'Vàng tích luỹ và KGBG, từ 0,1 chỉ. Đơn bán ngay hoặc đặt trước.',
  dau:'Tất cả cửa hàng và kênh Socom.',
  muc:'50.000đ mỗi chỉ, tức 5.000đ cho 0,1 chỉ. Không giới hạn số chỉ.',gh:'1 bill mỗi khách mỗi ngày.',
- no_:[NOVIP,'Trang sức'],cong:ALONE,vd:[['Có 3 bill, mua 0,5 chỉ','25.000đ'],['Có 3 bill, mua 5 chỉ','250.000đ']],hd:MUANGAY(['r3'])},
+ no_:['Trang sức'],cong:ALONE,vd:[['Có 3 bill, mua 0,5 chỉ','25.000đ'],['Có 3 bill, mua 5 chỉ','250.000đ']],hd:MUANGAY(['r3'])},
 {id:'ct4',no:4,g:'ngay',n:'Khách Thân mua ngay',amt:'100K',per:'mỗi chỉ',who:['than'],at:['mb','mn','so'],win:[['2027-01-01','2027-02-28']],
  sum:'Có từ 5 bill, mua vàng tích luỹ hoặc KGBG',
  ai:'Khách có từ 5 bill trên toàn hệ thống, tính từ 01/01/2026 đến ngày mua.',
  gi:'Vàng tích luỹ và KGBG, từ 0,1 chỉ. Đơn bán ngay hoặc đặt trước.',
  dau:'Tất cả cửa hàng và kênh Socom.',
  muc:'100.000đ mỗi chỉ, tức 10.000đ cho 0,1 chỉ. Không giới hạn số chỉ.',gh:'1 bill mỗi khách mỗi ngày.',
- no_:[NOVIP,'Trang sức'],cong:ALONE,vd:[['Có 6 bill, mua 3 chỉ','300.000đ']],hd:MUANGAY(['r4'])},
+ no_:['Trang sức'],cong:ALONE,vd:[['Có 6 bill, mua 3 chỉ','300.000đ']],hd:MUANGAY(['r4'])},
 {id:'ct5',no:5,g:'pre',n:'Pre-order Tết Thần Tài',amt:'100K',per:'mỗi bill',who:['all'],at:['mb','mn','web','so'],win:[['2026-12-31','2027-01-18'],['2027-02-06','2027-02-10']],
  sum:'Chỉ áp dụng cho đơn cọc các mẫu Tết Thần Tài',
- ai:'Mọi khách.',gi:'Đơn cọc các sản phẩm trong danh sách pre-order Tết Thần Tài 2027.',
+ ai:'Mọi khách. Từ 08/01, khách VIP dùng CT12 (150.000đ) thay cho CT5.',gi:'Đơn cọc các sản phẩm trong danh sách pre-order Tết Thần Tài 2027.',
  dau:'31/12–18/01: cửa hàng, website và Socom. 06–10/02: chỉ mở trên website, cửa hàng khoá.',
  muc:'100.000đ mỗi bill, đặt 1 chỉ hay 5 chỉ đều như nhau. Giữ giá lúc khách trả tiền.',gh:'Không giới hạn số lần.',
  han:'Mỗi mẫu mở theo đợt riêng, xem mục Pre-order.',
@@ -86,22 +85,26 @@ const P=[
  sum:'Tặng khi khách nhận hàng pre-order Tết Thần Tài',
  ai:'Khách pre-order Tết Thần Tài, tặng khi trả hàng. Khách nhận hàng ở đâu thì nhận lì xì ở đó.',
  gi:'<b>Pack đặc biệt:</b> đủ bộ (Vô Sự 5 món, Tứ Phương 4 món), hoặc khách Thân có hoá đơn trên 5 triệu.<br><b>Pack thường:</b> các bill lẻ còn lại.',
- dau:'Toàn hệ thống cửa hàng, website.',muc:'1 pack mỗi đơn pre-order, giá 0đ.',gh:'Dừng khi hết quà.',no_:[],
- cong:'Cộng được với CT5 và hộp đựng (CT11).',vd:[['Khách Mới đặt một món','pack thường']],
+ dau:'Toàn hệ thống cửa hàng, website.',muc:'Mỗi bill nhận 1 pack, giá 0đ.',gh:'Dừng khi hết quà.',no_:[],
+ cong:'Cộng được với CT5, CT12 và hộp đựng (CT11).',vd:[['Khách Mới đặt một món','pack thường']],
  hd:[{h:'Xuất quà',s:[{t:'Trả hàng pre-order cho khách'},{t:'Tạo đơn bán mới với sản phẩm lì xì, giá 0đ'},{t:'Ghi mã đơn trả hàng vào phần ghi chú'}]}]},
 {id:'ct11',no:11,g:'qua',n:'Hộp đựng bộ tứ tượng',amt:'Hộp',per:'mỗi bộ đủ 4 món',who:['all'],at:['mb','mn','web'],win:[['2027-01-08','']],
  sum:'Đủ 4 món Tứ Phương Tụ Lộc trong một đơn',
  ai:'Mọi khách.',gi:'Đủ bốn món Tứ Phương Tụ Lộc trong một đơn: Thanh Long, Bạch Hổ, Chu Tước, Huyền Vũ. Áp dụng cho đơn đặt trước.',
  sku:[['Hộp đựng bộ tứ tượng','BBH8K0KKD0-612030']],dau:'Toàn hệ thống cửa hàng, website.',muc:'1 hộp mỗi bộ, giá 0đ.',gh:'Dừng khi hết quà.',
- han:'Từ 08/01/2027 đến khi có thông báo mới.',no_:['Tứ Phương Tụ Lộc KGB Collection'],cong:'Cộng được với CT5 và pack lì xì (CT10).',
+ han:'Từ 08/01/2027 đến khi có thông báo mới.',no_:['Tứ Phương Tụ Lộc KGB Collection'],cong:'Cộng được với CT5, CT12 và pack lì xì (CT10).',
  vd:[['Đặt đủ Thanh Long, Bạch Hổ, Chu Tước, Huyền Vũ','thêm 1 hộp']],
  hd:[{h:'Xuất quà',s:[{t:'Trả hàng pre-order cho khách'},{t:'Tạo đơn bán mới với sản phẩm quà, giá 0đ',copy:[['Mã hộp','BBH8K0KKD0-612030']]},{t:'Ghi mã đơn trả hàng vào phần ghi chú'}]}]},
-{id:'ct12',no:12,g:'voucher',n:'Voucher khách VIP',amt:'150K',per:'mỗi bill',who:['vip'],at:['mb','mn','web','so'],win:[['2026-12-31','2027-01-18']],
- sum:'Khách VIP mua đủ bộ 5 mini charm Vô Sự',
- ai:'Khách trong danh sách VIP, đã nhận mã riêng qua Zalo ZNS.',gi:'Đủ bộ 5 mini charm Vô Sự: mua theo bộ (B5MCVS) hoặc đủ 5 mã lẻ dưới đây.',
- sku:[['Bộ 5 mini charm','B5MCVS'],['Khang Ninh','BTCHV10KD0-612002'],['Bảo Bối','BTCHV10KD0-612003'],['Duyên Viên','BTCHV10KD0-612004'],['Hưng Nghiệp','BTCHV10KD0-612005'],['Gia An','BTCHV10KD0-612006-001']],
- dau:'Tất cả cửa hàng, website và Socom.',muc:'150.000đ mỗi bill.',gh:'Mã riêng từng khách, dùng được nhiều lần trong kỳ.',no_:['Bill không đủ 5 mẫu'],cong:ALONE,
- warn:'Khách VIP không được hưởng CT1 đến CT4.',pend:'Thao tác nhập mã VIP chưa có hướng dẫn riêng.',vd:[['Mua đủ 5 mini charm Vô Sự','150.000đ']]}];
+{id:'ct12',no:12,g:'pre',n:'Tết Thần Tài cho khách VIP',amt:'150K',per:'mỗi bill',who:['vip'],at:['mb','mn','web','so'],win:[['2027-01-08','2027-02-28']],
+ sum:'Khách VIP pre-order hoặc mua trực tiếp mẫu Tết Thần Tài',
+ ai:'Khách trong danh sách VIP.',gi:'Đơn pre-order và đơn mua trực tiếp các sản phẩm trong Bộ sưu tập Tết Thần Tài 2027.',
+ dau:'Tất cả cửa hàng, website và Socom. Pre-order 06–10/02 chỉ mở trên website.',muc:'150.000đ mỗi bill. Giữ giá lúc khách trả tiền.',gh:'Không giới hạn số lần.',
+ han:'Pre-order: 08–18/01 và 06–10/02, theo từng đợt. Mua trực tiếp: đến hết 28/02/2027.',
+ no_:['Tứ Phương Tụ Lộc KGB Collection'],cong:'Thay cho mức mua ngay, không cộng với CTKM khác. Vẫn nhận thêm pack lì xì (CT10) và hộp đựng (CT11).',
+ warn:'Hàng khác của khách VIP vẫn hưởng mức Khách Mới, Quen, Thân theo số bill.',
+ pend:'Chưa có ảnh hướng dẫn riêng cho CT12. Mã CTKM là Tet VIP_2027.',
+ vd:[['Khách VIP pre-order từ 08/01','150.000đ'],['Khách VIP mua trực tiếp mẫu Tết có sẵn','150.000đ']],
+ hd:[{h:'Mã CTKM',s:[{t:'Dùng đúng mã dành cho khách VIP, không chọn Tet_2027',copy:[['Chọn CTKM','Tet VIP_2027']]},{t:'Đối chiếu dòng <b>Tổng CK</b> 150.000đ trước khi chuyển thanh toán'}]}]}];
 // Đợt pre-order
 const BST=[
 {id:'vs',n:'Ngũ Phúc Vô Sự',open:'2026-12-31',close:'2027-01-18',at:'Cửa hàng và website',hen:'Từ 10/01. Trang sức từ 24/01',ve:'10/01, 17/01, 24/01, 31/01',q:'Khi đợt đã quá 200 sản phẩm: hẹn khách 17/01'},
@@ -128,13 +131,14 @@ const SP=[
 ['tp','Tứ Phương Tụ Lộc, bộ 4 miếng','4 miếng 0,1 chỉ',[['Thanh Long','QTMVV49KD0-612007'],['Bạch Hổ','QTMVV49KD0-612008'],['Chu Tước','QTMVV49KD0-612006'],['Huyền Vũ','QTMVV49KD0-612009']],'2027-01-18','2027-01-18',''],
 ['tp','Charm 24K tứ tượng','Khoảng 0,3 chỉ, 4 mẫu',[['Thanh Long','24CHV49KD0-612003'],['Bạch Hổ','24CHV49KD0-612006'],['Chu Tước','24CHV49KD0-612004'],['Huyền Vũ','24CHV49KD0-612005']],'2027-01-23','2027-01-23','',1]];
 const NOPRE=[['Tứ Phương Tụ Lộc KGB Collection','Không giảm pre-order, không tặng hộp. Có sẵn hàng thì mua ngay vẫn được giảm.'],['Trang sức Thần Tài 24K','Hàng dự kiến về 02/02'],['Tượng 24K, nhẫn kim tiền 24K và 10K, set kim tiền 10K','Hàng dự kiến về 09/01']];
-const RULES=['Mỗi bill chỉ nhận <b>một mức giảm cao nhất</b> trong các CTKM, voucher hoặc loyalty. Pack lì xì và hộp đựng được tặng thêm.','Mua nhiều loại hàng thì <b>tách bill</b>: hàng pre-order lấy CT5, KGBG cá nhân hoá lấy CT6, còn lại theo nhóm khách.','Đếm bill <b>từ 01/01/2026</b> đến lúc khách mua, theo số điện thoại, gộp cả cửa hàng và online. Bill năm 2025 không tính.','Voucher không được áp vì có mức khác cao hơn thì <b>vẫn còn cho lần sau</b>, miễn còn hạn.','Huỷ đơn, hoàn tiền pre-order: theo quy định công ty. Đơn huỷ thì trừ lại bill, thu hồi quà và voucher.'];
+const RULES=['Mỗi bill chỉ nhận <b>một mức giảm cao nhất</b> trong các CTKM, voucher hoặc loyalty. Pack lì xì và hộp đựng được tặng thêm.','Mua nhiều loại hàng thì <b>tách bill</b>: hàng pre-order lấy CT5 (khách VIP lấy CT12 từ 08/01), KGBG cá nhân hoá lấy CT6, còn lại theo nhóm khách.','Đếm bill <b>từ 01/01/2026</b> đến lúc khách mua, theo số điện thoại, gộp cả cửa hàng và online. Bill năm 2025 không tính.','Voucher không được áp vì có mức khác cao hơn thì <b>vẫn còn cho lần sau</b>, miễn còn hạn.','Huỷ đơn, hoàn tiền pre-order: theo quy định công ty. Đơn huỷ thì trừ lại bill, thu hồi quà và voucher.'];
 const FAQ=[
 ['Làm sao biết khách là Mới, Quen hay Thân?','Nhập số điện thoại khách, hệ thống tự nhận nhóm theo số bill từ 01/01/2026: 0–1 bill là Mới, 2–4 bill là Quen, từ 5 bill là Thân.'],
 ['Khách vừa mua xong thì bao lâu lên nhóm mới?','Số bill cập nhật sau khi hoàn thành đơn, khoảng 10–15 phút.'],
 ['Khách mới mua bill 1, bill 2, bill 3 thì hưởng gì?','Bill 1 và bill 2 vẫn hưởng mức Khách Mới (CT1 hoặc CT2). Đến bill 3, khách đã có 2 bill nên chuyển sang Khách Quen (CT3). Đến bill 6, khách đã có 5 bill nên chuyển sang Khách Thân (CT4).'],
 ['Khách mua bill 1 online, bill 2 ra cửa hàng có nhận ra không?','Có. Online và cửa hàng dùng chung hệ thống, đếm bill theo số điện thoại.'],
-['Khách pre-order có được cộng mức Mới, Quen, Thân không?','Không. Đơn pre-order chỉ lấy 100.000đ của CT5, kèm pack lì xì khi nhận hàng.'],
+['Khách pre-order có được cộng mức Mới, Quen, Thân không?','Không. Đơn pre-order chỉ lấy 100.000đ của CT5, hoặc 150.000đ của CT12 nếu là khách VIP từ 08/01, kèm pack lì xì khi nhận hàng.'],
+['Khách VIP được hưởng gì?','Mẫu Tết Thần Tài: 150.000đ mỗi bill (CT12) từ 08/01, cả pre-order lẫn mua trực tiếp. Hàng khác: hưởng mức Khách Mới, Quen, Thân theo số bill như mọi khách.'],
 ['Khách có nhiều đơn pre-order thì được mấy voucher 50K?','1 voucher. Mỗi khách chỉ được 1 lần dù có nhiều đơn pre-order, dùng cho bill mua thêm từ 1.500.000đ.'],
 ['Pre-order trên website bao lâu nhận được hàng?','Khoảng 10–15 ngày từ khi đặt hàng thành công. Hà Nội và TP.HCM ra cửa hàng nhận, tỉnh khác giao tận nhà.'],
 ['Từ 19/01 đến 05/02 khách muốn mua mẫu Tết thì sao?','Các đợt pre-order đóng ngày 18/01, nên mẫu nào có sẵn hàng thì bán theo mức mua ngay của nhóm khách.']];

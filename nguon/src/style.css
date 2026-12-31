@@ -94,3 +94,5 @@ body{padding-bottom:0}.w{padding-inline:32px}#top .w{height:76px}.brand{font-siz
 @media(min-width:900px){#sd{display:none}}
 /* iPhone: chạm nhanh liên tiếp không phóng to trang, vẫn zoom được bằng hai ngón */
 html,body,a,button,label,input,summary,.nb,.num,.qq{touch-action:manipulation}button,.nb,.num,.tg,.ch{-webkit-user-select:none;user-select:none}.nb input{-webkit-user-select:text;user-select:text}button,a,label{-webkit-tap-highlight-color:transparent}.nb button:active{background:var(--champ)}
+.nb button{touch-action:none;-webkit-touch-callout:none}
+.mx .byb{background:#fff;border:1px solid var(--gold);color:var(--red)}.mx .byb small{margin:0;font-weight:600}
