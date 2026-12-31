@@ -51,8 +51,8 @@ function say(r,w,t,p){const q=Q.toLocaleString('vi-VN'),v=vnd(t.v);
  return`Dạ, anh/chị đặt cọc hôm nay được giảm ${v} mỗi đơn và giữ giá lúc thanh toán. Khi nhận hàng có thêm lì xì ạ.`}
 function vouchers(v,r){ // so voucher khách đang cầm với mức hiện tại
  const d=S.date,l=[];if(S.k!=='on'&&d>='2027-01-10'&&d<='2027-02-28')l.push(['ct7',5e4,'Mã PRE50, bill từ 1.500.000đ']);
- if(d>='2027-01-20'&&d<='2027-03-31')l.push(['ct8',1e5,'Voucher App Sổ Vàng']);if(d>='2027-03-01'&&d<='2027-03-31')l.push(isTS(r)?['ct9',0,'Voucher tháng 3','tính theo số chỉ, chưa rõ có tính trang sức']:['ct9',8e4*Q,'Voucher tháng 3, 80.000đ mỗi chỉ']);
- return l.length?`<div class="cmp"><h3>Khách có voucher? Chỉ dùng mức cao hơn</h3>${l.map(x=>`<a href="#${x[0]}"><span>${x[2]}</span><b class="${x[1]>v?'hi':''}">${x[3]?x[3]:vnd(x[1])+(x[1]>v?', nên dùng':x[1]===v?', bằng nhau':', thấp hơn')}</b></a>`).join('')}</div>`:''}
+ if(d>='2027-01-20'&&d<='2027-03-31')l.push(['ct8',1e5,'Voucher App Sổ Vàng']);if(/^(gold|dat)$/.test(r)&&d>='2027-03-01'&&d<='2027-03-31')l.push(['ct9',0,'Voucher tháng 3, chỉ Kim Gia Bảo tích luỹ','80.000đ mỗi chỉ, từ 2 chỉ thì lợi hơn voucher App']);
+ return l.length?`<div class="cmp"><h3>Khách có voucher? Chỉ dùng mức cao hơn</h3>${l.map(x=>`<a href="#${x[0]}"><span>${x[2]}</span><b class="${x[1]>v||x[3]?'hi':''}">${x[3]?x[3]:vnd(x[1])+(x[1]>v?(l.some(y=>y[3])?', lợi hơn khi mua 1 chỉ':', nên dùng'):x[1]===v?', bằng nhau':', thấp hơn')}</b></a>`).join('')}</div>`:''}
 // Tính giá trang sức: 24K = tiền vàng + tiền công, vàng tây = trọn gói
 const G={chi:'',gia:'',cong:'',vt:''};
 const num0=x=>parseFloat(String(x).replace(/\./g,'').replace(',','.'))||0,dots=x=>{const n=String(x).replace(/\D/g,'').replace(/^0+(?=\d)/,'');return n.replace(/\B(?=(\d{3})+$)/g,'.')};
@@ -93,7 +93,7 @@ function results(){
  if(F.q){const l=P.filter(p=>hit(p.key,F.q)),sp=SP.filter(s=>hit(spKey(s),F.q));
   L.innerHTML=(l.length?`<div class="hd"><h2>Chương trình</h2><span>${l.length} kết quả</span></div><div class="prs">${l.map(rowP).join('')}</div>`:'')+(sp.length?`<div class="hd"><h2>Mẫu pre-order</h2><span>${sp.length} mẫu</span></div><div class="grid g2">${sp.map(spCard).join('')}</div>`:'')||'<div class="none" style="margin-top:22px">Không tìm thấy chương trình hoặc mã sản phẩm phù hợp.</div>'}
  else L.innerHTML=`<div class="mh"><h1>Khách nào, mua gì?</h1><label>Ngày <input class="date" id="d" type="date" value="${S.date}" min="2026-12-31" max="2027-03-31"></label></div>${matrix()}
- <div class="hd"><h2>Voucher, khách VIP và quà tặng</h2></div><div class="tiles">${[['ct7','Mã PRE50','nhận hàng, mua thêm'],['ct8','App Sổ Vàng','đăng ký lần đầu'],['ct9','Voucher tháng 3','có bill tháng 1–2'],['ct12','Khách VIP','mẫu Tết Thần Tài'],['ct10','Pack lì xì','nhận hàng pre-order'],['ct11','Hộp tứ tượng','đủ bộ 4 món']].map(x=>`<a class="ti g-${by[x[0]].g}" href="#${x[0]}"><b>${by[x[0]].amt}</b><strong>${x[1]}</strong><small>${x[2]}</small></a>`).join('')}</div>
+ <div class="hd"><h2>Voucher, khách VIP và quà tặng</h2></div><div class="tiles">${[['ct7','Mã PRE50','nhận hàng, mua thêm'],['ct8','App Sổ Vàng','đăng ký lần đầu'],['ct9','Voucher tháng 3','Kim Gia Bảo tích luỹ'],['ct12','Khách VIP','mẫu Tết Thần Tài'],['ct10','Pack lì xì','nhận hàng pre-order'],['ct11','Hộp tứ tượng','đủ bộ 4 món']].map(x=>`<a class="ti g-${by[x[0]].g}" href="#${x[0]}"><b>${by[x[0]].amt}</b><strong>${x[1]}</strong><small>${x[2]}</small></a>`).join('')}</div>
  <div class="hd"><h2>Tất cả chương trình</h2><span>${P.length} CTKM</span></div><div class="prs">${P.map(rowP).join('')}</div>`;
  panel(1)}
 function home(){
@@ -112,7 +112,7 @@ function tinh(){
  <fieldset class="fs"><legend>Số bill từ 01/01/2026, chưa tính bill này</legend>${seg('b',[[0,'0–1 bill<br>Khách Mới'],[2,'2–4 bill<br>Khách Quen'],[5,'Từ 5 bill<br>Khách Thân']])}${tg('vip','Khách trong danh sách VIP','Hưởng thêm mức riêng cho mẫu Tết từ 08/01')}</fieldset>
  <fieldset class="fs"><legend>Khách mua gì?</legend>${num('g','Vàng tích luỹ, KGBG','Số chỉ, không gồm mẫu cá nhân hoá',.1)}${num('cn','KGBG cá nhân hoá','Long Phụng, Khai Sinh, số sản phẩm',1)}${tg('ts24','Trang sức 24K','Tiền vàng cộng tiền công, hàng có sẵn')}${tg('tsvt','Trang sức vàng tây','Giá trọn gói, hàng có sẵn')}${tg('other','Nhóm hàng khác','Hàng có sẵn')}${tg('pre','Đây là đơn đặt trước','Không phải pre-order Tết Thần Tài')}</fieldset>
  <fieldset class="fs"><legend>Khách lấy mẫu Tết Thần Tài?</legend>${tg('po','Pre-order mẫu tích trữ, KGBG','Vô Sự Bài, Kim Môn, Tứ Phương...')}${tg('pj','Pre-order mẫu trang sức','Charm 24K, hoặc charm và mặt dây vàng tây 10K')}${S.vip?tg('tn','Mẫu Tết có sẵn, mua trực tiếp','Mức riêng cho khách VIP'):''}</fieldset>
- <fieldset class="fs"><legend>Khách có voucher?</legend>${tg('v7','Voucher nhận hàng PRE50')}${S.v7?tg('big','Bill mua thêm từ 1.500.000đ'):''}${tg('v8','Voucher App Sổ Vàng')}${tg('v9','Voucher tháng 3','Khách có bill trong tháng 1 hoặc tháng 2')}</fieldset></div>
+ <fieldset class="fs"><legend>Khách có voucher?</legend>${tg('v7','Voucher nhận hàng PRE50')}${S.v7?tg('big','Bill mua thêm từ 1.500.000đ'):''}${tg('v8','Voucher App Sổ Vàng')}${tg('v9','Voucher tháng 3','Chỉ cho Kim Gia Bảo tích luỹ, không tính KGBG')}</fieldset></div>
  <div class="res"><div class="fr"><div id="out" aria-live="polite"></div></div></div></div></div>`;out()}
 function out(){
  const r=calc(S),n=r.bills.length;

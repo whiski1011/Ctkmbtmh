@@ -1,7 +1,7 @@
 // Tính mức giảm cho từng bill. Trả về danh sách bill nên lập.
 function calc(s){
  const d=s.date,inn=(a,b)=>d>=a&&d<=b,K=1000,out=[],off=[];
- const other=s.other||s.ts24||s.tsvt;let g=+s.g||0,cn=+s.cn||0;const mua=inn('2027-01-01','2027-02-28');
+ const other=s.other||s.ts24||s.tsvt;const kgb=+s.g||0;let g=kgb,cn=+s.cn||0;const mua=inn('2027-01-01','2027-02-28');
  if(cn){if(mua)out.push({t:'KGBG cá nhân hoá',c:[{id:'ct6',v:150*K*cn,f:`150.000đ × ${cn} sản phẩm`}]});else{g+=cn;off.push('KGBG cá nhân hoá (CT6) chỉ áp dụng 01/01–28/02.')}}
  const po=inn('2026-12-31','2027-01-18')||(inn('2027-02-06','2027-02-10')&&s.k==='on');
  const v12=s.vip&&inn('2027-01-08','2027-02-28'),pre=v12?{id:'ct12',v:150*K,f:'150.000đ mỗi bill, khách VIP'}:{id:'ct5',v:100*K,f:'100.000đ mỗi bill'};
@@ -16,7 +16,7 @@ function calc(s){
   }
   if(s.v7){if(!inn('2027-01-10','2027-02-28'))off.push('Voucher bán thêm (CT7) dùng 10/01–28/02.');else if(s.k==='on')off.push('Voucher bán thêm (CT7) chỉ dùng tại cửa hàng.');else if(!s.big)off.push('Voucher bán thêm (CT7) cần bill từ 1.500.000đ.');else c.push({id:'ct7',v:50*K,f:'50.000đ, voucher nhận hàng'})}
   if(s.v8)inn('2027-01-20','2027-03-31')?c.push({id:'ct8',v:100*K,f:'100.000đ, voucher App'}):off.push('Voucher App (CT8) dùng 20/01–31/03.');
-  if(s.v9)inn('2027-03-01','2027-03-31')?g>0?c.push({id:'ct9',v:80*K*g,f:`80.000đ × ${q} chỉ`}):off.push('Voucher tháng 3 (CT9) tính theo số chỉ.'):off.push('Voucher tháng 3 (CT9) dùng 01–31/03.');
+  if(s.v9)inn('2027-03-01','2027-03-31')?kgb>0?c.push({id:'ct9',v:80*K*kgb,f:`80.000đ × ${kgb.toLocaleString('vi-VN')} chỉ Kim Gia Bảo tích luỹ`}):off.push('Voucher tháng 3 (CT9) chỉ áp dụng cho Kim Gia Bảo tích luỹ.'):off.push('Voucher tháng 3 (CT9) dùng 01–31/03.');
   c.sort((a,b)=>b.v-a.v);out.push({t:s.pre?'Đơn đặt trước':'Hàng mua ngay',c})}
  return{bills:out,off,sum:out.reduce((a,b)=>a+(b.c[0]?.v||0),0)}}
 if(typeof module!=='undefined')module.exports={calc};
