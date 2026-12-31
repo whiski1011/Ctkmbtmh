@@ -127,6 +127,8 @@ let tt;const toast=m=>{const t=$('#ts');t.textContent=m;t.classList.add('on');cl
 async function copy(t,m){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return toast('Không sao chép được, hãy gõ tay: '+t)}toast(m||'Đã sao chép '+t)}
 let from;const zoom=(src)=>{const l=$('#lb');l.innerHTML=`<button aria-label="Đóng ảnh">${IC.x}</button><img src="${src}" alt="Ảnh thao tác phóng to">`;l.hidden=false;document.body.style.overflow='hidden';$('button',l).focus()},unzoom=()=>{$('#lb').hidden=true;document.body.style.overflow='';from&&from.focus&&from.focus()};
 const redo=()=>{const y=scrollY,f=document.activeElement?.id;tinh();scrollTo(0,y);if(f)document.getElementById(f)?.focus({preventScroll:true})};
+// Lần chạm thứ hai trong 400ms vào nút +/−: chặn phóng to của iPhone và tự bấm thay
+let tapT=0;document.addEventListener('touchend',e=>{const b=e.target.closest?.('.nb,.num,.qq'),n=Date.now(),fast=n-tapT<400;tapT=n;if(!b||!fast||e.touches.length||!e.cancelable||e.target.closest('input'))return;e.preventDefault();e.target.closest('button')?.click()},{passive:false});
 document.addEventListener('click',e=>{const t=e.target,b=t.closest('button');
  if(t.closest('#lb')){if(b||t.id==='lb')unzoom();return}
  if(t.dataset.zoom!==undefined){from=t;return zoom(t.src)}if(t.id==='sd'){location.hash='tra-cuu';return}if(!b)return;const d=b.dataset;
