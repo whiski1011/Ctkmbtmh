@@ -96,3 +96,7 @@ body{padding-bottom:0}.w{padding-inline:32px}#top .w{height:76px}.brand{font-siz
 html,body,a,button,label,input,summary,.nb,.num,.qq{touch-action:manipulation}button,.nb,.num,.tg,.ch{-webkit-user-select:none;user-select:none}.nb input{-webkit-user-select:text;user-select:text}button,a,label{-webkit-tap-highlight-color:transparent}.nb button:active{background:var(--champ)}
 .nb button{touch-action:none;-webkit-touch-callout:none}
 .mx .byb{background:#fff;border:1px solid var(--gold);color:var(--red)}.mx .byb small{margin:0;font-weight:600}
+.pri{background:var(--cream);color:var(--ink);padding:14px;margin-top:14px}.pri h3{font:600 17px/1.3 Lx;color:var(--red)}.pri .mut{color:var(--mut)!important;font-size:14.5px;margin-top:2px}.gi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0 12px}.gi label{font-size:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}.gi input{width:100%;height:46px;border:1px solid var(--gold);background:#fff;padding:0 10px;font-size:16px;font-weight:600}.gi input::placeholder{font-weight:400;color:#8d7a72}
+#gout p:not(.mut){display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}#gout .sum{font-weight:600;font-size:18px;color:var(--red)}#gout+.mut{border-top:1px solid var(--line);padding-top:9px;margin-top:4px}
+@media(max-width:899px){.mx td{height:54px}.mx a{min-height:54px}}
+.vd li b{flex:none;max-width:52%}.vd li span{flex:1}@media(max-width:899px){.gi label:nth-child(3){grid-column:1/-1}}
