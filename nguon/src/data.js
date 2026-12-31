@@ -65,7 +65,7 @@ const P=[
 {id:'ct7',no:7,g:'voucher',n:'Voucher bán thêm tại cửa hàng',amt:'50K',per:'cho bill mua thêm',who:['all'],at:['mb','mn'],win:[['2027-01-10','2027-02-28']],
  sum:'Khách ra nhận hàng pre-order, mua thêm từ 1,5 triệu',
  ai:'Khách pre-order Tết Thần Tài ra cửa hàng nhận hàng.',gi:'Bill mua thêm từ 1.500.000đ, dùng ngay lúc nhận hàng hoặc từ ngày hôm sau.',
- dau:'Toàn hệ thống cửa hàng.',muc:'50.000đ.',gh:'Mỗi lần nhận hàng phát 1 mã. Mỗi mã dùng 1 lần.',
+ dau:'Toàn hệ thống cửa hàng.',muc:'50.000đ.',gh:'Mỗi khách được 1 voucher, dùng 1 lần.',
  han:'Phát từ 10/01 đến khi hết đơn pre-order chờ nhận. Dùng đến hết 28/02/2027.',
  no_:['Bill mua thêm dưới 1.500.000đ'],cong:'Không cộng với mức mua ngay, lấy mức cao hơn.',
  warn:'Mã gửi qua Zalo ZNS vài phút sau khi cửa hàng ấn Xuất kho/Xuất HDDT ở phiếu trả hàng. Chưa ấn thì khách chưa có mã.',
@@ -135,7 +135,7 @@ const FAQ=[
 ['Khách mới mua bill 1, bill 2, bill 3 thì hưởng gì?','Bill 1 và bill 2 vẫn hưởng mức Khách Mới (CT1 hoặc CT2). Đến bill 3, khách đã có 2 bill nên chuyển sang Khách Quen (CT3). Đến bill 6, khách đã có 5 bill nên chuyển sang Khách Thân (CT4).'],
 ['Khách mua bill 1 online, bill 2 ra cửa hàng có nhận ra không?','Có. Online và cửa hàng dùng chung hệ thống, đếm bill theo số điện thoại.'],
 ['Khách pre-order có được cộng mức Mới, Quen, Thân không?','Không. Đơn pre-order chỉ lấy 100.000đ của CT5, kèm pack lì xì khi nhận hàng.'],
-['Khách có nhiều đơn pre-order thì được mấy voucher 50K?','Mỗi lần nhận hàng phát 1 mã, mỗi mã dùng 1 lần cho bill từ 1.500.000đ.'],
+['Khách có nhiều đơn pre-order thì được mấy voucher 50K?','1 voucher. Mỗi khách chỉ được 1 lần dù có nhiều đơn pre-order, dùng cho bill mua thêm từ 1.500.000đ.'],
 ['Pre-order trên website bao lâu nhận được hàng?','Khoảng 10–15 ngày từ khi đặt hàng thành công. Hà Nội và TP.HCM ra cửa hàng nhận, tỉnh khác giao tận nhà.'],
 ['Từ 19/01 đến 05/02 khách muốn mua mẫu Tết thì sao?','Các đợt pre-order đóng ngày 18/01, nên mẫu nào có sẵn hàng thì bán theo mức mua ngay của nhóm khách.']];
 const MOC=[['2027-02-05','2027-02-09','Cửa hàng nghỉ Tết'],['2027-02-06','2027-02-06','Mùng 1 Tết'],['2027-02-15','2027-02-15','Vía Thần Tài']];
