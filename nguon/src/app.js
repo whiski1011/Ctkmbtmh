@@ -127,12 +127,35 @@ function pre(){
  <div class="bar">${[['','Tất cả mẫu'],...BST.map(b=>[b.id,b.n])].map(b=>`<button class="ch${B===b[0]?' on':''}" data-b="${b[0]}" aria-pressed="${B===b[0]}">${b[1]}</button>`).join('')}</div>
  ${BST.filter(b=>!B||b.id===B).map(b=>{const x=SP.filter(s=>s[0]===b.id);return`<div class="hd"><h2>${b.n}</h2><span>${x.length} dòng sản phẩm</span></div><div class="grid" style="align-items:start">${x.map(spCard).join('')}</div>`}).join('')}
  <div class="hd"><h2>Không nhận pre-order</h2></div><dl class="fa">${NOPRE.map(x=>`<div><dd><b>${x[0]}</b></dd><dt>${x[1]}</dt></div>`).join('')}</dl><a class="cta r" href="#ct5" style="margin-top:22px">Xem thao tác lập đơn cọc</a></div>`}
+const D0=Date.UTC(2026,11,31),ND=91,DW=34,dn=d=>Math.round((Date.parse(d)-D0)/864e5),iso=n=>new Date(D0+n*864e5).toISOString().slice(0,10),thu=d=>['CN','T2','T3','T4','T5','T6','T7'][new Date(Date.parse(d)).getUTCDay()];
+let TH=TODAY>='2027-03-01'?'03':TODAY>='2027-02-01'?'02':'01';
+function events(){ // gom mốc bắt đầu, ngày cuối, hàng về theo từng ngày
+ const E={},add=(d,k,t,h)=>{(E[d]=E[d]||[]).push([k,t,h])};
+ for(const[g,rows]of CAL)for(const[n,h,c,seg]of rows){
+  if(c==='moc'){const[a,b]=seg[0];add(a,'moc',n+(a!==b?` đến hết ${dm(b)}`:''),'');continue}
+  seg.forEach((x,i)=>{const nh=c==='nhan',web=/website/.test(x[2])&&c==='pre'?', chỉ trên website':'',pre=c==='pre'&&h==='ct5'?' (pre-order)':'';
+   if(x[3])add(x[1],'cuoi',`${n}, hạn dùng mã`,h);
+   else{add(x[0],nh?'nhan':'dau',nh?`${n}${i?', đợt Tết':''}`:`${n}${pre}${web}`,h);
+    if(!nh&&h!=='ct11')add(x[1],'cuoi',`${n}${h==='ct8'?', hạn đăng ký':pre}${web}`,h)}})}
+ SP.forEach(s=>{const e=(E[s[5]]=E[s[5]]||[]),o=e.find(x=>x[0]==='ve');o?o[1]+=', '+s[1]:e.push(['ve',s[1],'pre-order'])});
+ return Object.entries(E).sort((a,b)=>a[0]<b[0]?-1:1)}
+const KN={dau:'Bắt đầu',cuoi:'Ngày cuối',nhan:'Bắt đầu trả hàng',ve:'Hàng dự kiến về',moc:'Mốc Tết'};
+function moc(){
+ const l=events().filter(([d])=>TH==='01'?d<'2027-02-01':d.slice(5,7)===TH);
+ $('#moc').innerHTML=l.map(([d,x])=>`<li class="${d<TODAY?'qua':d===TODAY?'nay':''}"><div class="md"><b>${dm(d)}</b><span>${thu(d)}${d===TODAY?', hôm nay':''}</span></div><ul>${Object.keys(KN).filter(k=>x.some(e=>e[0]===k)).map(k=>`<li><span class="k k-${k}">${KN[k]}</span>${x.filter(e=>e[0]===k).map(e=>e[2]?`<a href="#${e[2]}">${e[1]}</a>`:`<span>${e[1]}</span>`).join('')}</li>`).join('')}</ul></li>`).join('');
+ document.querySelectorAll('[data-th]').forEach(b=>{const on=b.dataset.th===TH;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function cam(){
- const A=Date.UTC(2026,11,31),N=91,day=d=>(Date.parse(d)-A)/864e5,bar=w=>w.map(([a,b])=>`<i style="left:${day(a)/N*100}%;width:${((b?day(b):N-1)-day(a)+1)/N*100}%"></i>`).join('');
- const t=day(TODAY);
+ const t=dn(TODAY),days=[...Array(ND).keys()].map(iso),wk=d=>/CN|T7/.test(thu(d));
  $('#view').innerHTML=`<div class="w pg"><h1>Cẩm nang</h1><p>Lịch chạy, quy tắc chung và các câu hỏi thường gặp khi tư vấn.</p>
- <div class="hd"><h2>Lịch chạy</h2></div><div class="tl"><div><div class="tm" style="grid-template-columns:32fr 28fr 31fr"><span>Tháng 1</span><span>Tháng 2</span><span>Tháng 3</span></div>${P.map(p=>`<a class="tr g-${p.g}" href="#${p.id}"><span>CT${p.no}. ${p.n}</span><span class="x" title="${range(p.win)}">${bar(p.win)}</span></a>`).join('')}${MOC.map(m=>`<div class="tr moc"><span>${m[2]}, ${dm(m[0])}${m[0]!==m[1]?'–'+dm(m[1]):''}</span><span class="x">${bar([[m[0],m[1]]])}</span></div>`).join('')}${t>=0&&t<N?`<div class="now" style="left:calc(210px + (100% - 210px)*${(t+.5)/N})"></div>`:''}</div></div>
- <div class="cam"><div><div class="hd"><h2>Quy tắc chung</h2></div><ol class="rl">${RULES.map(r=>`<li><span>${r}</span></li>`).join('')}</ol></div><div><div class="hd"><h2>Hỏi nhanh</h2></div>${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></div></div>`}
+ <div class="hd"><h2>Lịch chạy</h2><span>31/12/2026–31/03/2027</span></div>
+ <div class="bar" style="padding-top:0">${[['01','Tháng 1'],['02','Tháng 2'],['03','Tháng 3']].map(m=>`<button class="ch" data-th="${m[0]}">${m[1]}</button>`).join('')}</div>
+ <div class="cal2" id="cal" tabindex="0" aria-label="Lịch từng ngày, kéo ngang để xem"><div class="ci" style="width:calc(var(--lb) + ${ND*DW}px)">
+ <div class="cr ch0"><span class="cl">Kéo ngang xem từng ngày</span><div class="cx">${days.map((d,i)=>`<span class="cd${wk(d)?' wk':''}${i===t?' td':''}">${d.slice(8)==='01'||!i?`<em>${d.slice(5,7)==='12'?'T12':'Tháng '+ +d.slice(5,7)}</em>`:''}<small>${thu(d)}</small><b>${+d.slice(8)}</b></span>`).join('')}</div></div>
+ ${CAL.map(([g,rows])=>`<div class="cr cg"><span class="cl">${g}</span><div class="cx"></div></div>${rows.map(([n,h,c,seg])=>`<${h?`a href="#${h}"`:'div'} class="cr"><span class="cl">${n}</span><div class="cx">${seg.map(x=>{const a=dn(x[0]),k=dn(x[1])-a+1,long=k*DW>x[2].length*8+16;return`<i class="c-${c}${x[3]?' nh':''}" style="left:${a*DW}px;width:${k*DW}px">${long?`<span>${x[2]}</span>`:''}</i>${long?'':`<u style="left:${(a+k)*DW+6}px">${x[2]}</u>`}`}).join('')}</div></${h?'a':'div'}>`).join('')}`).join('')}
+ ${t>=0&&t<ND?`<div class="cn" style="left:calc(var(--lb) + ${t*DW}px)"></div>`:''}</div></div>
+ <h3 class="mh3">Mốc từng ngày</h3><ol class="moc" id="moc"></ol>
+ <div class="cam"><div><div class="hd"><h2>Quy tắc chung</h2></div><ol class="rl">${RULES.map(r=>`<li><span>${r}</span></li>`).join('')}</ol></div><div><div class="hd"><h2>Hỏi nhanh</h2></div>${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></div></div>`;
+ moc();$('#cal').scrollLeft=Math.max(0,(t>=0&&t<ND&&(TODAY.slice(5,7)===TH||t===0)?t-1:dn(`2027-${TH}-01`))*DW)}
 
 const V={'tra-cuu':home,tinh,'pre-order':pre,'cam-nang':cam};let cur='',lastY=0;
 function route(){
@@ -165,6 +188,7 @@ document.addEventListener('click',e=>{const t=e.target,b=t.closest('button');
  else if(d.q||d.n)bump(b);
  else if(d.qs)qty(+d.qs);
  else if(b.id==='clr'){F.q='';$('#q').value='';results();$('#q').focus()}
+ else if(d.th){TH=d.th;moc();$('#cal').scrollTo({left:dn(`2027-${TH}-01`)*DW,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
  else if(d.b!==undefined){B=d.b;const y=scrollY;pre();scrollTo(0,y)}
  else if(d.s){S[d.s]=d.s==='b'?+d.v:d.v;if(d.s==='k')try{localStorage.setItem('ctkm-noi',d.v)}catch{}document.querySelectorAll(`[data-s=${d.s}]`).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});out()}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='qty'){const v=parseFloat(t.value.replace(',','.'));if(v>0)qty(v,1)}else if(t.dataset.g){const k=t.dataset.g;if(k!=='chi'){const e=t.value.length-t.selectionStart;t.value=dots(t.value);const n=Math.max(0,t.value.length-e);t.setSelectionRange(n,n)}G[k]=t.value;const b=t.closest('.pri');$('#gout').innerHTML=priceOut(b.dataset.r,+b.dataset.v)}else if(t.id.startsWith('n-')){const k=t.id.slice(2),v=parseFloat(t.value.replace(',','.'));S[k]=v>0?(k==='cn'?Math.floor(v):v):0;out()}else if(t.dataset.c){S[t.dataset.c]=t.checked;if(t.dataset.c==='vip'&&!t.checked)S.tn=false;/vip|v7/.test(t.dataset.c)?redo():out()}else if(t.id==='d'&&t.value){S.date=t.value;if(cur==='tra-cuu'){results();$('#d').focus()}else out()}});
