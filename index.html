@@ -776,6 +776,9 @@ document.addEventListener('change',async e=>{const t=e.target;if(t.id==='tg'){T.
  if(t.id==='qf'&&t.files[0]){const s=$('#qs');s.textContent='Đang đọc ảnh…';try{await napZX();const r=await docAnh(t.files[0]);if(!QC)return;if(r.length)return nhanMa(r);s.textContent='Ảnh chưa đọc được mã. Chụp gần hơn, đủ sáng, tem không bị cong.'}catch{if(QC)s.textContent='Chưa đọc được ảnh. Kiểm tra mạng rồi thử lại.'}t.value=''}});
 document.addEventListener('input',e=>{if(e.target.id==='tq'){T.q=e.target.value.trim();T.n=20;T.quet=0;$('#tx').hidden=!T.q;traKq()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&QC)dongQuet();if(e.key==='Enter'&&e.target.id==='tq')e.target.blur()});
+// Trang để mở qua đêm: sang ngày mới thì tải lại để mọi mục chạy theo ngày hiện tại
+const sangNgay=()=>{const n=new Date;if(!document.hidden&&`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`!==TODAY)location.reload()};
+document.addEventListener('visibilitychange',sangNgay);addEventListener('pageshow',sangNgay);setInterval(sangNgay,30000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&QC&&QC.st)dongQuet()});
 document.addEventListener('click',e=>{const t=e.target.closest?.('button');if(!t)return;
  if(t.id==='tquet'||t.id==='tq2')moQuet();else if(t.id==='qdong')dongQuet();else if(t.id==='tx'){T.q='';T.quet=0;T.n=20;traMa();$('#tq').focus()}
