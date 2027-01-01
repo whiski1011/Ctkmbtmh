@@ -49,13 +49,13 @@ const P=[
  no_:[VIPX,'Trang sức 24K và trang sức vàng tây'],cong:ALONE,vd:[['Có 6 bill, mua 3 chỉ','300.000đ']],hd:MUANGAY(['r4'])},
 {id:'ct5',no:5,g:'pre',n:'Pre-order Tết Thần Tài',amt:'100K',per:'mỗi bill',who:['all'],at:['mb','mn','web','so'],win:[['2026-12-31','2027-01-18'],['2027-02-06','2027-02-10']],
  sum:'Chỉ áp dụng cho đơn cọc các mẫu Tết Thần Tài',
- ai:'Mọi khách. Khách VIP dùng CT12 (150.000đ) thay cho CT5.',gi:'Đơn cọc các sản phẩm trong danh sách pre-order Tết Thần Tài 2027.',
+ ai:'Mọi khách. Khách VIP dùng CT12 (150.000đ) thay cho CT5.',gi:'Đơn cọc các sản phẩm trong danh sách pre-order Tết Thần Tài 2027, khách thanh toán đủ.',
  dau:'31/12–18/01: cửa hàng, website và Socom. 06–10/02: chỉ mở trên website, cửa hàng khoá.',
  muc:'100.000đ mỗi bill, đặt 1 chỉ hay 5 chỉ đều như nhau. Giữ giá lúc khách trả tiền.',gh:'Không giới hạn số lần.',
  han:'Mỗi mẫu mở theo đợt riêng, xem mục Pre-order.',
  no_:['Tứ Phương Tụ Lộc KGB Collection','Đơn mua ngay'],cong:'Thay cho mức mua ngay. Vẫn nhận thêm thếp lì xì (CT10) và hộp đựng (CT11).',
  warn:'Trang sức pre-order phải tách đơn: một đơn cọc tích trữ và một đơn chế tác riêng. Trang sức ngoài danh sách pre-order cũng tách đơn riêng.',
- vd:[['Pre-order 1 chỉ','100.000đ'],['Pre-order 5 chỉ','100.000đ']],
+ vd:[['Pre-order 1 chỉ','100.000đ'],['Pre-order 5 chỉ','100.000đ'],['Khách Thân mua ngay 2 chỉ có sẵn, để so sánh','200.000đ (CT4)']],
  pend:'Phần thao tác CT5 đang được công ty chỉnh sửa, có thể còn thay đổi.',
  hd:tetHD([['Chọn CTKM','Tet_2027'],['Mã voucher','TET2027']],'Chọn CTKM và nhập mã voucher',['t3'],['t4'],'100.000đ')},
 {id:'ct6',no:6,g:'ngay',n:'KGBG cá nhân hoá',amt:'150K',per:'mỗi sản phẩm',who:['all'],at:['mb','mn','web','so'],win:[['2027-01-01','2027-02-28']],
@@ -71,7 +71,7 @@ const P=[
  ai:'Khách pre-order Tết Thần Tài ra cửa hàng nhận hàng.',gi:'Bill mua thêm từ 1.500.000đ, dùng ngay lúc nhận hàng hoặc từ ngày hôm sau.',
  dau:'Toàn hệ thống cửa hàng.',muc:'50.000đ.',gh:'Mỗi khách được 1 voucher, dùng 1 lần.',
  han:'Phát từ 10/01 đến khi hết đơn pre-order chờ nhận. Dùng đến hết 28/02/2027.',
- no_:['Bill mua thêm dưới 1.500.000đ'],cong:'Không cộng với mức mua ngay, lấy mức cao hơn.',
+ no_:['Bill mua thêm dưới 1.500.000đ','Đơn giao tận nhà, khách không ra cửa hàng nhận'],cong:'Không cộng với mức mua ngay, lấy mức cao hơn.',
  warn:'Mã gửi qua Zalo ZNS vài phút sau khi cửa hàng ấn Xuất kho/Xuất HDDT ở phiếu trả hàng. Chưa ấn thì khách chưa có mã.',
  vd:[['Khách Thân nhận hàng, mua thêm 0,3 chỉ','50.000đ thay vì 30.000đ']],
  hd:[{h:'Thao tác trên hệ thống',s:VOUCHER_STEPS('VOUCHER_NHANHANG_T1_2027','',' khách nhận qua Zalo ZNS: <b>PRE50</b> và 7 ký tự',[],[])}]},
@@ -148,6 +148,10 @@ const FAQ=[
 ['Khách pre-order có được cộng mức Mới, Quen, Thân không?','Không. Đơn pre-order chỉ lấy 100.000đ của CT5, hoặc 150.000đ của CT12 nếu là khách VIP, kèm thếp lì xì khi nhận hàng.'],
 ['Khách VIP được hưởng gì?','Mẫu Tết Thần Tài: 150.000đ mỗi bill (CT12) từ 31/12 đến 28/02, cả pre-order lẫn mua trực tiếp. KGBG cá nhân hoá vẫn được 150.000đ mỗi sản phẩm (CT6). Trong thời gian này khách VIP không dùng CT1 đến CT4.'],
 ['Khách có nhiều đơn pre-order thì được mấy voucher 50K?','1 voucher. Mỗi khách chỉ được 1 lần dù có nhiều đơn pre-order, dùng cho bill mua thêm từ 1.500.000đ.'],
+['Khách nên đặt trước hay mua ngay?','Đặt trước giảm 100.000đ mỗi bill, không tính theo chỉ. Nếu mẫu có sẵn, mua ngay lợi hơn khi khách Thân lấy trên 1 chỉ, khách Quen lấy trên 2 chỉ, hoặc khách mua lần đầu, lần hai tại TP.HCM lấy trên 2 chỉ. Đặt trước và mua ngay là hai bill riêng.'],
+['Khách chỉ mua trong năm 2025 thì tính nhóm nào?','Hệ thống vẫn hiện nhóm Khách Mới và giảm theo mức đó, nhưng chào như khách cũ. Không gọi khách là “khách mới”.'],
+['Khách trả bằng tiền mặt được không?','Từ 20 triệu đồng một ngày, khách phải trả qua ngân hàng. Chỉ nhận vào tài khoản công ty, không nhận qua tài khoản cá nhân.'],
+['Đặt trước có kịp trước Tết không?','Hàng đợt Vô Sự dự kiến về từ 10 đến 31/01, Mùng 1 Tết là 06/02. Ngày nhận của khách ghi trong tin xác nhận, không hứa sớm hơn lịch.'],
 ['Pre-order trên website bao lâu nhận được hàng?','Khoảng 10–15 ngày từ khi đặt hàng thành công. Hà Nội và TP.HCM ra cửa hàng nhận, tỉnh khác giao tận nhà.'],
 ['Từ 19/01 đến 05/02 khách muốn mua mẫu Tết thì sao?','Các đợt pre-order đóng ngày 18/01, nên mẫu nào có sẵn hàng thì bán theo mức mua ngay của nhóm khách.']];
 // Lịch chạy: [nhóm, [[tên, chương trình mở khi chạm, màu, [[từ, đến, chữ trên thanh, nhạt?]]]]]
@@ -157,4 +161,15 @@ const CAL=[
 ['Nhận hàng pre-order',[['Ngũ Phúc Vô Sự','pre-order','nhan',[['2027-01-10','2027-01-31','10–31/01']]],['Dương Dương Cát Lộc','pre-order','nhan',[['2027-01-15','2027-01-22','15–22/01, charm 23/01']]],['Tứ Phương Tụ Lộc','pre-order','nhan',[['2027-01-18','2027-01-23','18–23/01'],['2027-02-15','2027-02-15','15/02, đợt Tết']]]]],
 ['Voucher và quà',[['CT7. Voucher bán thêm','ct7','voucher',[['2027-01-10','2027-02-28','10/01–28/02']]],['CT8. Voucher App Sổ Vàng','ct8','voucher',[['2027-01-20','2027-02-28','Đăng ký 20/01–28/02'],['2027-03-01','2027-03-31','Chỉ dùng mã, đến 31/03',1]]],['CT9. Voucher tháng 3','ct9','voucher',[['2027-03-01','2027-03-31','01–31/03']]],['CT10. Thếp lì xì','ct10','qua',[['2027-01-10','2027-02-10','10/01–10/02']]],['CT11. Hộp tứ tượng','ct11','qua',[['2027-01-08','2027-03-31','Từ 08/01, đến khi có thông báo mới']]]]],
 ['Mốc Tết',[['Cửa hàng nghỉ Tết','','moc',[['2027-02-05','2027-02-09','05–09/02']]],['Mùng 1 Tết','','moc',[['2027-02-06','2027-02-06','06/02']]],['Vía Thần Tài','','moc',[['2027-02-15','2027-02-15','15/02']]]]]];
+// Tư vấn và chốt đơn pre-order. Mục có dấu [..] là chỗ tư vấn viên tự điền.
+const TV={
+ goi:[['1. Chào','Em gọi từ Bảo Tín Mạnh Hải, cửa hàng [tên]. Mình vừa quan tâm [sản phẩm], mình tiện nghe vài phút không ạ?'],['2. Nhận ra khách','Mình từng mua bên em bằng số khác không ạ?','Chỉ hỏi khi máy chưa có số. Có số rồi thì chào theo nhóm khách.'],['3. Hỏi nhu cầu','Mình mua để biếu, tặng hay giữ? Cần trước ngày nào ạ?','Sau đó mời một mẫu hợp nhất.'],['4. Báo ưu đãi','Đặt trước bộ này mình được giảm 100.000đ và tặng lì xì. Trả đủ hôm nay thì giữ giá hôm nay ạ.'],['5. Chốt','Em lên đơn [mẫu], [số lượng], nhận từ [ngày] tại [nơi]. Em gửi link qua Zalo mình đặt luôn nhé?']],
+ chao:[['Chưa mua lần nào','Em giới thiệu mẫu hợp nhất, rồi gửi hình qua Zalo cho mình nhé.'],['Đã mua 1 bill','Cảm ơn mình đã mua vàng bên em. Món lần trước mình có ưng không ạ?'],['Khách Quen, 2–4 bill','Cảm ơn mình đã quay lại. Lần này mình mua giữ hay làm quà Tết ạ?'],['Khách Thân, từ 5 bill','Cảm ơn mình đã gắn bó. Em xem ngay mức tốt nhất cho mình ạ.']],
+ dap:[['Ưng mẫu rồi','Em lên đơn cho mình, em gửi link qua Zalo. Mình thanh toán là giữ được giá hôm nay ạ.'],['Để tôi nghĩ thêm','Em gửi mẫu và ngày nhận qua Zalo. Ngày [ngày] em gọi lại được không ạ?'],['Muốn xem tận mắt','Em hẹn mình ở [cửa hàng], [giờ] ngày [ngày] nhé.'],['Chưa có hàng sao trả đủ?','Trả đủ thì bên em giữ giá và giữ món cho mình. Tin xác nhận ghi rõ mẫu, tiền, ngày nhận ạ.'],['Giá lên hay xuống?','Em không dự báo giá được ạ. Đơn đặt trước giữ giá lúc mình thanh toán.'],['Sao chỉ giảm 100.000đ?','Đặt trước giảm theo bill. Mua nhiều chỉ, em xem thêm mẫu có sẵn, có thể lợi hơn ạ.'],['Kịp trước Tết không?','Hàng dự kiến về từ 10 đến 31/01, Tết là 06/02. Ngày của mình ghi trong tin xác nhận ạ.']],
+ goiy:[['Biếu cha mẹ hoặc tích trữ','Vô Sự Bài, miếng vàng 1 chỉ'],['Người có xe','Vô Sự Khánh, móc treo xe 0,1 chỉ'],['Đeo hằng ngày','Mặt dây, charm Vô Sự 10K'],['Tích trữ đều hoặc mua một lần','Kim Gia Bảo từ 0,5 chỉ, mời thêm móc treo xe Vô Sự'],['Trang sức dịp Tết','Nhẫn kim tiền từ 09/01, trang sức Thần Tài 24K từ 02/02']],
+ chot:['Mẫu và số lượng','Mức giảm, quà, tổng tiền','Ngày và nơi nhận','Tiền vào tài khoản công ty','Khách có tin xác nhận'],
+ dung:['Dự báo giá, hứa lời','Hứa ngày nhận sớm hơn lịch','Tạo khan hiếm giả','Nhận tiền qua tài khoản cá nhân','Gọi khách là “khách mới”','Hỏi mật khẩu hay mã OTP của khách'],
+ phieu:[['Nhận phiếu, trong 10 phút','Mở bảng chung, ghi tên người phụ trách.'],['Đọc phiếu','Xem sản phẩm, ghi chú. Tra số điện thoại để biết khách đã mua mấy bill. Không hỏi lại điều khách đã nhắn.'],['Gọi khách, trong 30 phút','Nếu khách có hẹn giờ thì gọi đúng giờ hẹn.'],['Ghi kết quả','Đã đặt (kèm mã đơn), hẹn ghé, gọi lại, chưa nghe máy hoặc không mua (ghi lý do).']],
+ xuly:[['Khách chưa nghe máy','Nhắn Zalo ngay, gọi lại sau 2 giờ và sáng hôm sau. Tối đa 3 lần.'],['Phiếu đến sau giờ đóng cửa','Gọi trước 10h sáng hôm sau.'],['Khách ghé thẳng cửa hàng','Hỏi số điện thoại, mở phiếu, tư vấn tiếp.'],['Cửa hàng quá tải, hoặc quá 60 phút chưa ai gọi','Báo trưởng ca online chuyển phiếu sang cửa hàng khác.'],['Khách ở tỉnh chưa có cửa hàng','Cửa hàng Hà Nội hoặc TP.HCM gọi từ xa, giao tận nhà. Mức giảm và quà như nhau, xin tên và địa chỉ người nhận.']]};
 if(typeof module!=='undefined')module.exports={P,SP,BST};
+
