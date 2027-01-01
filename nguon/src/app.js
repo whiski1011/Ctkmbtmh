@@ -5,48 +5,54 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),fold=s=>s.
 const now=new Date(),pad=n=>String(n).padStart(2,'0'),TODAY=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 const dm=d=>d.slice(8)+'/'+d.slice(5,7),vnd=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
 const range=w=>w.map(([a,b])=>b?`${dm(a)}–${dm(b)}`:`Từ ${dm(a)}`).join(', ');
-const status=p=>{for(const[a,b]of p.win){if(TODAY<a)return['soon','Bắt đầu '+dm(a)];if(!b||TODAY<=b)return['run','Đang chạy']}return['end','Đã kết thúc']};
+const status=p=>{for(const[a,b]of p.win){if(TODAY<a)return['soon','Bắt đầu '+dm(a)];if(!b||TODAY<=b)return['run','Đang áp dụng']}return['end','Đã kết thúc']};
 const F={q:''};
 const by=Object.fromEntries(P.map(p=>[p.id,p]));
-P.forEach(p=>p.key=fold([`ct${p.no} ctkm ${p.no}`,p.n,p.sum,p.g==='ngay'&&p.no<5?'nhan tron ep vi kim gia bao kgb':'',p.id==='ct6'?'giay ket hon qua cuoi giay khai sinh mung sinh con':'',p.no<3?'trang suc 24k vang tay 10k 14k 18k tien cong day chuyen nhan bong tai lac':'',p.ai,p.gi,p.dau,p.muc,p.warn||'',GROUPS[p.g],p.who.map(w=>WHO[w]).join(' '),JSON.stringify(p.sku||''),JSON.stringify((p.hd||[]).map(h=>h.s.map(s=>s.copy)))].join(' ')));
+P.forEach(p=>p.key=fold([`ct${p.no} ctkm ${p.no}`,p.n,p.sum,p.g==='ngay'&&p.no<5?'kim gia bao kgb':'',p.no<3?'nhan tron tron vang mieng sjc':'',p.id==='ct6'?'giay ket hon qua cuoi giay khai sinh mung sinh con':'',p.no<3?'trang suc 24k vang tay 10k 14k 18k tien cong day chuyen nhan bong tai lac':'',p.ai,p.gi,p.dau,p.muc,p.warn||'',GROUPS[p.g],p.who.map(w=>WHO[w]).join(' '),JSON.stringify(p.sku||''),JSON.stringify([p.op||'',p.copy||'',p.mk||''])].join(' ')));
 const spKey=s=>fold([s[7]?(/^24/.test(s[3][0][1])?'trang suc 24k':'trang suc vang tay 10k'):'',s[1],s[2],JSON.stringify(s[3]),BST.find(b=>b.id===s[0]).n].join(' '));
 const hit=(k,q)=>fold(q).split(/\s+/).filter(Boolean).every(w=>k.includes(w));
 const skuRow=(l,c,big)=>`<button class="sku${big?' big':''}" data-copy="${esc(c)}" aria-label="Sao chép ${esc(c)}">${l?`<i>${l}</i>`:''}<b>${c}</b>${IC.copy}</button>`;
 const spCard=s=>{const late=s[5]>s[4];return`<article class="sp"><h3>${s[1]}</h3><p>${s[2]}</p><div class="t"><span>Hẹn nhận từ<b>${dm(s[4])}</b></span><span>Hàng dự kiến về<b class="${late?'late':''}">${dm(s[5])}</b></span></div>${s[3].map(m=>skuRow(m[0]||'Mã',m[1])).join('')}${late?`<p class="m late">Hàng về sau ngày hẹn. Nên hẹn khách từ ${dm(s[5])}.</p>`:''}${s[6]?`<p class="m">${s[6]}</p>`:''}${s[7]?'<p class="m mut">'+(/^24/.test(s[3][0][1])?'Trang sức 24K':'Trang sức vàng tây (10K)')+': lập đơn chế tác riêng.</p>':''}</article>`};
 
-const S={date:TODAY<'2027-01-01'?'2027-01-01':TODAY>'2027-03-31'?'2027-03-31':TODAY,k:'mb',b:0,vip:false,g:1,cn:0,pre:false,other:false,ts24:false,tsvt:false,po:false,pj:false,tn:false,v7:false,big:false,v8:false,v9:false};
+const S={date:TODAY<'2027-01-01'?'2027-01-01':TODAY>'2027-03-31'?'2027-03-31':TODAY,k:'mb',b:0,vip:false,g:1,cn:0,pre:false,other:false,nt:false,ts24:false,tsvt:false,po:false,pj:false,tn:false,v7:false,big:false,v8:false,v9:false};
 
 try{const k=localStorage.getItem('ctkm-noi');if(/^(mb|mn|on)$/.test(k))S.k=k}catch{}
 // Bảng tra một chạm: hàng = món khách mua, cột = nhóm khách
 const COL=[['moi','Mới','0–1 bill',0],['quen','Quen','2–4 bill',2],['than','Thân','từ 5 bill',5],['vip','VIP','&nbsp;',0]];
-const ROW=[['gold','Vàng tích luỹ, KGBG','mua ngay',{g:1}],['dat','Vàng tích luỹ, KGBG','đặt trước',{g:1,pre:true}],['ts24','Trang sức 24K','tiền vàng + tiền công',{ts24:true}],['tsvt','Trang sức vàng tây','giá trọn gói',{tsvt:true}],['cn','KGBG cá nhân hoá','Long Phụng, Khai Sinh',{cn:1}],['tet','Mẫu Tết Thần Tài','đặt cọc pre-order',{po:true}],['tetn','Mẫu Tết Thần Tài','mua hàng có sẵn',{g:1}]];
+const ROW=[['gold','Vàng tích luỹ, KGBG','mua ngay',{g:1}],['dat','Vàng tích luỹ, KGBG','đặt trước',{g:1,pre:true}],['nt','Nhẫn tròn trơn, SJC','không tính vàng tích luỹ',{nt:true}],['ts24','Trang sức 24K','tiền vàng + tiền công',{ts24:true}],['tsvt','Trang sức vàng tây','giá trọn gói',{tsvt:true}],['cn','KGBG cá nhân hoá','Long Phụng, Khai Sinh',{cn:1}],['tet','Mẫu Tết Thần Tài','đặt cọc pre-order',{po:true}],['tetn','Mẫu Tết Thần Tài','mua hàng có sẵn',{g:1}]];
 const rowOf=Object.fromEntries(ROW.map(r=>[r[0],r])),colOf=Object.fromEntries(COL.map(c=>[c[0],c]));
-const isTS=r=>r==='ts24'||r==='tsvt';
+const isTS=r=>r==='ts24'||r==='tsvt',noChi=r=>isTS(r)||r==='nt';
 const ask=(r,w,q)=>{const m={...rowOf[r][3]};if(q!==undefined){if('g'in m)m.g=q;if('cn'in m)m.cn=q}if(r==='tetn'&&w==='vip'){m.g=0;m.tn=true}
  const res=calc({date:S.date,k:S.k,b:colOf[w][3],vip:w==='vip',g:0,cn:0,...m}),t=res.bills[0]?.c[0];return{t,off:res.off}};
-const unit=(r,id)=>id==='ct2'?(isTS(r)?'mỗi bill':'mỗi chỉ'):id==='ct6'?'mỗi món':by[id].per;
+const unit=(r,id)=>id==='ct2'?(noChi(r)?'mỗi bill':'mỗi chỉ'):id==='ct6'?'mỗi món':by[id].per;
 const matrix=()=>`<table class="mx"><thead><tr><th scope="col">Khách mua</th>${COL.map(c=>`<th scope="col">${c[1]}<small>${c[2]}</small></th>`).join('')}</tr></thead><tbody>${ROW.map(r=>`<tr><th scope="row">${r[1]}<small>${r[2]}</small></th>${COL.map(c=>{const{t}=ask(r[0],c[0]);return`<td><a href="#${r[0]}-${c[0]}" class="${t?'g-'+by[t.id].g:'no0'}" aria-label="${r[1]} ${r[2]}, khách ${c[1]}: ${t?by[t.id].amt+' '+unit(r[0],t.id):'không giảm'}">${t?`<b>${by[t.id].amt}</b><small>${unit(r[0],t.id).replace('mỗi ','/')}</small>`:'<b>–</b>'}</a></td>`}).join('')}</tr>`).join('')}</tbody></table>`;
 
-const steps=p=>(p.hd||[]).map((h,n)=>`<h3>${p.hd.length>1?h.h:'Các bước trên hệ thống'}</h3><ol class="steps">${h.s.map(x=>`<li>${x.t}</li>`).join('')}</ol>`).join('');
-const codes=p=>{const m=new Map;(p.hd||[]).forEach(h=>h.s.forEach(s=>(s.copy||[]).forEach(c=>m.set(c[1],c[0]))));return[...m].map(([c,l])=>skuRow(l,c,1)).join('')+(p.vcNote?`<p class="mut" style="margin-top:8px">${p.vcNote}</p>`:p.id==='ct7'?'<p class="mut" style="margin-top:8px">Mã voucher: khách mở Zalo đọc mã <b>PRE50</b> và 7 ký tự.</p>':'')};
+// Thao tác: cùng một mã, khác nhau giữa Odoo và app HRM POS
+let MAY='may';try{if(localStorage.getItem('ctkm-may')==='app')MAY='app'}catch{}
+const ol=a=>`<ol class="steps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+function ops(p){const o=p.op;
+ if(o)return`${skuRow('Chọn chương trình',o.ct,1)}${o.ma?skuRow('Nhập mã',o.ma,1):''}${p.vcNote?`<p class="mut" style="margin-top:8px">${p.vcNote}</p>`:''}
+ <div class="may" role="group" aria-label="Thiết bị lên đơn">${[['may','Odoo máy tính'],['app','App HRM POS']].map(x=>`<button class="ch${MAY===x[0]?' on':''}" data-may="${x[0]}" aria-pressed="${MAY===x[0]}">${x[1]}</button>`).join('')}</div>${ol(OP[MAY](o))}
+ ${p.chetac?`<details class="ct2"><summary>Mẫu là trang sức: lập đơn chế tác riêng</summary>${ol(CHETAC)}</details>`:''}<a class="cta r" href="#ma-loi">Máy báo lỗi, huỷ voucher</a>`;
+ return(p.copy||[]).map(c=>skuRow(c[0],c[1],1)).join('')+(p.ghi?`<p style="margin:10px 0 14px">${p.ghi}</p>`:'')+(p.hd||[]).map(h=>ol(h.s)).join('')}
 // Thông tin đầy đủ của một chương trình, dùng chung cho mọi lối vào
 function info(p,top){
  const s=status(p),li=(ic,c,x)=>`<li class="${c}">${ic}<span>${x}</span></li>`,row=(t,v)=>v?`<div><dt>${t}</dt><dd>${v}</dd></div>`:'';
  return`${top}${p.pend?`<p class="note w8">${p.pend}</p>`:''}${p.warn?`<p class="note">${p.warn}</p>`:''}
- ${p.hd?`<section class="blk"><h2>Nhập trên hệ thống</h2>${codes(p)||''}${steps(p)}</section>`:''}
- <section class="blk"><h2>Kiểm tra điều kiện</h2><ul class="ck">${li(IC.ok,'y',p.ai)}${li(IC.ok,'y',p.gi)}${li(IC.ok,'y',p.dau)}${p.no_.map(x=>li(IC.x,'n','Không áp dụng: '+x)).join('')}</ul>
+ ${p.op||p.hd?`<section class="blk"><h2>Nhập trên hệ thống</h2>${ops(p)}</section>`:''}
+ <section class="blk"><h2>Kiểm tra điều kiện</h2><ul class="ck">${li(IC.ok,'y',p.ai)}${li(IC.ok,'y',p.gi)}${li(IC.ok,'y',p.dau)}${p.no_.map(x=>li(IC.x,'n','Không áp dụng: '+x)).join('')}</ul>${p.kt||p.kl?`<p class="mut" style="margin-top:8px">${[p.kt,p.kl].filter(Boolean).join(' ')}</p>`:''}
  ${p.sku?`<h3>Mã sản phẩm</h3>${p.sku.map(x=>skuRow(x[0],x[1])).join('')}`:''}${/ct5|ct10|ct11|ct12/.test(p.id)?'<a class="cta r" href="#pre-order">Tra mẫu và ngày nhận hàng</a>':''}</section>
- <section class="blk"><h2>Thông tin đầy đủ</h2><dl class="fa">${row('Chương trình',`CT${p.no}. ${p.n}`)}${row('Mức ưu đãi',p.muc)}${row('Thời gian',range(p.win)+' ('+s[1].toLowerCase()+')')}${row('Thời hạn',p.han)}${row('Giới hạn',p.gh)}${row('Cộng với CTKM khác',p.cong)}</dl>
+ <section class="blk"><h2>Thông tin đầy đủ</h2><dl class="fa">${row('Chương trình',`CT${p.no}. ${p.n}`)}${row('Mã trong bảng của Marketing',p.mk)}${row('Mức ưu đãi',p.muc)}${row('Thời gian',range(p.win)+' ('+s[1].toLowerCase()+')')}${row('Thời hạn',p.han)}${row('Giới hạn',p.gh)}${row('Cộng với CTKM khác',p.cong)}</dl>
  <h3>Ví dụ</h3><ul class="vd">${p.vd.map(v=>`<li><span>${v[0]}</span><b>${v[1]}</b></li>`).join('')}</ul></section>`}
 let Q=1,open='';
 const WHY={moi:'có 0–1 hoá đơn từ đầu năm 2026',quen:'đã có 2–4 hoá đơn từ đầu năm 2026',than:'đã có từ 5 hoá đơn từ đầu năm 2026'};
 function say(r,w,t,p){const q=Q.toLocaleString('vi-VN'),v=vnd(t.v);
- if(p.id==='ct1'||(p.id==='ct2'&&isTS(r)))return`Dạ, hoá đơn này của anh/chị được giảm ${v} ạ.`;
+ if(p.id==='ct1'||(p.id==='ct2'&&noChi(r)))return`Dạ, hoá đơn này của anh/chị được giảm ${v} ạ.`;
  if(p.id==='ct2')return`Dạ, anh/chị mua ${q} chỉ được giảm ${v} ạ.`;
  if(p.id==='ct3'||p.id==='ct4')return`Dạ, anh/chị ${WHY[w]} nên được giảm ${p.id==='ct3'?'50.000đ':'100.000đ'} mỗi chỉ. ${q} chỉ được giảm ${v} ạ.`;
  if(p.id==='ct6')return`Dạ, mẫu này giảm 150.000đ mỗi món. Anh/chị mua ${q} món được giảm ${v} ạ.`;
- if(p.id==='ct12')return`Dạ, anh/chị là khách VIP nên được giảm ${v} cho hoá đơn mẫu Tết Thần Tài này. Anh/chị mở Zalo cho em xin mã bắt đầu bằng BTMH ạ.`;
- return`Dạ, anh/chị đặt trước được giảm ${v}. Thanh toán đủ hôm nay thì giữ giá hôm nay, khi nhận hàng có thêm lì xì ạ.`}
+ if(p.id==='ct12')return`Dạ, anh/chị là khách VIP nên được giảm ${v} cho hoá đơn mẫu Tết Thần Tài này. Anh/chị mở Zalo cho em xin mã riêng bên em đã gửi ạ.`;
+ return`Dạ, anh/chị đặt trước được giảm ${v}. Thanh toán đủ hôm nay thì giữ giá hôm nay, ra cửa hàng nhận hàng có thêm lì xì ạ.`}
 function vouchers(v,r){ // so voucher khách đang cầm với mức hiện tại
  const d=S.date,l=[];if(S.k!=='on'&&d>='2027-01-10'&&d<='2027-02-28')l.push(['ct7',5e4,'Mã PRE50, bill từ 1.500.000đ']);
  if(d>='2027-01-20'&&d<='2027-03-31')l.push(['ct8',1e5,'Voucher App Sổ Vàng']);if(/^(gold|dat)$/.test(r)&&d>='2027-03-01'&&d<='2027-03-31')l.push(['ct9',0,'Voucher tháng 3, chỉ Kim Gia Bảo tích luỹ','80.000đ mỗi chỉ, từ 2 chỉ thì lợi hơn voucher App']);
@@ -64,10 +70,10 @@ const price=(r,v)=>{const f=(k,t,p,m)=>`<label>${t}<input id="g-${k}" data-g="${
 function better(r,w){if(r!=='tet'||S.date<'2027-01-01'||S.date>'2027-02-28')return'';const n=w==='than'?1:w==='quen'||(w==='moi'&&S.k==='mn')?2:0;
  return n?`<div class="cmp"><h3>So với mua ngay trước khi báo khách</h3><a href="#tetn-${w}"><span>Mẫu có sẵn, lấy trên ${n} chỉ</span><b class="hi">mua ngay lợi hơn, ${n===1?'100.000đ':'50.000đ'} mỗi chỉ</b></a></div>`:''}
 function answer(r,w){
- const R=rowOf[r],C=colOf[w],{t,off}=ask(r,w,Q),un=r==='cn'?'món':'chỉ',head=`<p class="ctx">Khách ${C[1]}, ${R[1]} <span>${R[2]}</span></p>`,vc=/gold|dat|ts24|tsvt|tetn/.test(r);
- if(!t){const alt=isTS(r)&&/quen|than/.test(w)?`Mức Khách ${C[1]} chỉ tính cho vàng tích luỹ và KGBG. Khách lấy thêm từ 0,1 chỉ thì được ${w==='than'?100:50}.000đ mỗi chỉ.`:off[0]||'Ngày này không có chương trình phù hợp.';
-  return`<div class="ans">${head}<p class="tot sm0">Không có mức giảm</p><p>${alt}</p>${w==='vip'?'<a class="cta r" href="#tet-vip">Xem ưu đãi VIP</a>':isTS(r)&&/quen|than/.test(w)?`<a class="cta r" href="#gold-${w}">Xem mức giảm vàng</a>`:w==='moi'&&r==='dat'?'<a class="cta r" href="#gold-moi">Xem mức mua ngay</a>':''}${isTS(r)?price(r,0):''}${vc?vouchers(0,r):''}</div>`}
- const p=by[t.id],step=/ct2|ct3|ct4|ct6/.test(p.id)&&!isTS(r),sp=say(r,w,t,p);
+ const R=rowOf[r],C=colOf[w],{t,off}=ask(r,w,Q),un=r==='cn'?'món':'chỉ',head=`<p class="ctx">Khách ${C[1]}, ${R[1]} <span>${R[2]}</span></p>`,vc=/^(gold|dat|nt|ts24|tsvt|tetn)$/.test(r);
+ if(!t){const alt=noChi(r)&&/quen|than/.test(w)?`Mức Khách ${C[1]} chỉ tính cho vàng tích luỹ và KGBG. Khách lấy thêm từ 0,1 chỉ thì được ${w==='than'?100:50}.000đ mỗi chỉ.`:off[0]||'Ngày này không có chương trình phù hợp.';
+  return`<div class="ans">${head}<p class="tot sm0">Không có mức giảm</p><p>${alt}</p>${w==='vip'?'<a class="cta r" href="#tet-vip">Xem ưu đãi VIP</a>':noChi(r)&&/quen|than/.test(w)?`<a class="cta r" href="#gold-${w}">Xem mức giảm vàng</a>`:w==='moi'&&r==='dat'?'<a class="cta r" href="#gold-moi">Xem mức mua ngay</a>':''}${isTS(r)?price(r,0):''}${vc?vouchers(0,r):''}</div>`}
+ const p=by[t.id],step=/ct2|ct3|ct4|ct6/.test(p.id)&&!noChi(r),sp=say(r,w,t,p);
  return info(p,`<div class="ans">${head}<p class="tot">${step?vnd(t.v):vnd(t.v)}</p><p class="mut">${step?t.f:'mỗi bill'}</p>
  ${step?`<div class="qq"><span class="nb"><button data-q="-1" aria-label="Bớt 1">−</button><input id="qty" inputmode="decimal" value="${String(Q).replace('.',',')}" aria-label="Số ${un}"><button data-q="1" aria-label="Thêm 1">+</button></span><span>${un}</span>${r==='cn'?'':[2,5,10].map(x=>`<button class="ch" data-qs="${x}">${String(x).replace('.',',')}</button>`).join('')}</div>`:''}
  <div class="say"><p>${sp}</p><button data-copy="${esc(sp)}" data-m="Đã sao chép câu tư vấn">${IC.copy} Sao chép</button></div>${isTS(r)?price(r,t.v):''}${vc?vouchers(t.v,r):''}${better(r,w)}</div>`)}
@@ -75,7 +81,7 @@ const headP=p=>`<div class="ans"><p class="ctx">CT${p.no}. ${p.n}</p><p class="t
 const HINT=`<div class="ans hint"><h2>Chọn một ô trong bảng</h2><p>Mức giảm, câu nói với khách, mã nhập máy và điều kiện sẽ hiện ở đây.</p><ol class="rl">${RULES.slice(0,3).map(x=>`<li><span>${x}</span></li>`).join('')}</ol></div>`;
 const wide=()=>innerWidth>=900;
 function panel(keep){
- const el=$('#pn');if(!el)return;const m=/^(gold|dat|ts24|tsvt|cn|tet|tetn)-(moi|quen|than|vip)$/.exec(open),y=el.scrollTop,ty=!!open&&!wide();
+ const el=$('#pn');if(!el)return;const m=/^(gold|dat|nt|ts24|tsvt|cn|tet|tetn)-(moi|quen|than|vip)$/.exec(open),y=el.scrollTop,ty=!!open&&!wide();
  el.innerHTML=(open?`<button class="pc" data-close aria-label="Đóng">${IC.x}</button>`:'')+(m?answer(m[1],m[2]):by[open]?info(by[open],headP(by[open])):HINT);
  el.scrollTop=keep?y:0;el.classList.toggle('on',!!open);$('#sd').classList.toggle('on',!!open);document.body.style.overflow=ty?'hidden':'';
  document.querySelectorAll('#view a[href^="#"]').forEach(a=>{if(a.closest('#pn'))return;const on=!!open&&a.hash==='#'+open;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}
@@ -87,14 +93,14 @@ function qty(v,typing){const cn=open.startsWith('cn');Q=cn?Math.max(1,Math.round
 const bump=b=>{const d=b.dataset;
  if(d.q){const n=+d.q,st=!open.startsWith('cn')&&(Q<1||(Q===1&&n<0))?.1:1;qty(Q+n*st)}
  else{S[d.n]=Math.max(0,Math.round((S[d.n]+ +d.d)*100)/100);$('#n-'+d.n).value=String(S[d.n]).replace('.',',');out()}};
-const rowP=p=>{const s=status(p);return`<a class="pr g-${p.g}" href="#${p.id}"><b>${p.amt}</b><span><strong>CT${p.no}. ${p.n}</strong><small>${p.sum}</small></span><span class="st ${s[0]}">${s[1]}</span></a>`};
+const rowP=p=>{const s=status(p);return`<a class="pr g-${p.g}" href="#${p.id}"><b>${p.amt}</b><span><strong>CT${p.no}. ${p.n}</strong><small>${p.sum}</small></span><span class="st ${p.cho?'cho':s[0]}">${p.cho?(s[0]==='soon'?s[1]+', chờ cài hệ thống':'Chờ cài hệ thống'):s[1]}</span></a>`};
 function results(){
  $('#clr').hidden=!F.q;const L=$('#list');
  if(F.q){const l=P.filter(p=>hit(p.key,F.q)),sp=SP.filter(s=>hit(spKey(s),F.q));
   L.innerHTML=(l.length?`<div class="hd"><h2>Chương trình</h2><span>${l.length} kết quả</span></div><div class="prs">${l.map(rowP).join('')}</div>`:'')+(sp.length?`<div class="hd"><h2>Mẫu pre-order</h2><span>${sp.length} mẫu</span></div><div class="grid g2">${sp.map(spCard).join('')}</div>`:'')||'<div class="none" style="margin-top:22px">Không tìm thấy chương trình hoặc mã sản phẩm phù hợp.</div>'}
  else L.innerHTML=`<div class="mh"><h1>Khách nào, mua gì?</h1><label>Ngày <input class="date" id="d" type="date" value="${S.date}" min="2026-12-31" max="2027-03-31"></label></div>${matrix()}
- <div class="hd"><h2>Voucher, khách VIP và quà tặng</h2></div><div class="tiles">${[['ct7','Mã PRE50','nhận hàng, mua thêm'],['ct8','App Sổ Vàng','đăng ký lần đầu'],['ct9','Voucher tháng 3','Kim Gia Bảo tích luỹ'],['ct12','Khách VIP','mẫu Tết Thần Tài'],['ct10','Thếp lì xì','nhận hàng pre-order'],['ct11','Hộp tứ tượng','đủ bộ 4 món']].map(x=>`<a class="ti g-${by[x[0]].g}" href="#${x[0]}"><b>${by[x[0]].amt}</b><strong>${x[1]}</strong><small>${x[2]}</small></a>`).join('')}</div>
- <div class="hd"><h2>Tất cả chương trình</h2><span>${P.length} CTKM</span></div><div class="prs">${P.map(rowP).join('')}</div>`;
+ <div class="hd"><h2>Voucher, khách VIP và quà tặng</h2></div><div class="tiles">${[['ct7','Mã PRE50','nhận hàng, mua thêm'],['ct8','App Sổ Vàng','đăng ký lần đầu'],['ct9','Voucher tháng 3','Kim Gia Bảo tích luỹ'],['ct12','Khách VIP','mẫu Tết Thần Tài'],['ct10','Thếp lì xì','nhận hàng pre-order'],['ct11','Hộp tứ phương','đủ bộ 4 món']].map(x=>`<a class="ti g-${by[x[0]].g}" href="#${x[0]}"><b>${by[x[0]].amt}</b><strong>${x[1]}</strong><small>${x[2]}</small></a>`).join('')}</div>
+ ${[['Đang áp dụng',p=>!p.cho&&status(p)[0]==='run'],['Sắp áp dụng',p=>p.cho?status(p)[0]!=='end':status(p)[0]==='soon'],['Đã kết thúc',p=>status(p)[0]==='end']].map(([t,f])=>{const l=P.filter(f);return l.length?`<div class="hd"><h2>${t}</h2><span>${l.length} chương trình</span></div><div class="prs">${l.map(rowP).join('')}</div>`:''}).join('')}`;
  panel(1)}
 function home(){
  $('#view').innerHTML=`<section class="hero s"><div class="w"><label class="find">${IC.find}<input id="q" type="search" placeholder="Tìm tên, sản phẩm, mã SKU" aria-label="Tìm kiếm" value="${esc(F.q)}" autocomplete="off"><button id="clr" aria-label="Xoá tìm kiếm">${IC.x}</button></label>
@@ -102,6 +108,19 @@ function home(){
  <div class="w two"><div id="list"></div><div id="sd" data-close></div><aside id="pn" aria-label="Chi tiết ưu đãi" tabindex="-1"></aside></div>`;
  $('#q').addEventListener('input',e=>{F.q=e.target.value.trim();results()});$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});results()}
 
+let LT='',LQ='';
+function loi(){const l=LOI.filter(x=>(!LT||x[0]===LT||x[0]==='Mọi mã')&&(!LQ||hit(fold(x[1]),LQ)));
+ $('#loi').innerHTML=l.map(x=>`<details><summary><span class="k">${x[0]}</span>${x[1]}</summary><p><b>Lý do:</b> ${x[2]}</p><p class="xl"><b>Cách xử lý:</b> ${x[3]}</p></details>`).join('')||'<div class="none">Không có lỗi này trong bảng. Chụp màn hình, ghi SĐT khách và gửi nhóm hỗ trợ.</div>';
+ document.querySelectorAll('[data-lt]').forEach(b=>{const on=b.dataset.lt===LT;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function maloi(keep){const y=scrollY;
+ const M=[['CT1–CT4','Khách Mới, Quen, Thân','ct1',KH27],['CT5','Pre-order Tết','ct5',by.ct5.op],['CT12','Khách VIP, mẫu Tết','ct12',by.ct12.op],['CT7','Nhận hàng, mua thêm','ct7',by.ct7.op],['CT6','KGBG cá nhân hoá','ct6',{ct:'KGBG_canhan_hoa',ko:1}]];
+ $('#view').innerHTML=`<div class="w pg"><h1>Mã và lỗi</h1><p>Chọn đúng chương trình, nhập đúng mã. Máy báo lỗi thì tra câu báo lỗi bên dưới.</p>
+ <div class="hd"><h2>Bảng mã</h2><span>chạm để sao chép</span></div><div class="grid ma">${M.map(m=>`<div class="mc"><a href="#${m[2]}"><b>${m[0]}</b><span>${m[1]}</span></a>${skuRow('Chọn',m[3].ct,1)}${m[3].ma?skuRow('Nhập mã',m[3].ma,1):`<p>${m[3].ko?'Không nhập mã, chọn trong danh sách CTKM trên Odoo.':'Nhập '+m[3].rieng+', đúng SĐT.'}</p>`}</div>`).join('')}</div>
+ <div class="cam"><div><div class="hd"><h2>Tra lỗi</h2></div><label class="find ln">${IC.find}<input id="lq" type="search" placeholder="Gõ vài chữ trong câu báo lỗi" aria-label="Tìm câu báo lỗi" value="${esc(LQ)}" autocomplete="off"></label><div class="bar" style="padding-top:12px">${[['','Tất cả'],['KHACH27','KHACH27'],['PRE50','PRE50']].map(x=>`<button class="ch" data-lt="${x[0]}">${x[1]}</button>`).join('')}</div><div id="loi"></div></div>
+ <div><div class="hd"><h2>Khi không áp được</h2></div><p class="note"><b>Không hứa với khách.</b> Chụp màn hình lỗi, ghi SĐT khách, gửi nhóm hỗ trợ để hỏi Marketing. Mọi ngoại lệ về ngày dùng, số bill, nhóm khách, nhóm hàng do Marketing quyết định. Chiết khấu tay chỉ dùng khi cửa hàng trưởng quyết định và xác nhận.</p>
+ <div class="hd"><h2>Huỷ voucher đã áp</h2></div><p style="margin-bottom:14px">Dùng khi áp nhầm, sửa đơn, đổi khách hoặc bỏ đơn để làm đơn mới.</p>${ol(HUY)}<p class="note w8">Huỷ đơn hoặc bỏ dở đơn <b>không tự trả lượt</b>. Phải bấm Hủy voucher ở đơn đang giữ voucher trước, nếu không đơn mới sẽ báo khách đã dùng ưu đãi. App chưa có nút huỷ: làm trên Odoo máy tính hoặc nhờ quản lý cửa hàng.</p></div></div>
+ <div class="hd"><h2>Các bước áp mã</h2></div><div class="may">${[['may','Odoo máy tính'],['app','App HRM POS']].map(x=>`<button class="ch${MAY===x[0]?' on':''}" data-may="${x[0]}" aria-pressed="${MAY===x[0]}">${x[1]}</button>`).join('')}</div><p class="mut" style="margin:10px 0 16px">Ví dụ với KHACH27. Các mã khác làm giống vậy, chỉ đổi tên chương trình và mã nhập.</p>${ol(OP[MAY](KH27))}</div>`;
+ $('#lq').addEventListener('input',e=>{LQ=e.target.value.trim();loi()});loi();if(keep===1)scrollTo(0,y)}
 function tinh(){
  const seg=(k,o)=>`<div class="seg">${o.map(([v,t])=>`<button class="ch${String(S[k])===String(v)?' on':''}" data-s="${k}" data-v="${v}" aria-pressed="${String(S[k])===String(v)}">${t}</button>`).join('')}</div>`,
  num=(k,t,d,st)=>`<div class="num"><label for="n-${k}">${t}<small>${d}</small></label><span class="nb"><button data-n="${k}" data-d="-${st}" aria-label="Giảm">−</button><input id="n-${k}" inputmode="decimal" value="${String(S[k]).replace('.',',')}"><button data-n="${k}" data-d="${st}" aria-label="Tăng">+</button></span></div>`,
@@ -109,8 +128,8 @@ function tinh(){
  $('#view').innerHTML=`<div class="w pg"><h1>Tính khi mua nhiều món</h1><p>Khách mua nhiều loại hàng một lúc: trang báo cách tách bill để được giảm nhiều nhất.</p><div class="cal"><div>
  <fieldset class="fs"><legend>Ngày mua</legend><input class="date" id="d" type="date" aria-label="Ngày mua" value="${S.date}" min="2026-12-31" max="2027-03-31"></fieldset>
  <fieldset class="fs"><legend>Khách mua ở đâu?</legend>${seg('k',[['mb','Cửa hàng miền Bắc'],['mn','Cửa hàng miền Nam'],['on','Website, Socom']])}</fieldset>
- <fieldset class="fs"><legend>Số bill từ 01/01/2026, chưa tính bill này</legend>${seg('b',[[0,'0–1 bill<br>Khách Mới'],[2,'2–4 bill<br>Khách Quen'],[5,'Từ 5 bill<br>Khách Thân']])}${tg('vip','Khách trong danh sách VIP','Có mã BTMH… trong Zalo, dùng CT12')}</fieldset>
- <fieldset class="fs"><legend>Khách mua gì?</legend>${num('g','Vàng tích luỹ, KGBG','Số chỉ, không gồm mẫu cá nhân hoá',.1)}${num('cn','KGBG cá nhân hoá','Long Phụng, Khai Sinh, số sản phẩm',1)}${tg('ts24','Trang sức 24K','Tiền vàng cộng tiền công, hàng có sẵn')}${tg('tsvt','Trang sức vàng tây','Giá trọn gói, hàng có sẵn')}${tg('other','Nhóm hàng khác','Hàng có sẵn')}${tg('pre','Đây là đơn đặt trước','Không phải pre-order Tết Thần Tài')}</fieldset>
+ <fieldset class="fs"><legend>Số bill từ 01/01/2026, chưa tính bill này</legend>${seg('b',[[0,'0–1 bill<br>Khách Mới'],[2,'2–4 bill<br>Khách Quen'],[5,'Từ 5 bill<br>Khách Thân']])}${tg('vip','Khách trong danh sách VIP','Có mã riêng trong Zalo, dùng CT12')}</fieldset>
+ <fieldset class="fs"><legend>Khách mua gì?</legend>${num('g','Vàng tích luỹ, KGBG','Số chỉ, không gồm mẫu cá nhân hoá',.1)}${num('cn','KGBG cá nhân hoá','Long Phụng, Khai Sinh, số sản phẩm',1)}${tg('nt','Nhẫn tròn trơn 24K, vàng SJC','Không tính là vàng tích luỹ')}${tg('ts24','Trang sức 24K','Tiền vàng cộng tiền công, hàng có sẵn')}${tg('tsvt','Trang sức vàng tây','Giá trọn gói, hàng có sẵn')}${tg('other','Nhóm hàng khác','Hàng có sẵn')}${tg('pre','Đây là đơn đặt trước','Không phải pre-order Tết Thần Tài')}</fieldset>
  <fieldset class="fs"><legend>Khách lấy mẫu Tết Thần Tài?</legend>${tg('po','Pre-order mẫu tích trữ, KGBG','Vô Sự Bài, Kim Môn, Tứ Phương...')}${tg('pj','Pre-order mẫu trang sức','Charm 24K, hoặc charm và mặt dây vàng tây 10K')}${S.vip?tg('tn','Mẫu Tết có sẵn, mua trực tiếp','Mức riêng cho khách VIP'):''}</fieldset>
  <fieldset class="fs"><legend>Khách có voucher?</legend>${tg('v7','Voucher nhận hàng PRE50')}${S.v7?tg('big','Bill mua thêm từ 1.500.000đ'):''}${tg('v8','Voucher App Sổ Vàng')}${tg('v9','Voucher tháng 3','Chỉ cho Kim Gia Bảo tích luỹ, không tính KGBG')}</fieldset></div>
  <div class="res"><div class="fr"><div id="out" aria-live="polite"></div></div></div></div></div>`;out()}
@@ -130,7 +149,7 @@ function tuvan(){
  <div class="cam"><div>${h('Khi khách còn phân vân')}${say(TV.dap)}</div><div>${h('5 bước cuộc gọi')}${say(TV.goi)}</div><div>${h('Câu chào theo khách')}${say(TV.chao)}</div><div>${h('Gợi ý mẫu theo nhu cầu')}${dl(TV.goiy)}</div><div>${h('Phiếu khách từ online','mốc giờ là đề xuất')}${dl(TV.phieu)}</div><div>${h('Khi gặp tình huống')}${dl(TV.xuly)}</div></div></div>`}
 function pre(){
  $('#view').innerHTML=`<div class="w pg">${ptab('pre-order')}<h1>Pre-order Tết Thần Tài</h1><p>Giảm 100.000đ mỗi đơn cọc, khách VIP 150.000đ. Tra mã, ngày hẹn nhận và ngày hàng dự kiến về của từng mẫu.</p>
- <div class="dot">${BST.map(b=>`<div><h2>${b.n}</h2><dl><dt>Nhận đặt</dt><dd>${dm(b.open)}–${dm(b.close)}, ${b.at.toLowerCase()}</dd><dt>Hẹn nhận</dt><dd>${b.hen}</dd><dt>Hàng về</dt><dd>${b.ve}</dd><dt>Lưu ý</dt><dd>${b.q}</dd></dl></div>`).join('')}</div>
+ <p class="note w8" style="margin-top:16px">Ưu đãi pre-order áp đến 28/01 theo thông báo 01/01. Lịch từng bộ dưới đây ghi đóng 18/01: từ 19/01, xem trang pre-order còn nhận mẫu đó không rồi mới báo khách. Từ 29/01 đến 05/02 không nhận.</p><div class="dot">${BST.map(b=>`<div><h2>${b.n}</h2><dl><dt>Nhận đặt</dt><dd>${dm(b.open)}–${dm(b.close)}, ${b.at.toLowerCase()}</dd><dt>Hẹn nhận</dt><dd>${b.hen}</dd><dt>Hàng về</dt><dd>${b.ve}</dd><dt>Lưu ý</dt><dd>${b.q}</dd></dl></div>`).join('')}</div>
  <div class="bar">${[['','Tất cả mẫu'],...BST.map(b=>[b.id,b.n])].map(b=>`<button class="ch${B===b[0]?' on':''}" data-b="${b[0]}" aria-pressed="${B===b[0]}">${b[1]}</button>`).join('')}</div>
  ${BST.filter(b=>!B||b.id===B).map(b=>{const x=SP.filter(s=>s[0]===b.id);return`<div class="hd"><h2>${b.n}</h2><span>${x.length} dòng sản phẩm</span></div><div class="grid" style="align-items:start">${x.map(spCard).join('')}</div>`}).join('')}
  <div class="hd"><h2>Không nhận pre-order</h2></div><dl class="fa">${NOPRE.map(x=>`<div><dd><b>${x[0]}</b></dd><dt>${x[1]}</dt></div>`).join('')}</dl><a class="cta r" href="#ct5" style="margin-top:22px">Xem thao tác lập đơn cọc</a></div>`}
@@ -164,14 +183,14 @@ function cam(){
  <div class="cam"><div><div class="hd"><h2>Quy tắc chung</h2></div><ol class="rl">${RULES.map(r=>`<li><span>${r}</span></li>`).join('')}</ol></div><div><div class="hd"><h2>Hỏi nhanh</h2></div>${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></div></div>`;
  moc();$('#cal').scrollLeft=Math.max(0,(t>=0&&t<ND&&(TODAY.slice(5,7)===TH||t===0)?t-1:dn(`2027-${TH}-01`))*DW)}
 
-const V={'tra-cuu':home,tinh,'pre-order':pre,'tu-van':tuvan,'cam-nang':cam};let cur='',lastY=0;
+const V={'tra-cuu':home,tinh,'pre-order':pre,'tu-van':tuvan,'ma-loi':maloi,'cam-nang':cam};let cur='',lastY=0;
 function route(){
- const h=location.hash.slice(1),v=V[h]?h:'tra-cuu',o=v==='tra-cuu'&&(by[h]||/^(gold|dat|ts24|tsvt|cn|tet|tetn)-(moi|quen|than|vip)$/.test(h))?h:'',same=cur==='tra-cuu'&&v===cur;
+ const h=location.hash.slice(1),v=V[h]?h:'tra-cuu',o=v==='tra-cuu'&&(by[h]||/^(gold|dat|nt|ts24|tsvt|cn|tet|tetn)-(moi|quen|than|vip)$/.test(h))?h:'',same=cur==='tra-cuu'&&v===cur;
  if(o!==open&&!(open.split('-')[0]===o.split('-')[0]))Q=1;open=o;
  if(same)panel();else{document.body.style.overflow='';V[v]();cur=v;scrollTo(0,v==='tra-cuu'?lastY:0)}
  if(o&&!wide())$('#pn').focus({preventScroll:true});
  document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+(v==='tu-van'?'pre-order':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- document.title=(by[o]?`CT${by[o].no}. ${by[o].n}`:{tinh:'Tính nhiều món','pre-order':'Pre-order','tu-van':'Tư vấn và chốt đơn','cam-nang':'Cẩm nang'}[v]||'Tra nhanh')+' | BTMH CTKM Guide'}
+ document.title=(by[o]?`CT${by[o].no}. ${by[o].n}`:{tinh:'Tính nhiều món','pre-order':'Pre-order','tu-van':'Tư vấn và chốt đơn','ma-loi':'Mã và lỗi','cam-nang':'Cẩm nang'}[v]||'Tra nhanh')+' | BTMH CTKM Guide'}
 addEventListener('scroll',()=>{if(cur==='tra-cuu')lastY=scrollY},{passive:true});addEventListener('resize',()=>{if(cur==='tra-cuu')document.body.style.overflow=open&&!wide()?'hidden':''});
 let tt;const toast=m=>{const t=$('#ts');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
 async function copy(t,m){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return toast('Không sao chép được, hãy gõ tay: '+t)}toast(m||'Đã sao chép '+t)}
@@ -193,6 +212,8 @@ document.addEventListener('click',e=>{const t=e.target,b=t.closest('button');
  else if(d.q||d.n)bump(b);
  else if(d.qs)qty(+d.qs);
  else if(b.id==='clr'){F.q='';$('#q').value='';results();$('#q').focus()}
+ else if(d.may){MAY=d.may;try{localStorage.setItem('ctkm-may',MAY)}catch{}if(cur==='tra-cuu')panel(1);else maloi(1)}
+ else if(d.lt!==undefined){LT=d.lt;loi()}
  else if(d.th){TH=d.th;moc();$('#cal').scrollTo({left:dn(`2027-${TH}-01`)*DW,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
  else if(d.b!==undefined){B=d.b;const y=scrollY;pre();scrollTo(0,y)}
  else if(d.s){S[d.s]=d.s==='b'?+d.v:d.v;if(d.s==='k')try{localStorage.setItem('ctkm-noi',d.v)}catch{}document.querySelectorAll(`[data-s=${d.s}]`).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});out()}});

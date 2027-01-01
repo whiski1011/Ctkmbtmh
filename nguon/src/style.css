@@ -109,3 +109,10 @@ html,body,a,button,label,input,summary,.nb,.num,.qq{touch-action:manipulation}bu
 .chot{display:grid;gap:12px;margin-top:20px}.chot>div{background:var(--silk);background-size:200% 100%;color:#fff;padding:18px}.chot h2{font-size:23px;color:var(--champ);margin-bottom:8px}.chot ol{counter-reset:c}.chot ol li{counter-increment:c;display:flex;gap:12px;padding:6px 0;align-items:baseline}.chot ol li:before{content:counter(c);font:600 21px/1 var(--sf);color:var(--champ);width:16px}.chot .kg{background:var(--paper);color:var(--ink)}.chot .kg h2{color:var(--red)}
 .tv{border-top:1px solid var(--line)}.tv li{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}.tv p{margin-top:3px}.tv small{display:block;color:var(--mut);font-size:14px;margin-top:3px}.tv button{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--gold)}.tv button:hover{color:var(--red)}
 @media(min-width:900px){.ptab{display:flex}.ptab a{padding:0 20px}.chot{grid-template-columns:1fr 1fr;gap:18px}.chot>div{padding:24px}}
+/* mã và lỗi */
+.may{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.may .ch{text-align:center;padding:0 8px}.ct2{border:0;border-top:1px solid var(--line)}.ct2 .steps{margin-top:6px}
+.mc{background:#fff;border:1px solid var(--champ);padding:14px}.mc>a{display:block;text-decoration:none}.mc>a b{font:600 22px/1.15 var(--sf);color:var(--red);margin-right:8px}.mc>a span{color:var(--mut);font-size:15px}.mc p{font-size:15px;margin-top:10px}.mc .sku.big{background:var(--cream)}.mc .sku.big b{white-space:nowrap}
+.ln{border:1px solid var(--gold);background:#fff;margin:0;height:50px}#loi summary{font-size:16px;line-height:1.45}#loi .k{display:inline-block;margin-right:8px;font-size:13px}#loi details p{padding-bottom:8px;color:var(--ink)}#loi .xl{background:#e8f1ea;padding:10px 12px;margin-bottom:14px}
+.st.cho{color:var(--mut);font-weight:600;white-space:normal}
+@media(max-width:899px){#nav a{padding-inline:0}}@media(max-width:359px){#nav a{font-size:12.5px}}
+@media(min-width:900px){.may{display:flex}.may .ch{padding:0 20px}#nav a{padding:0 14px}}
