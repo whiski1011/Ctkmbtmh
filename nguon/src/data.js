@@ -45,12 +45,12 @@ const P=[
  dau:'Tất cả cửa hàng và kênh Socom.',
  muc:'100.000đ mỗi chỉ, tức 10.000đ cho 0,1 chỉ. Không giới hạn số chỉ.',gh:'1 bill mỗi khách mỗi ngày.',
  kl:KL,no_:[VIPX,KHONGTL,'Trang sức 24K và trang sức vàng tây'],cong:ALONE,vd:[['Có 6 bill, mua 3 chỉ','300.000đ']],op:KH27},
-{id:'ct5',no:5,g:'pre',n:'Pre-order Tết Thần Tài',amt:'100K',per:'mỗi bill',who:['all'],at:['mb','mn','web','so'],win:[['2026-12-31','2027-01-28'],['2027-02-06','2027-02-10']],
+{id:'ct5',no:5,g:'pre',n:'Pre-order Tết Thần Tài',amt:'100K',per:'mỗi bill',who:['all'],at:['mb','mn','web','so'],win:[['2026-12-31','2027-01-18'],['2027-02-06','2027-02-10']],
  sum:'Chỉ áp dụng cho đơn cọc các mẫu Tết Thần Tài',
  ai:'Mọi khách. Khách VIP có mã riêng dùng CT12 (150.000đ) vì mức cao hơn.',gi:'Đơn cọc các sản phẩm trong danh sách pre-order Tết Thần Tài 2027, khách thanh toán đủ.',
- dau:'31/12–28/01: cửa hàng, website và Socom. 06–10/02: chỉ mở trên website, cửa hàng khoá. Từ 29/01 đến 05/02 không nhận pre-order.',
+ dau:'31/12–18/01: cửa hàng, website và Socom. 06–10/02: chỉ mở trên website, cửa hàng khoá. Từ 19/01 đến 05/02 không nhận pre-order.',
  muc:'100.000đ mỗi bill, đặt 1 chỉ hay 5 chỉ đều như nhau. Giữ giá lúc khách trả tiền.',gh:'Không giới hạn số lần.',
- han:'Ưu đãi áp đến 28/01. Lịch từng bộ sưu tập đang ghi đóng 18/01, nên từ 19/01 cần xem trang pre-order còn nhận mẫu đó không.',
+ han:'Ngũ Phúc Vô Sự nhận đặt 31/12–18/01. Dương Dương Cát Lộc và Tứ Phương Tụ Lộc nhận đặt 08–18/01. Đợt Tết 06–10/02 chỉ có Tứ Phương Tụ Lộc, trên website.',
  no_:['Tứ Phương Tụ Lộc KGB Collection','Đơn mua ngay'],cong:'Thay cho mức mua ngay, không cộng KHACH27. Vẫn nhận thêm thếp lì xì (CT10) và hộp đựng (CT11).',
  warn:'Trang sức pre-order phải tách đơn: một đơn cọc tích trữ và một đơn chế tác riêng. Trang sức ngoài danh sách pre-order cũng tách đơn riêng.',
  vd:[['Pre-order 1 chỉ','100.000đ'],['Pre-order 5 chỉ','100.000đ'],['Khách Thân mua ngay 2 chỉ có sẵn, để so sánh','200.000đ (CT4)']],
@@ -102,7 +102,7 @@ const P=[
  sum:'Khách VIP pre-order hoặc mua trực tiếp mẫu Tết Thần Tài',
  ai:'Khách VIP được Marketing gửi mã riêng qua Zalo. Đơn phải đúng SĐT của khách.',gi:'Đơn có ít nhất 1 món thuộc Bộ sưu tập Tết Thần Tài 2027, bán ngay hoặc đặt trước đều được. Không cần mua đủ bộ mini charm.',
  dau:'Tất cả cửa hàng, website và Socom. Pre-order 06–10/02 chỉ mở trên website.',muc:'150.000đ mỗi bill. Giữ giá lúc khách trả tiền.',gh:'Một mã dùng được cho nhiều bill.',
- han:'Pre-order: 31/12–28/01 và 06–10/02, theo từng đợt. Mua trực tiếp: đến hết 28/02/2027.',
+ han:'Pre-order: 31/12–18/01 và 06–10/02, theo từng đợt. Mua trực tiếp: đến hết 28/02/2027.',
  no_:['Tứ Phương Tụ Lộc KGB Collection'],cong:'Thay cho mức mua ngay, không cộng với CTKM khác. Vẫn nhận thêm thếp lì xì (CT10) và hộp đựng (CT11).',
  warn:'Khách VIP không dùng KHACH27 (CT1 đến CT4). Trang sức vẫn tách đơn: một đơn cọc tích trữ và một đơn chế tác riêng.',
  vcNote:'Mã voucher: khách mở Zalo đọc <b>mã riêng</b> (dạng BTMH…). Mã gắn với SĐT, sai SĐT sẽ bị từ chối.',
@@ -163,11 +163,11 @@ const FAQ=[
 ['Khách trả bằng tiền mặt được không?','Từ 20 triệu đồng một ngày, khách phải trả qua ngân hàng. Chỉ nhận vào tài khoản công ty, không nhận qua tài khoản cá nhân.'],
 ['Đặt trước có kịp trước Tết không?','Hàng đợt Vô Sự dự kiến về từ 10 đến 31/01, Mùng 1 Tết là 06/02. Ngày nhận của khách ghi trong tin xác nhận, không hứa sớm hơn lịch.'],
 ['Pre-order trên website bao lâu nhận được hàng?','Khoảng 10–15 ngày từ khi đặt hàng thành công. Hà Nội và TP.HCM ra cửa hàng nhận, tỉnh khác giao tận nhà.'],
-['Sau ngày 18/01 khách còn pre-order được không?','Thông báo 01/01 cho áp ưu đãi pre-order đến 28/01, còn lịch từng bộ sưu tập ghi đóng 18/01. Từ 19/01, xem trang pre-order còn nhận mẫu đó không rồi mới báo khách. Từ 29/01 đến 05/02 không nhận pre-order: mẫu nào có sẵn thì bán theo mức mua ngay.']];
+['Sau ngày 18/01 khách còn pre-order được không?','Không. Cả ba bộ sưu tập đóng pre-order hết ngày 18/01. Từ 19/01, mẫu nào có sẵn thì bán theo mức mua ngay. Riêng Tứ Phương Tụ Lộc mở thêm 06–10/02, chỉ trên website, nhận hàng từ 15/02.']];
 // Lịch chạy: [nhóm, [[tên, chương trình mở khi chạm, màu, [[từ, đến, chữ trên thanh, nhạt?]]]]]
 const CAL=[
 ['Mua ngay',[['CT1. Khách Mới miền Bắc, website','ct1','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT2. Khách Mới TP.HCM','ct2','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT3. Khách Quen','ct3','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT4. Khách Thân','ct4','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT6. KGBG cá nhân hoá','ct6','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]]]],
-['Pre-order Tết Thần Tài',[['CT5. Hạn áp ưu đãi','ct5','pre',[['2026-12-31','2027-01-28','31/12–28/01'],['2027-02-06','2027-02-10','06–10/02, chỉ website']]],['CT5. Ngũ Phúc Vô Sự','ct5','pre',[['2026-12-31','2027-01-18','31/12–18/01']]],['CT5. Dương Dương Cát Lộc','ct5','pre',[['2027-01-08','2027-01-18','08–18/01']]],['CT5. Tứ Phương Tụ Lộc','ct5','pre',[['2027-01-08','2027-01-18','08–18/01'],['2027-02-06','2027-02-10','06–10/02, chỉ website']]],['CT12. Khách VIP, mẫu Tết','ct12','pre',[['2026-12-31','2027-02-28','31/12–28/02, gồm cả mua trực tiếp']]]]],
+['Pre-order Tết Thần Tài',[['CT5. Hạn áp ưu đãi','ct5','pre',[['2026-12-31','2027-01-18','31/12–18/01'],['2027-02-06','2027-02-10','06–10/02, chỉ website']]],['CT5. Ngũ Phúc Vô Sự','ct5','pre',[['2026-12-31','2027-01-18','31/12–18/01']]],['CT5. Dương Dương Cát Lộc','ct5','pre',[['2027-01-08','2027-01-18','08–18/01']]],['CT5. Tứ Phương Tụ Lộc','ct5','pre',[['2027-01-08','2027-01-18','08–18/01'],['2027-02-06','2027-02-10','06–10/02, chỉ website']]],['CT12. Khách VIP, mẫu Tết','ct12','pre',[['2026-12-31','2027-02-28','31/12–28/02, gồm cả mua trực tiếp']]]]],
 ['Nhận hàng pre-order',[['Ngũ Phúc Vô Sự','pre-order','nhan',[['2027-01-10','2027-01-31','10–31/01']]],['Dương Dương Cát Lộc','pre-order','nhan',[['2027-01-15','2027-01-22','15–22/01, charm 23/01']]],['Tứ Phương Tụ Lộc','pre-order','nhan',[['2027-01-18','2027-01-23','18–23/01'],['2027-02-15','2027-02-15','15/02, đợt Tết']]]]],
 ['Voucher và quà',[['CT7. Voucher bán thêm','ct7','voucher',[['2027-01-10','2027-02-28','10/01–28/02']]],['CT8. Voucher App Sổ Vàng','ct8','voucher',[['2027-01-20','2027-02-28','Đăng ký 20/01–28/02'],['2027-03-01','2027-03-31','Chỉ dùng mã, đến 31/03',1]]],['CT9. Voucher tháng 3','ct9','voucher',[['2027-03-01','2027-03-31','01–31/03']]],['CT10. Thếp lì xì','ct10','qua',[['2027-01-10','2027-02-10','10/01–10/02']]],['CT11. Hộp tứ phương','ct11','qua',[['2027-01-08','2027-03-31','Từ 08/01, đến khi có thông báo mới']]]]],
 ['Mốc Tết',[['Cửa hàng nghỉ Tết','','moc',[['2027-02-05','2027-02-09','05–09/02']]],['Mùng 1 Tết','','moc',[['2027-02-06','2027-02-06','06/02']]],['Vía Thần Tài','','moc',[['2027-02-15','2027-02-15','15/02']]]]]];

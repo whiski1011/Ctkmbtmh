@@ -3,11 +3,11 @@ function calc(s){
  const d=s.date,inn=(a,b)=>d>=a&&d<=b,K=1000,out=[],off=[];
  const other=s.other||s.nt||s.ts24||s.tsvt;const kgb=+s.g||0;let g=kgb,cn=+s.cn||0;const mua=inn('2027-01-01','2027-02-28');
  if(cn){if(mua)out.push({t:'KGBG cá nhân hoá',c:[{id:'ct6',v:150*K*cn,f:`150.000đ × ${cn} sản phẩm`}]});else{g+=cn;off.push('KGBG cá nhân hoá (CT6) chỉ áp dụng 01/01–28/02.')}}
- const po=inn('2026-12-31','2027-01-28')||(inn('2027-02-06','2027-02-10')&&s.k==='on');
+ const po=inn('2026-12-31','2027-01-18')||(inn('2027-02-06','2027-02-10')&&s.k==='on');
  const v12=s.vip&&inn('2026-12-31','2027-02-28'),pre=v12?{id:'ct12',v:150*K,f:'150.000đ mỗi bill, khách VIP'}:{id:'ct5',v:100*K,f:'100.000đ mỗi bill'};
  if(s.vip&&s.tn)v12?out.push({t:'Mẫu Tết mua trực tiếp',c:[pre]}):off.push('Khách VIP mua trực tiếp mẫu Tết được giảm (CT12) từ 31/12 đến 28/02.');
- if(s.po||s.pj){if(po){if(inn('2027-01-19','2027-01-28'))off.push('Lịch từng bộ sưu tập ghi đóng 18/01: xem trang pre-order còn nhận mẫu này không trước khi báo khách.');if(s.po)out.push({t:'Đơn cọc tích trữ (pre-order)',c:[pre],gift:1});if(s.pj)out.push({t:'Đơn chế tác trang sức (pre-order)',c:[pre],gift:1})}
-  else off.push(inn('2027-02-06','2027-02-10')?'Pre-order 06–10/02 chỉ mở trên website.':'Ngày này không nhận pre-order (chỉ mở 31/12–28/01, và 06–10/02 trên website).')}
+ if(s.po||s.pj){if(po){if(s.po)out.push({t:'Đơn cọc tích trữ (pre-order)',c:[pre],gift:1});if(s.pj)out.push({t:'Đơn chế tác trang sức (pre-order)',c:[pre],gift:1})}
+  else off.push(inn('2027-02-06','2027-02-10')?'Pre-order 06–10/02 chỉ mở trên website.':'Ngày này không nhận pre-order (chỉ mở 31/12–18/01, và 06–10/02 trên website).')}
  if(g>0||other){const c=[],q=g.toLocaleString('vi-VN');
   if(mua&&s.vip)off.push('Khách VIP có mã riêng không dùng KHACH27 (CT1 đến CT4), chỉ được giảm mẫu Tết (CT12) và KGBG cá nhân hoá (CT6).');
   else if(mua){
