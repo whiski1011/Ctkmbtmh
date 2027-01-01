@@ -240,9 +240,9 @@ const P=[
 {id:'ct5',no:5,g:'pre',n:'Pre-order Tết Thần Tài',amt:'100K',per:'mỗi bill',who:['all'],at:['mb','mn','web','so'],win:[['2026-12-31','2027-01-18'],['2027-02-06','2027-02-10']],
  sum:'Chỉ áp dụng cho đơn cọc các mẫu Tết Thần Tài',
  ai:'Mọi khách. Khách VIP có mã riêng dùng CT12 (150.000đ) vì mức cao hơn.',gi:'Đơn cọc các sản phẩm trong danh sách pre-order Tết Thần Tài 2027, khách thanh toán đủ.',
- dau:'31/12–18/01: cửa hàng, website và Socom. 06–10/02: chỉ mở trên website, cửa hàng khoá. Từ 19/01 đến 05/02 không nhận pre-order.',
+ dau:'Cửa hàng, website và Socom, theo từng đợt (đợt tại cửa hàng đóng 18/01). 06–10/02: chỉ mở trên website, cửa hàng khoá.',
  muc:'100.000đ mỗi bill, đặt 1 chỉ hay 5 chỉ đều như nhau. Giữ giá lúc khách trả tiền.',gh:'Không giới hạn số lần.',
- han:'Ngũ Phúc Vô Sự nhận đặt 31/12–18/01. Dương Dương Cát Lộc và Tứ Phương Tụ Lộc nhận đặt 08–18/01. Đợt Tết 06–10/02 chỉ có Tứ Phương Tụ Lộc, trên website.',
+ han:'Khung chung của CT5: 01–28/01 và 06–10/02 (chỉ website). Trong khung đó, nhận đặt theo từng đợt của Marketing: Ngũ Phúc Vô Sự 31/12–18/01. Dương Dương Cát Lộc và Tứ Phương Tụ Lộc nhận đặt 08–18/01. Đợt Tết 06–10/02 chỉ có Tứ Phương Tụ Lộc, trên website.',
  no_:['Tứ Phương Tụ Lộc KGB Collection','Đơn mua ngay'],cong:'Không cộng KHACH27. Phiếu cọc pre-order máy vẫn nhận KHACH27, mỗi bill chỉ lấy một mức cao nhất: bấm Kiểm tra cả hai mã để so. Quy tắc này đang chờ Marketing chốt chính thức. Vẫn nhận thêm thếp lì xì (CT10) và hộp đựng (CT11).',
  warn:'Khách đặt cả vàng và trang sức thì tách hai đơn: một đơn cọc tích trữ và một đơn chế tác cho trang sức. Trang sức ngoài danh sách pre-order tách thêm đơn riêng để dễ kiểm kê. Giá trang sức pre-order trên phiếu chế tác đang theo công thức cũ, phần giá và mã do Phòng Cung ứng phụ trách.',
  vd:[['Pre-order 1 chỉ','100.000đ'],['Pre-order 5 chỉ','100.000đ'],['Khách Thân mua ngay 2 chỉ có sẵn, để so sánh','200.000đ (CT4)']],
@@ -383,11 +383,11 @@ const FAQ=[
 ['Khách trả bằng tiền mặt được không?','Từ 20 triệu đồng một ngày, khách phải trả qua ngân hàng. Chỉ nhận vào tài khoản công ty, không nhận qua tài khoản cá nhân.'],
 ['Đặt trước có kịp trước Tết không?','Hàng đợt Vô Sự dự kiến về từ 10 đến 31/01, Mùng 1 Tết là 06/02. Ngày nhận của khách ghi trong tin xác nhận, không hứa sớm hơn lịch.'],
 ['Pre-order trên website bao lâu nhận được hàng?','Khoảng 10–15 ngày từ khi đặt hàng thành công. Hà Nội và TP.HCM ra cửa hàng nhận, tỉnh khác giao tận nhà.'],
-['Sau ngày 18/01 khách còn pre-order được không?','Không. Cả ba bộ sưu tập đóng pre-order hết ngày 18/01. Từ 19/01, mẫu nào có sẵn thì bán theo mức mua ngay. Riêng Tứ Phương Tụ Lộc mở thêm 06–10/02, chỉ trên website, nhận hàng từ 15/02.']];
+['Sau ngày 18/01 khách còn pre-order được không?','Không, trừ khi Marketing mở thêm đợt. 01–28/01 là khung chung của CT5, còn nhận đặt theo từng đợt: theo bảng hiện tại, cả ba bộ sưu tập đóng hết ngày 18/01. Từ 19/01, mẫu nào có sẵn thì bán theo mức mua ngay. Riêng Tứ Phương Tụ Lộc mở thêm 06–10/02, chỉ trên website, nhận hàng từ 15/02.']];
 // Lịch chạy: [nhóm, [[tên, chương trình mở khi chạm, màu, [[từ, đến, chữ trên thanh, nhạt?]]]]]
 const CAL=[
 ['Mua ngay',[['CT1. Khách Mới miền Bắc, website','ct1','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT2. Khách Mới TP.HCM','ct2','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT3. Khách Quen','ct3','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT4. Khách Thân','ct4','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT6. KGBG cá nhân hoá','ct6','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT13. Sale theo danh mục','ct13','ngay',[['2027-01-01','2027-02-15','01/01–15/02']]],['CT14. Tiền công 24K','ct14','ngay',[['2027-01-01','2027-02-15','01/01–15/02']]]]],
-['Pre-order Tết Thần Tài',[['CT5. Hạn áp ưu đãi','ct5','pre',[['2026-12-31','2027-01-18','31/12–18/01'],['2027-02-06','2027-02-10','06–10/02, chỉ website']]],['CT5. Ngũ Phúc Vô Sự','ct5','pre',[['2026-12-31','2027-01-18','31/12–18/01']]],['CT5. Dương Dương Cát Lộc','ct5','pre',[['2027-01-08','2027-01-18','08–18/01']]],['CT5. Tứ Phương Tụ Lộc','ct5','pre',[['2027-01-08','2027-01-18','08–18/01'],['2027-02-06','2027-02-10','06–10/02, chỉ website']]],['CT12. Khách VIP, mẫu Tết','ct12','pre',[['2026-12-31','2027-02-28','31/12–28/02, gồm cả mua trực tiếp']]]]],
+['Pre-order Tết Thần Tài',[['CT5. Khung chung','ct5','pre',[['2027-01-01','2027-01-28','Khung chung 01–28/01',1],['2027-02-06','2027-02-10','06–10/02, chỉ website',1]]],['Đợt Ngũ Phúc Vô Sự','ct5','pre',[['2026-12-31','2027-01-18','31/12–18/01']]],['Đợt Dương Dương Cát Lộc','ct5','pre',[['2027-01-08','2027-01-18','08–18/01']]],['Đợt Tứ Phương Tụ Lộc','ct5','pre',[['2027-01-08','2027-01-18','08–18/01'],['2027-02-06','2027-02-10','06–10/02, chỉ website']]],['CT12. Khách VIP, mẫu Tết','ct12','pre',[['2026-12-31','2027-02-28','31/12–28/02, gồm cả mua trực tiếp']]]]],
 ['Nhận hàng pre-order',[['Ngũ Phúc Vô Sự','pre-order','nhan',[['2027-01-10','2027-01-31','10–31/01']]],['Dương Dương Cát Lộc','pre-order','nhan',[['2027-01-15','2027-01-22','15–22/01, charm 23/01']]],['Tứ Phương Tụ Lộc','pre-order','nhan',[['2027-01-18','2027-01-23','18–23/01'],['2027-02-15','2027-02-15','15/02, đợt Tết']]]]],
 ['Voucher và quà',[['CT7. Voucher bán thêm','ct7','voucher',[['2027-01-10','2027-02-28','10/01–28/02']]],['CT8. Voucher App Sổ Vàng','ct8','voucher',[['2027-01-20','2027-02-28','Đăng ký 20/01–28/02'],['2027-03-01','2027-03-31','Chỉ dùng mã, đến 31/03',1]]],['CT9. Voucher tháng 3','ct9','voucher',[['2027-03-01','2027-03-31','01–31/03']]],['CT10. Thếp lì xì','ct10','qua',[['2027-01-10','2027-02-10','10/01–10/02']]],['CT11. Hộp tứ phương','ct11','qua',[['2027-01-08','2027-03-31','Từ 08/01, đến khi có thông báo mới']]]]],
 ['Mốc Tết',[['Cửa hàng nghỉ Tết','','moc',[['2027-02-05','2027-02-09','05–09/02']]],['Mùng 1 Tết','','moc',[['2027-02-06','2027-02-06','06/02']]],['Vía Thần Tài','','moc',[['2027-02-15','2027-02-15','15/02']]]]]];
@@ -416,7 +416,7 @@ function calc(s){
  const v12=s.vip&&inn('2026-12-31','2027-02-28'),pre=v12?{id:'ct12',v:150*K,f:'150.000đ mỗi bill, khách VIP'}:{id:'ct5',v:100*K,f:'100.000đ mỗi bill'};
  if(s.vip&&s.tn)v12?out.push({t:'Mẫu Tết mua trực tiếp',c:[pre]}):off.push('Khách VIP mua trực tiếp mẫu Tết được giảm (CT12) từ 31/12 đến 28/02.');
  if(s.po||s.pj){if(po){if(s.po)out.push({t:'Đơn cọc tích trữ (pre-order)',c:[pre],gift:1});if(s.pj)out.push({t:'Đơn chế tác trang sức (pre-order)',c:[pre],gift:1})}
-  else off.push(inn('2027-02-06','2027-02-10')?'Pre-order 06–10/02 chỉ mở trên website.':'Ngày này không nhận pre-order (chỉ mở 31/12–18/01, và 06–10/02 trên website).')}
+  else off.push(inn('2027-02-06','2027-02-10')?'Pre-order 06–10/02 chỉ mở trên website.':inn('2027-01-19','2027-01-28')?'Còn trong khung chung CT5 (đến 28/01) nhưng các đợt pre-order đã đóng 18/01.':'Ngày này không nhận pre-order. Các đợt mở 31/12–18/01, và 06–10/02 trên website.')}
  const c14={id:'ct14',v:v14,f:'Phần tiền công trên 3.000.000đ của từng sản phẩm'};
  if(tach)out.push({t:'Trang sức 24K, tiền công trên 3 triệu',c:[c14]});
  if(s.ts24&&!sl&&(s.cong||[]).some(x=>x>3e6))off.push('Đồng giá tiền công 24K (CT14) chỉ áp dụng 01/01–15/02.');
@@ -659,7 +659,7 @@ function tuvan(){
  <div class="cam"><div>${h('Khi khách còn phân vân')}${say(TV.dap)}</div><div>${h('5 bước cuộc gọi')}${say(TV.goi)}</div><div>${h('Câu chào theo khách')}${say(TV.chao)}</div><div>${h('Gợi ý mẫu theo nhu cầu')}${dl(TV.goiy)}</div><div>${h('Phiếu khách từ online','mốc giờ là đề xuất')}${dl(TV.phieu)}</div><div>${h('Khi gặp tình huống')}${dl(TV.xuly)}</div></div></div>`}
 function pre(){
  $('#view').innerHTML=`<div class="w pg">${ptab('pre-order')}<h1>Pre-order Tết Thần Tài</h1><p>Giảm 100.000đ mỗi đơn cọc, khách VIP 150.000đ. Tra mã, ngày hẹn nhận và ngày hàng dự kiến về của từng mẫu.</p>
- <p class="note w8" style="margin-top:16px">Cả ba bộ sưu tập đóng pre-order hết ngày 18/01. Từ 19/01 đến 05/02 không nhận. Đợt Tết 06–10/02 chỉ có Tứ Phương Tụ Lộc, trên website.</p><div class="dot">${BST.map(b=>`<div><h2>${b.n}</h2><dl><dt>Nhận đặt</dt><dd>${dm(b.open)}–${dm(b.close)}, ${b.at.toLowerCase()}</dd><dt>Hẹn nhận</dt><dd>${b.hen}</dd><dt>Hàng về</dt><dd>${b.ve}</dd><dt>Lưu ý</dt><dd>${b.q}</dd></dl></div>`).join('')}</div>
+ <p class="note w8" style="margin-top:16px">Nhận đặt theo từng đợt dưới đây, theo bảng của Marketing. Mốc 01–28/01 là khung chung của CT5, không phải hạn nhận đặt của từng bộ. Đợt Tết 06–10/02 chỉ có Tứ Phương Tụ Lộc, trên website.</p><div class="dot">${BST.map(b=>`<div><h2>${b.n}</h2><dl><dt>Nhận đặt</dt><dd>${dm(b.open)}–${dm(b.close)}, ${b.at.toLowerCase()}</dd><dt>Hẹn nhận</dt><dd>${b.hen}</dd><dt>Hàng về</dt><dd>${b.ve}</dd><dt>Lưu ý</dt><dd>${b.q}</dd></dl></div>`).join('')}</div>
  <div class="bar">${[['','Tất cả mẫu'],...BST.map(b=>[b.id,b.n])].map(b=>`<button class="ch${B===b[0]?' on':''}" data-b="${b[0]}" aria-pressed="${B===b[0]}">${b[1]}</button>`).join('')}</div>
  ${BST.filter(b=>!B||b.id===B).map(b=>{const x=SP.filter(s=>s[0]===b.id);return`<div class="hd"><h2>${b.n}</h2><span>${x.length} dòng sản phẩm</span></div><div class="grid" style="align-items:start">${x.map(spCard).join('')}</div>`}).join('')}
  <div class="hd"><h2>Không nhận pre-order</h2></div><dl class="fa">${NOPRE.map(x=>`<div><dd><b>${x[0]}</b></dd><dt>${x[1]}</dt></div>`).join('')}</dl><a class="cta r" href="#ct5" style="margin-top:22px">Xem thao tác lập đơn cọc</a></div>`}
@@ -667,7 +667,7 @@ const D0=Date.UTC(2026,11,31),ND=91,DW=34,dn=d=>Math.round((Date.parse(d)-D0)/86
 let TH=TODAY>='2027-03-01'?'03':TODAY>='2027-02-01'?'02':'01';
 function events(){ // gom mốc bắt đầu, ngày cuối, hàng về theo từng ngày
  const E={},add=(d,k,t,h)=>{(E[d]=E[d]||[]).push([k,t,h])};
- for(const[g,rows]of CAL)for(const[n,h,c,seg]of rows){
+ for(const[g,rows]of CAL)for(const[n,h,c,seg]of rows){if(/Khung chung/.test(n))continue;
   if(c==='moc'){const[a,b]=seg[0];add(a,'moc',n+(a!==b?` đến hết ${dm(b)}`:''),'');continue}
   seg.forEach((x,i)=>{const nh=c==='nhan',web=/website/.test(x[2])&&c==='pre'?', chỉ trên website':'',pre=c==='pre'&&h==='ct5'?' (pre-order)':'';
    if(x[3])add(x[1],'cuoi',`${n}, hạn dùng mã`,h);

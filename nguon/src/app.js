@@ -170,7 +170,7 @@ function tuvan(){
  <div class="cam"><div>${h('Khi khách còn phân vân')}${say(TV.dap)}</div><div>${h('5 bước cuộc gọi')}${say(TV.goi)}</div><div>${h('Câu chào theo khách')}${say(TV.chao)}</div><div>${h('Gợi ý mẫu theo nhu cầu')}${dl(TV.goiy)}</div><div>${h('Phiếu khách từ online','mốc giờ là đề xuất')}${dl(TV.phieu)}</div><div>${h('Khi gặp tình huống')}${dl(TV.xuly)}</div></div></div>`}
 function pre(){
  $('#view').innerHTML=`<div class="w pg">${ptab('pre-order')}<h1>Pre-order Tết Thần Tài</h1><p>Giảm 100.000đ mỗi đơn cọc, khách VIP 150.000đ. Tra mã, ngày hẹn nhận và ngày hàng dự kiến về của từng mẫu.</p>
- <p class="note w8" style="margin-top:16px">Cả ba bộ sưu tập đóng pre-order hết ngày 18/01. Từ 19/01 đến 05/02 không nhận. Đợt Tết 06–10/02 chỉ có Tứ Phương Tụ Lộc, trên website.</p><div class="dot">${BST.map(b=>`<div><h2>${b.n}</h2><dl><dt>Nhận đặt</dt><dd>${dm(b.open)}–${dm(b.close)}, ${b.at.toLowerCase()}</dd><dt>Hẹn nhận</dt><dd>${b.hen}</dd><dt>Hàng về</dt><dd>${b.ve}</dd><dt>Lưu ý</dt><dd>${b.q}</dd></dl></div>`).join('')}</div>
+ <p class="note w8" style="margin-top:16px">Nhận đặt theo từng đợt dưới đây, theo bảng của Marketing. Mốc 01–28/01 là khung chung của CT5, không phải hạn nhận đặt của từng bộ. Đợt Tết 06–10/02 chỉ có Tứ Phương Tụ Lộc, trên website.</p><div class="dot">${BST.map(b=>`<div><h2>${b.n}</h2><dl><dt>Nhận đặt</dt><dd>${dm(b.open)}–${dm(b.close)}, ${b.at.toLowerCase()}</dd><dt>Hẹn nhận</dt><dd>${b.hen}</dd><dt>Hàng về</dt><dd>${b.ve}</dd><dt>Lưu ý</dt><dd>${b.q}</dd></dl></div>`).join('')}</div>
  <div class="bar">${[['','Tất cả mẫu'],...BST.map(b=>[b.id,b.n])].map(b=>`<button class="ch${B===b[0]?' on':''}" data-b="${b[0]}" aria-pressed="${B===b[0]}">${b[1]}</button>`).join('')}</div>
  ${BST.filter(b=>!B||b.id===B).map(b=>{const x=SP.filter(s=>s[0]===b.id);return`<div class="hd"><h2>${b.n}</h2><span>${x.length} dòng sản phẩm</span></div><div class="grid" style="align-items:start">${x.map(spCard).join('')}</div>`}).join('')}
  <div class="hd"><h2>Không nhận pre-order</h2></div><dl class="fa">${NOPRE.map(x=>`<div><dd><b>${x[0]}</b></dd><dt>${x[1]}</dt></div>`).join('')}</dl><a class="cta r" href="#ct5" style="margin-top:22px">Xem thao tác lập đơn cọc</a></div>`}
@@ -178,7 +178,7 @@ const D0=Date.UTC(2026,11,31),ND=91,DW=34,dn=d=>Math.round((Date.parse(d)-D0)/86
 let TH=TODAY>='2027-03-01'?'03':TODAY>='2027-02-01'?'02':'01';
 function events(){ // gom mốc bắt đầu, ngày cuối, hàng về theo từng ngày
  const E={},add=(d,k,t,h)=>{(E[d]=E[d]||[]).push([k,t,h])};
- for(const[g,rows]of CAL)for(const[n,h,c,seg]of rows){
+ for(const[g,rows]of CAL)for(const[n,h,c,seg]of rows){if(/Khung chung/.test(n))continue;
   if(c==='moc'){const[a,b]=seg[0];add(a,'moc',n+(a!==b?` đến hết ${dm(b)}`:''),'');continue}
   seg.forEach((x,i)=>{const nh=c==='nhan',web=/website/.test(x[2])&&c==='pre'?', chỉ trên website':'',pre=c==='pre'&&h==='ct5'?' (pre-order)':'';
    if(x[3])add(x[1],'cuoi',`${n}, hạn dùng mã`,h);

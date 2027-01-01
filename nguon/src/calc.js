@@ -8,7 +8,7 @@ function calc(s){
  const v12=s.vip&&inn('2026-12-31','2027-02-28'),pre=v12?{id:'ct12',v:150*K,f:'150.000đ mỗi bill, khách VIP'}:{id:'ct5',v:100*K,f:'100.000đ mỗi bill'};
  if(s.vip&&s.tn)v12?out.push({t:'Mẫu Tết mua trực tiếp',c:[pre]}):off.push('Khách VIP mua trực tiếp mẫu Tết được giảm (CT12) từ 31/12 đến 28/02.');
  if(s.po||s.pj){if(po){if(s.po)out.push({t:'Đơn cọc tích trữ (pre-order)',c:[pre],gift:1});if(s.pj)out.push({t:'Đơn chế tác trang sức (pre-order)',c:[pre],gift:1})}
-  else off.push(inn('2027-02-06','2027-02-10')?'Pre-order 06–10/02 chỉ mở trên website.':'Ngày này không nhận pre-order (chỉ mở 31/12–18/01, và 06–10/02 trên website).')}
+  else off.push(inn('2027-02-06','2027-02-10')?'Pre-order 06–10/02 chỉ mở trên website.':inn('2027-01-19','2027-01-28')?'Còn trong khung chung CT5 (đến 28/01) nhưng các đợt pre-order đã đóng 18/01.':'Ngày này không nhận pre-order. Các đợt mở 31/12–18/01, và 06–10/02 trên website.')}
  const c14={id:'ct14',v:v14,f:'Phần tiền công trên 3.000.000đ của từng sản phẩm'};
  if(tach)out.push({t:'Trang sức 24K, tiền công trên 3 triệu',c:[c14]});
  if(s.ts24&&!sl&&(s.cong||[]).some(x=>x>3e6))off.push('Đồng giá tiền công 24K (CT14) chỉ áp dụng 01/01–15/02.');
