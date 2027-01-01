@@ -179,6 +179,7 @@ html,body,a,button,label,input,summary,.nb,.num,.qq{touch-action:manipulation}bu
 .mx b.ch{font-size:20px;border:0;background:none;padding:0;min-height:0;display:block;color:inherit}.tcs{background:#fff;border:1px solid var(--line);padding:12px;margin:2px 0 10px}.tcs p{font-size:14.5px;margin:0 0 8px}.tcs label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.tcs input{flex:0 1 180px;min-width:0;height:46px;border:1px solid var(--line);padding:0 10px;font:500 16px Lx;text-align:right;background:#fff;color:var(--ink);border-radius:0}.tcs label:last-child{margin-bottom:0}
 .od2{white-space:normal;max-width:100%;overflow-wrap:anywhere}.od2 .hl{display:block}.oi,.af{overflow-wrap:anywhere}.sku.lg{display:grid;grid-template-columns:1fr auto;text-align:left;gap:2px 10px;padding-block:9px}.sku.lg i{grid-column:1/-1;width:auto;max-width:none}.sku.lg b{text-align:left;font-size:16px}
 .ma .mc{min-width:0}.ma .sku.lg b,.sku.lg b{white-space:normal!important;min-width:0}
+.sp .m.chua{background:#fbe3dc;color:#8b0012;font-weight:500;padding:8px 10px;font-size:15px}
 </style></head><body>
 <header id="top"><div class="w"><a class="brand" href="#tra-cuu" style="text-decoration:none">Bảo Tín Mạnh Hải<small>CTKM Guide</small></a>
 <nav id="nav" aria-label="Điều hướng chính"><a href="#tra-cuu"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Tra nhanh</a><a href="#tra-ma"><svg class="i" viewBox="0 0 24 24"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M8 8v8M12 8v8M16 8v8"/></svg>Tra mã</a><a href="#tinh"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 12h2m4 0h2M8 16h2m4 0h2"/></svg>Nhiều món</a><a href="#pre-order"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16v12H4zM3 5h18v4H3zM12 5v16"/></svg>Pre-order</a><a href="#odoo"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>Odoo</a><a href="#cam-nang"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7l1 1 1-1h7v15h-7l-1 1-1-1H4zM12 5v15"/></svg>Cẩm nang</a></nav></div></header>
@@ -190,14 +191,14 @@ const WHERE={mb:'Cửa hàng miền Bắc',mn:'Cửa hàng miền Nam',web:'Webs
 // Chương trình và mã nhập trên máy: ct = tên chọn, ten = tên đầy đủ trong danh sách, ma = mã chung, rieng = mã riêng của khách
 const KH27={ct:'KHACH27',ten:'KHACH27 – Khuyến mãi theo nhóm khách T1-T2/2027',ma:'KHACH27'};
 const OP={
- may:o=>['Tạo đơn bán, chọn khách, kiểm tra <b>đúng SĐT</b> của khách (cả ô Di động trên hồ sơ), thêm đủ sản phẩm. Đơn ở trạng thái <b>Đơn hàng</b>, bấm <b>Sử dụng Voucher</b>','Bấm <b>Sử dụng voucher hệ thống ngoài</b>. Các ô voucher nội bộ phía trên không dùng cho chương trình này',`Ô <b>Mã chương trình</b>: gõ <b>${o.go||o.ct}</b>, chọn <b>${o.ct}</b>`,`Ô mã voucher: nhập <b>${o.ma||o.rieng}</b>, bấm <b>Kiểm tra voucher/quà</b>. Bước này chưa trừ lượt của khách`,'Khung xanh <b>Voucher có thể áp dụng</b> ghi số tiền giảm. Đúng thì bấm <b>Áp dụng voucher/quà ngoài</b>','Mở tab <b>Voucher hệ thống ngoài</b>, thấy 1 dòng trạng thái <b>Đã áp dụng</b> là xong'],
+ may:o=>['Tạo đơn bán, chọn khách, kiểm tra <b>đúng SĐT</b> của khách (cả ô Di động trên hồ sơ), thêm đủ sản phẩm. Đơn ở trạng thái <b>Đơn hàng</b>, bấm <b>Sử dụng Voucher</b>','Bấm <b>Sử dụng voucher hệ thống ngoài</b>. Các ô voucher nội bộ phía trên không dùng cho chương trình này',`Ô <b>Mã chương trình</b>: gõ <b>${o.go||o.ct}</b>, chọn <b>${o.ct}</b>`,`Ô mã voucher: nhập <b>${o.ma||o.rieng}</b>, bấm <b>Kiểm tra voucher/quà</b>. Bước này chưa trừ lượt của khách`,'Khung xanh <b>Voucher có thể áp dụng</b> ghi số tiền giảm. Đúng thì bấm <b>Áp dụng voucher/quà ngoài</b>','Mở tab <b>Voucher hệ thống ngoài</b>, thấy dòng'+(o.dong?` <b>${o.dong}</b>,`:'')+' trạng thái <b>Đã áp dụng</b> là xong'],
  app:o=>['Tạo đơn bán, chọn khách, kiểm tra <b>đúng SĐT</b> của khách, thêm đủ sản phẩm, tiếp tục tới màn <b>Chọn chương trình khuyến mãi</b>','Bấm <b>Sử dụng Voucher</b>. Không bấm <b>Tự động áp dụng CTKM phù hợp</b>, nút đó không áp chương trình này',`Ô <b>Mã voucher</b>: nhập <b>${o.ma||o.rieng}</b>. Viết hoa hay thường đều được`,`Ô <b>Chương trình voucher hệ thống ngoài</b>: chọn <b>${o.ten}</b>`,'Bấm <b>Áp dụng voucher hệ thống ngoài</b>. Không bấm <b>Áp dụng voucher</b> phía trên, nút đó dành cho voucher Odoo','Báo xanh <b>Áp dụng voucher thành công</b>: bấm <b>Tiếp tục</b> để thanh toán. Báo đỏ: đọc lý do và tra lỗi ở mục Odoo']};
 // Loại đơn khi lên Odoo cho CT5, CT12: tt = đơn cọc tích trữ, ts = đơn chế tác trang sức, ban = mua trực tiếp
 const LDON={tt:['Vàng tích trữ','đơn cọc'],ts:['Trang sức','đơn chế tác'],ban:['Mua trực tiếp','đơn bán']};
 const XONG=o=>`Dòng sản phẩm hiện chương trình ở cột <b>Khuyến mãi áp dụng</b>, <b>Tổng CK</b> là <b>${o.tien}đ</b> là xong`;
 const DAU={
- tt:['Lập <b>Phiếu cọc vàng tích trữ</b>: chọn khách, kiểm tra <b>đúng SĐT</b>, thêm miếng vàng khách đặt. Bấm <b>Lập phiếu bán</b>'],
- ts:['Lập <b>đơn chế tác</b> riêng cho trang sức: Loại sản phẩm chọn <b>Hàng sẵn mẫu</b>, tích <b>Giữ đơn giá/chỉ</b>','Thêm sản phẩm: chọn đúng mẫu, hàm lượng, khối lượng','Điền <b>Tiền công</b> = giá bán trọn gói trừ Thành tiền (tạm tính). Ví dụ 4.266.970 − 2.330.936 = <b>1.936.034</b>','Điền <b>Số tiền đặt cọc</b> bằng <b>Thành tiền (tạm tính)</b> sau khi đã có tiền công','Bấm <b>Phiếu chế tác</b> để lập phiếu đặt cọc','Bấm <b>Phiếu đặt cọc</b> ở đầu trang để vào phiếu']};
+ tt:['Lập <b>Phiếu cọc vàng tích trữ</b>: chọn khách, kiểm tra <b>đúng SĐT</b>, thêm sản phẩm bằng <b>mã đuôi -001</b> và số lượng. Bấm <b>Lập phiếu bán</b>'],
+ ts:['Lập <b>đơn chế tác</b> riêng cho trang sức: Loại sản phẩm chọn <b>Hàng sẵn mẫu</b>, <b>bắt buộc tích Giữ đơn giá/chỉ</b>. Không tích thì phiếu cọc không áp được CT5','Thêm dòng, chọn sản phẩm <b>trong danh sách</b> bằng <b>mã mẫu</b> (không có đuôi -001), không gõ vào ô Mô tả. Chọn loại vàng, nhập khối lượng','Điền <b>Tiền công</b> = giá bán trọn gói trừ Thành tiền (tạm tính). Ví dụ 4.266.970 − 2.330.936 = <b>1.936.034</b>. Cửa hàng trưởng quyết định mức điền','Điền <b>Số tiền đặt cọc</b> bằng <b>Thành tiền (tạm tính)</b> sau khi đã có tiền công','Bấm <b>Phiếu chế tác</b>, đơn chuyển sang Chờ đặt cọc','Bấm <b>Tạo đơn Augges</b>','Bấm <b>Phiếu đặt cọc</b> ở đầu trang để vào phiếu']};
 const buocDon=(o,l)=>l==='ban'?OP.may(o):[...DAU[l],'Trên phiếu đặt cọc, bấm <b>Sử dụng Voucher</b>',...OP.may(o).slice(1,5),XONG(o)];
 const KL='Mức theo chỉ tính từ cột Khối lượng (chỉ) của dòng hàng. Dòng trống khối lượng thì không được tính.';
 const KHONGTL='Nhẫn tròn trơn 24K, vàng miếng SJC (không tính là vàng tích luỹ)';
@@ -208,14 +209,14 @@ const P=[
 {id:'ct1',no:1,g:'ngay',n:'Khách Mới miền Bắc, website',amt:'50K',per:'mỗi bill',who:['moi'],at:['mb','web','so'],win:[['2027-01-01','2027-02-28']],
  sum:'Có 0 hoặc 1 bill, mua ngay hoặc đặt cọc trên 100K',
  ai:'Khách có 0 hoặc 1 bill trên toàn hệ thống, tính từ 01/01/2026 đến ngày mua.',
- gi:'Tất cả nhóm hàng, bán ngay hoặc đơn cọc, giá trị trên 100.000đ.',
+ gi:'Tất cả nhóm hàng, bán ngay hoặc phiếu cọc tích trữ, giá trị trên 100.000đ.',
  dau:'Cửa hàng miền Bắc và toàn bộ đơn Socom, kể cả giao toàn quốc.',
  muc:'50.000đ mỗi bill.',gh:'1 bill mỗi khách mỗi ngày. Chỉ dùng một trong hai chương trình CT1 và CT2.',
  no_:[VIPX,'Hoá đơn của đơn đã được giảm lúc đặt cọc'],cong:ALONE,warn:'Đơn cọc cũng được giảm. Đã giảm ở đơn cọc thì không giảm lại khi ra hoá đơn.',vd:[['Mua lần đầu tại Hà Nội, 2 chỉ','50.000đ'],['Đặt cọc lần đầu, đã giảm lúc cọc','ra hoá đơn không giảm nữa']],op:KH27},
 {id:'ct2',no:2,g:'ngay',n:'Khách Mới TP.HCM',amt:'50K',per:'mỗi bill hoặc mỗi chỉ',who:['moi'],at:['mn'],win:[['2027-01-01','2027-02-28']],
  sum:'Có 0 hoặc 1 bill, lấy mức cao hơn trong hai mức',
  ai:'Khách có 0 hoặc 1 bill trên toàn hệ thống, tính từ 01/01/2026 đến ngày mua.',
- gi:'Đơn bán ngay hoặc đơn cọc, giá trị trên 100.000đ.',
+ gi:'Đơn bán ngay hoặc phiếu cọc tích trữ, giá trị trên 100.000đ.',
  dau:'Cửa hàng miền Nam.',
  muc:'Lấy mức cao hơn: 50.000đ mỗi bill (tất cả nhóm hàng) hoặc 50.000đ mỗi chỉ (vàng tích luỹ, KGBG), không giới hạn số chỉ.',
  gh:'1 bill mỗi khách mỗi ngày. Chỉ dùng một trong hai chương trình CT1 và CT2.',
@@ -242,8 +243,8 @@ const P=[
  dau:'31/12–18/01: cửa hàng, website và Socom. 06–10/02: chỉ mở trên website, cửa hàng khoá. Từ 19/01 đến 05/02 không nhận pre-order.',
  muc:'100.000đ mỗi bill, đặt 1 chỉ hay 5 chỉ đều như nhau. Giữ giá lúc khách trả tiền.',gh:'Không giới hạn số lần.',
  han:'Ngũ Phúc Vô Sự nhận đặt 31/12–18/01. Dương Dương Cát Lộc và Tứ Phương Tụ Lộc nhận đặt 08–18/01. Đợt Tết 06–10/02 chỉ có Tứ Phương Tụ Lộc, trên website.',
- no_:['Tứ Phương Tụ Lộc KGB Collection','Đơn mua ngay'],cong:'Thay cho mức mua ngay, không cộng KHACH27. Vẫn nhận thêm thếp lì xì (CT10) và hộp đựng (CT11).',
- warn:'Khách đặt cả vàng và trang sức thì tách hai đơn: một đơn cọc tích trữ và một đơn chế tác cho trang sức. Trang sức ngoài danh sách pre-order tách thêm đơn riêng để dễ kiểm kê.',
+ no_:['Tứ Phương Tụ Lộc KGB Collection','Đơn mua ngay'],cong:'Không cộng KHACH27. Phiếu cọc pre-order máy vẫn nhận KHACH27, mỗi bill chỉ lấy một mức cao nhất: bấm Kiểm tra cả hai mã để so. Quy tắc này đang chờ Marketing chốt chính thức. Vẫn nhận thêm thếp lì xì (CT10) và hộp đựng (CT11).',
+ warn:'Khách đặt cả vàng và trang sức thì tách hai đơn: một đơn cọc tích trữ và một đơn chế tác cho trang sức. Trang sức ngoài danh sách pre-order tách thêm đơn riêng để dễ kiểm kê. Giá trang sức pre-order trên phiếu chế tác đang theo công thức cũ, phần giá và mã do Phòng Cung ứng phụ trách.',
  vd:[['Pre-order 1 chỉ','100.000đ'],['Pre-order 5 chỉ','100.000đ'],['Khách Thân mua ngay 2 chỉ có sẵn, để so sánh','200.000đ (CT4)']],
  op:{ct:'Tet_2027',ten:'Tet_2027 – Đặt trước Tết Thần Tài T1-T2/2027',ma:'TET2027',tien:'100.000',kq:'CT5 - Đặt trước Tết Thần Tài'},don:['tt','ts']},
 {id:'ct6',no:6,g:'ngay',n:'KGBG cá nhân hoá',amt:'150K',per:'mỗi sản phẩm',who:['all'],at:['mb','mn','web','so'],win:[['2027-01-01','2027-02-28']],
@@ -263,7 +264,7 @@ const P=[
  no_:['Bill mua thêm dưới 1.500.000đ','Đơn giao tận nhà, khách không ra cửa hàng nhận'],cong:'Không cộng với KHACH27. Khách có cả hai thì trên Odoo bấm Kiểm tra từng mã để so tiền giảm, rồi chọn mức cao hơn. Mã chưa dùng vẫn giữ cho lần sau.',
  warn:'Mã gửi qua Zalo ZNS vài phút sau khi cửa hàng ấn Xuất kho/Xuất HDDT ở phiếu trả hàng. Chưa ấn thì khách chưa có mã.',
  vd:[['Khách Thân nhận hàng, mua thêm 0,3 chỉ','50.000đ thay vì 30.000đ']],
- op:{ct:'Nhanhang_Tet',ten:'Nhanhang_Tet',go:'Nhanhang',rieng:'mã PRE50… của khách'},vcNote:'Mã voucher: khách mở Zalo đọc mã <b>PRE50</b> và 7 ký tự. Mã gắn với SĐT của khách, đơn phải đúng SĐT đó.'},
+ op:{ct:'Nhanhang_Tet',ten:'Nhanhang_Tet',go:'Nhanhang',dong:'CT7 - Voucher khi nhận hàng',rieng:'mã PRE50… của khách'},vcNote:'Mã voucher: khách mở Zalo đọc mã <b>PRE50</b> và 7 ký tự. Mã gắn với SĐT của khách, đơn phải đúng SĐT đó.'},
 {id:'ct8',no:8,g:'voucher',n:'Voucher App Sổ Vàng',amt:'100K',per:'cho bill lần sau',who:['all'],at:['mb','mn','web'],win:[['2027-01-20','2027-03-31']],
  sum:'Khách đăng ký App lần đầu, 20/01–28/02',
  ai:'Khách đăng ký App Sổ Vàng lần đầu, từ 20/01 đến 28/02/2027.',gi:'Bill của lần mua sau.',dau:'Đăng ký trên App, dùng ở cửa hàng và website.',
@@ -291,7 +292,7 @@ const P=[
  cho:1,pend:CHOCAI},
 {id:'ct12',no:12,g:'pre',n:'Tết Thần Tài cho khách VIP',amt:'150K',per:'mỗi bill',who:['vip'],at:['mb','mn','web','so'],win:[['2026-12-31','2027-02-28']],
  sum:'Khách VIP pre-order hoặc mua trực tiếp mẫu Tết Thần Tài',
- ai:'Khách VIP được Marketing gửi mã riêng qua Zalo. Đơn phải đúng SĐT của khách.',gi:'Đơn có ít nhất 1 món thuộc Bộ sưu tập Tết Thần Tài 2027, bán ngay hoặc đặt trước đều được. Không cần mua đủ bộ mini charm.',
+ ai:'Khách VIP được Marketing gửi mã riêng qua Zalo. Đơn phải đúng SĐT của khách.',gi:'Đơn có ít nhất 1 món thuộc Bộ sưu tập Tết Thần Tài 2027 (dòng hàng có giá), bán ngay hoặc đặt trước đều được. Không cần mua đủ bộ mini charm.',
  dau:'Tất cả cửa hàng, website và Socom. Pre-order 06–10/02 chỉ mở trên website.',muc:'150.000đ mỗi bill. Giữ giá lúc khách trả tiền.',gh:'Một mã dùng được cho nhiều bill.',
  han:'Pre-order: 31/12–18/01 và 06–10/02, theo từng đợt. Mua trực tiếp: đến hết 28/02/2027.',
  no_:['Tứ Phương Tụ Lộc KGB Collection'],cong:'Thay cho mức mua ngay, không cộng với CTKM khác. Vẫn nhận thêm thếp lì xì (CT10) và hộp đựng (CT11).',
@@ -329,8 +330,8 @@ const BST=[
 const SP=[
 ['vs','Vô Sự Bài','Miếng vàng 24K, 1 chỉ',[['','QTMVV49KD0-612005-001']],'2027-01-10','2027-01-10','Có thể muộn tới 17/01'],
 ['vs','Vô Sự Khánh','Móc treo xe, 0,1 chỉ',[['','QTMVV49KD0-611011-001']],'2027-01-10','2027-01-05',''],
-['vs','Charm Vô Sự và Mặt dây Vô Sự','Vàng 10K. Charm 0,4 chỉ, mặt dây 0,7 chỉ',[['Charm','BTCHV10KD0-612001'],['Mặt dây','BTMAV10KD0-612001-001']],'2027-01-24','2027-01-24','',1],
-['vs','Mini charm Vô Sự','Vàng 10K, 0,4 chỉ, 5 mẫu',[['Khang Ninh','BTCHV10KD0-612002'],['Bảo Bối','BTCHV10KD0-612003'],['Duyên Viên','BTCHV10KD0-612004'],['Hưng Nghiệp','BTCHV10KD0-612005'],['Gia An','BTCHV10KD0-612006-001']],'2027-01-24','2027-01-24','',1],
+['vs','Charm Vô Sự và Mặt dây Vô Sự','Vàng 10K. Charm 0,4 chỉ, mặt dây 0,7 chỉ',[['Charm','BTCHV10KD0-612001'],['Mặt dây','BTMAV10KD0-612001']],'2027-01-24','2027-01-24','',1],
+['vs','Mini charm Vô Sự','Vàng 10K, 0,4 chỉ, 5 mẫu',[['Khang Ninh','BTCHV10KD0-612002'],['Bảo Bối','BTCHV10KD0-612003'],['Duyên Viên','BTCHV10KD0-612004'],['Hưng Nghiệp','BTCHV10KD0-612005'],['Gia An','BTCHV10KD0-612006']],'2027-01-24','2027-01-24','',1],
 ['dd','Kim Môn Đón Lộc','Đồng vàng 1 chỉ, Thần Tài',[['','QTDVV49KD0-611002-001']],'2027-01-15','2027-01-10','Có thể muộn tới 22/01'],
 ['dd','Kim Dương Bảo Lộc','Đồng vàng 1 chỉ, Dê',[['','QTDVV49KD0-611001-001']],'2027-01-15','2027-01-10','Có thể muộn tới 22/01'],
 ['dd','Kim Tài Phát Lộc','Thẻ vàng 0,3 chỉ, Thần Tài',[['','QTMVV49KD0-611004-001']],'2027-01-15','2027-01-21',''],
@@ -345,6 +346,8 @@ const SP=[
 ['dd','Charm 24K Dê, Thần Tài','Khoảng 0,3 chỉ',[['Dê Xỏ','24CHV49KD0-612007'],['Dê Treo','24CHV49KD0-612010'],['Thần Tài','24CHV49KD0-612008']],'2027-01-23','2027-01-23','',1],
 ['tp','Tứ Phương Tụ Lộc, bộ 4 miếng','4 miếng 0,1 chỉ',[['Thanh Long','QTMVV49KD0-612007'],['Bạch Hổ','QTMVV49KD0-612008'],['Chu Tước','QTMVV49KD0-612006'],['Huyền Vũ','QTMVV49KD0-612009']],'2027-01-18','2027-01-18',''],
 ['tp','Charm 24K tứ tượng','Khoảng 0,3 chỉ, 4 mẫu',[['Thanh Long','24CHV49KD0-612003'],['Bạch Hổ','24CHV49KD0-612006'],['Chu Tước','24CHV49KD0-612004'],['Huyền Vũ','24CHV49KD0-612005']],'2027-01-23','2027-01-23','',1]];
+// Tình trạng mã trên Odoo theo bảng ngày 01/01/2027: 0 = chưa dùng được, 1 = có tồn, 2 = chưa nhập kho
+const KHO={'QTMVV49KD0-611002-001':0,'QTMVV49KD0-611005-001':0,'QTMVV49KD0-611009-001':0,'QTMVV49KD0-611010-001':0,'QTMVV49KD0-611011-001':1,'QTMVV49KD0-611003-001':1,'QTMVV49KD0-611004-001':1,'QTMVV49KD0-611006-001':1,'QTMVV49KD0-611007-001':1,'QTMVV49KD0-611008-001':1,'QTMVV49KD0-612005-001':2,'QTDVV49KD0-611001-001':2,'QTDVV49KD0-611002-001':2};
 const NOPRE=[['Tứ Phương Tụ Lộc KGB Collection','Không giảm pre-order, không tặng hộp. Có sẵn hàng thì mua ngay vẫn được giảm.'],['Trang sức Thần Tài 24K','Hàng dự kiến về 02/02'],['Tượng 24K, nhẫn kim tiền 24K và 10K, set kim tiền 10K','Hàng dự kiến về 09/01']];
 const RULES=['Mỗi bill chỉ nhận <b>một mức giảm cao nhất</b>, không cộng chương trình, voucher hay ưu đãi hạng thẻ. Thếp lì xì và hộp đựng được tặng thêm.','<b>Hệ thống tự xếp nhóm khách</b> theo SĐT, đếm bill từ 01/01/2026 đến lúc mua, không tính bill năm 2025. Chỉ nhập KHACH27, không phải chọn mức, nên đơn phải có <b>đúng SĐT</b>.','Mua nhiều loại hàng thì <b>tách bill</b>: pre-order lấy CT5 (khách VIP lấy CT12), KGBG cá nhân hoá lấy CT6, món sale lấy CT13, trang sức 24K tiền công trên 3 triệu lấy CT14, còn lại theo nhóm khách.','CT1 đến CT4: <b>1 bill mỗi khách mỗi ngày</b>. Khách Mới chỉ được CT1 hoặc CT2, theo cửa hàng bán. Đơn đã giảm lúc đặt cọc thì <b>không giảm lại khi ra hoá đơn</b>.','Vàng tích luỹ, KGBG tính theo chỉ, từ 0,1 chỉ. <b>Nhẫn tròn trơn 24K và vàng miếng SJC không tính là vàng tích luỹ.</b>','Đơn đã áp một chương trình thì hệ thống chặn chương trình thứ hai. Muốn đổi, hoặc sửa đơn sau khi áp, thì <b>huỷ voucher rồi áp lại</b>.','Mã riêng (VIP, PRE50…) gắn với SĐT của khách. Mã chưa dùng <b>vẫn còn cho lần sau</b>, miễn còn hạn.','Huỷ đơn, hoàn tiền pre-order: theo quy định công ty.'];
 const LOI=[
@@ -357,6 +360,9 @@ const LOI=[
 ['PRE50','Voucher nhận hàng cần có món mua thêm từ 1.500.000đ','Tổng các món mua thêm dưới 1.500.000đ.','Thêm món để tổng từ 1.500.000đ, hoặc để khách giữ mã dùng lần sau. Mã chưa bị dùng.'],
 ['PRE50','Khách đã dùng ưu đãi này rồi','Mã PRE50… đã dùng (mã dùng 1 lần), hoặc đang áp ở đơn khác.','Đơn cũ bỏ hoặc làm lại thì huỷ voucher ở đơn cũ, rồi áp lại.'],
 ['Mọi mã','Đơn đã áp chương trình khuyến mãi …, mỗi đơn chỉ được giảm giá bởi một CTKM nên không áp thêm mã này','Đơn đã có một chương trình khác.','Chọn 1 mức cao hơn. Muốn đổi thì huỷ voucher đang áp trước.'],
+['Pre-order','API không trả về dữ liệu cho SKU','Thêm mã mẫu trang sức vào phiếu cọc tích trữ.','Trang sức (charm, mặt dây, Dê Xỏ, Dê Treo, Thần Tài) phải làm đơn chế tác riêng bằng mã mẫu.'],
+['Pre-order','Không tìm thấy mã mẫu','Để mã đuôi -001 trong phiếu chế tác.','Hàng mã -001 làm phiếu cọc tích trữ. Trang sức thì dùng mã mẫu, bỏ đuôi -001.'],
+['Pre-order','Đơn chưa có sản phẩm nào thuộc Bộ sưu tập Tết Thần Tài 2027','Đơn chế tác không tích Giữ đơn giá/chỉ nên phiếu cọc chỉ có dòng [SPCTDC], hoặc đơn không có mẫu Tết.','Làm lại đơn chế tác, tích Giữ đơn giá/chỉ, chọn sản phẩm trong danh sách.'],
 ['SALET1','Đơn chưa có sản phẩm thuộc chương trình','Không món nào trên đơn nằm trong danh mục sale.','Kiểm tra lại serial trên đơn với danh mục của Marketing. Món ngoài danh mục không giảm theo CT13, xét chương trình khác cho bill này.']];
 const HUY=['Trên Odoo máy tính, mở tab <b>Voucher hệ thống ngoài</b>, bấm <b>Hủy voucher</b>','Odoo hỏi có hoàn voucher và gỡ tiền giảm khỏi phiếu không: bấm <b>Ok</b>','Dòng voucher chuyển sang <b>Đã hoàn</b>, tiền giảm được gỡ, lượt của khách được trả lại','Sửa đơn xong thì áp mã lại từ đầu'];
 const FAQ=[
@@ -369,7 +375,7 @@ const FAQ=[
 ['Khách vừa mua xong thì bao lâu lên nhóm mới?','Số bill cập nhật sau khi hoàn thành đơn, khoảng 10–15 phút.'],
 ['Khách mới mua bill 1, bill 2, bill 3 thì hưởng gì?','Bill 1 và bill 2 vẫn hưởng mức Khách Mới (CT1 hoặc CT2). Đến bill 3, khách đã có 2 bill nên chuyển sang Khách Quen (CT3). Đến bill 6, khách đã có 5 bill nên chuyển sang Khách Thân (CT4).'],
 ['Khách mua bill 1 online, bill 2 ra cửa hàng có nhận ra không?','Có. Online và cửa hàng dùng chung hệ thống, đếm bill theo số điện thoại.'],
-['Khách pre-order có được cộng mức Mới, Quen, Thân không?','Không. Đơn pre-order chỉ lấy 100.000đ của CT5, hoặc 150.000đ của CT12 nếu là khách VIP, kèm thếp lì xì khi ra cửa hàng nhận hàng.'],
+['Khách pre-order có được cộng mức Mới, Quen, Thân không?','Không cộng. Mỗi bill chỉ lấy một mức cao nhất: 100.000đ của CT5 (khách VIP 150.000đ của CT12), hoặc KHACH27 nếu cao hơn. Trên phiếu cọc, bấm Kiểm tra từng mã để so trước khi áp. Quy tắc này đang chờ Marketing chốt chính thức. Khách vẫn nhận thếp lì xì khi ra cửa hàng nhận hàng.'],
 ['Khách VIP được hưởng gì?','Mẫu Tết Thần Tài: 150.000đ mỗi bill (CT12) từ 31/12 đến 28/02, cả pre-order lẫn mua trực tiếp. KGBG cá nhân hoá vẫn được 150.000đ mỗi sản phẩm (CT6). Khách VIP có mã riêng không dùng KHACH27 (CT1 đến CT4).'],
 ['Khách có nhiều đơn pre-order thì được mấy voucher 50K?','1 voucher. Mỗi khách chỉ được 1 lần dù có nhiều đơn pre-order, dùng cho bill mua thêm từ 1.500.000đ.'],
 ['Khách nên đặt trước hay mua ngay?','Đặt trước giảm 100.000đ mỗi bill, không tính theo chỉ. Nếu mẫu có sẵn, mua ngay lợi hơn khi khách Thân lấy trên 1 chỉ, khách Quen lấy trên 2 chỉ, hoặc khách mua lần đầu, lần hai tại TP.HCM lấy trên 2 chỉ. Đặt trước và mua ngay là hai bill riêng.'],
@@ -448,14 +454,15 @@ const fld=(t,c='')=>`<span class="af ${c}">${t}</span>`,ABN='<span class="ab">Á
 const odDau=(u,so,nut)=>`<div class="ot"><b>POS</b><span>Đơn hàng</span><span>Sản phẩm</span><span>Báo cáo</span></div><div class="oc2"><i>Mới</i><span><u>${u}</u>${so}</span></div><div class="or">${nut}</div>`;
 const dongT=(t,v)=>`<p><span>${t}</span>${v}</p>`;
 // Hình cho đơn cọc tích trữ và đơn chế tác, theo file hướng dẫn CTKM tháng 1/2027
-const hinhDon=(o,l)=>{if(l==='ban')return HINH.may(o);const t=l==='tt'?1:6,cu=HINH.may(o,t,'PCVTT');
- const dau=l==='tt'?[hinh('nút Lập phiếu bán trên phiếu cọc vàng tích trữ','od',odDau('Phiếu cọc vàng tích trữ','New',hl(B('Lập phiếu bán','p'),1)+B('Kiểm tra tồn kho','p')+B('Đổi nhân viên bán'))+`<div class="otb"><span class="on">Sản phẩm</span><span>Thanh toán</span></div><div class="ob2"><p>[QTMVV49KD0-612005-001] Ngũ Phúc Vô Sự 1 chỉ</p></div>`)]
+const hinhDon=(o,l)=>{if(l==='ban')return HINH.may(o);const t=l==='tt'?1:7,cu=HINH.may(o,t,'PCVTT');
+ const dau=l==='tt'?[hinh('nút Lập phiếu bán trên phiếu cọc vàng tích trữ','od',odDau('Phiếu cọc vàng tích trữ','New',hl(B('Lập phiếu bán','p'),1)+B('Kiểm tra tồn kho','p')+B('Đổi nhân viên bán'))+`<div class="otb"><span class="on">Sản phẩm</span><span>Thanh toán</span></div><div class="ob2"><p>[QTMVV49KD0-612005<b>-001</b>] Ngũ Phúc Vô Sự 1 chỉ</p>${dongT('Số lượng','1')}</div>`)]
  :[hinh('chọn Hàng sẵn mẫu và Giữ đơn giá/chỉ','od',`<div class="ob2 ld"><b class="t">THÔNG TIN ĐƠN HÀNG</b>${hl(dongT('Loại sản phẩm','<b>Hàng sẵn mẫu</b>'),'1a','bl')}${dongT('Ngày trả dự kiến','…')}${dongT('Cửa hàng trả','…')}${hl(dongT('Giữ đơn giá/chỉ','<i class="cb">✓</i>'),'1b','bl')}</div>`),
-  hinh('chọn sản phẩm, hàm lượng, khối lượng','od',`<div class="otb"><span class="on">Sản phẩm</span><span>Ảnh mẫu</span><span>Ghi chú</span></div><div class="ob2">${hl(dongT('Sản phẩm','[BTCHV10KD0-612001] Charm Vô Sự'),2,'bl')}${dongT('SL','1 chiếc')}${hl(dongT('Hàm lượng (%)','41,7')+dongT('Khối lượng (chỉ)','đúng theo mẫu'),2,'bl')}</div>`),
+  hinh('chọn sản phẩm, hàm lượng, khối lượng','od',`<div class="otb"><span class="on">Sản phẩm</span><span>Ảnh mẫu</span><span>Ghi chú</span></div><div class="ob2">${hl(dongT('Sản phẩm','[BTCHV10KD0-612001] Charm Vô Sự'),2,'bl')}${dongT('SL','1 chiếc')}${hl(dongT('Loại vàng','đúng theo mẫu')+dongT('Khối lượng (chỉ)','đúng theo mẫu'),2,'bl')}</div>`),
   hinh('điền tiền công','od',`<div class="ob2 tien">${hl(dongT('Tiền công (Tạm tính)','<b>1.936.034</b>'),3,'bl')}${dongT('Tổng tiền kim loại (Tạm tính)','2.330.936')}${dongT('Tổng tiền đá (Tạm tính)','0')}${dongT('<b>Thành tiền (tạm tính)</b>','<b class="x">4.266.970</b>')}</div>`).replace('Hình minh hoạ</fig','Hình minh hoạ, số tiền là ví dụ</fig'),
   hinh('điền số tiền đặt cọc','od',`<div class="ob2 tien">${dongT('<b>Thành tiền (tạm tính)</b>','<b class="x">4.266.970</b>')}${hl(dongT('<b>Số tiền đặt cọc</b>','<b>4.266.970</b>'),4,'bl')}</div>`).replace('Hình minh hoạ</fig','Hình minh hoạ, số tiền là ví dụ</fig'),
   hinh('nút Phiếu chế tác','od',odDau('Phiếu chế tác','New',hl(B('Phiếu chế tác','p'),5))),
-  hinh('nút Phiếu đặt cọc','od',`<div class="ot"><b>POS</b><span>Đơn hàng</span><span>Sản phẩm</span></div><div class="or">${hl(B('Phiếu đặt cọc','v'),6)}</div><div class="ob2">${dongT('Trạng thái','Chờ đặt cọc')}${dongT('Loại sản phẩm','Hàng sẵn mẫu')}</div>`)];
+  hinh('nút Tạo đơn Augges','od',odDau('Phiếu chế tác','PCT/MH001_KBAN/…',B('Hủy')+hl(B('Tạo đơn Augges','p'),6))+`<div class="ob2">${dongT('Trạng thái','Chờ đặt cọc')}</div>`),
+  hinh('nút Phiếu đặt cọc','od',`<div class="ot"><b>POS</b><span>Đơn hàng</span><span>Sản phẩm</span></div><div class="or">${hl(B('Phiếu đặt cọc','v'),7)}</div><div class="ob2">${dongT('Trạng thái','Chờ đặt cọc')}${dongT('Loại sản phẩm','Hàng sẵn mẫu')}</div>`)];
  const n=dau.length+6;
  return[...dau,...cu.slice(0,5),hinh('dòng sản phẩm đã có khuyến mãi và Tổng CK','od',`<div class="ob2">${o.kq?hl(dongT('Khuyến mãi áp dụng',o.kq),n,'bl'):''}${hl(dongT('Tổng CK',`<b>${o.tien} đ</b>`),n,'bl')}</div>`)]};
 const HINH={
@@ -494,7 +501,8 @@ P.forEach(p=>p.key=fold([`ct${p.no} ctkm ${p.no}`,p.n,p.sum,p.g==='ngay'&&p.no<5
 const spKey=s=>fold([s[7]?(/^24/.test(s[3][0][1])?'trang suc 24k':'trang suc vang tay 10k'):'',s[1],s[2],JSON.stringify(s[3]),BST.find(b=>b.id===s[0]).n].join(' '));
 const hit=(k,q)=>fold(q).split(/\s+/).filter(Boolean).every(w=>k.includes(w));
 const skuRow=(l,c,big)=>`<button class="sku${big?' big':''}${c.length>30?' lg':''}" data-copy="${esc(c)}" aria-label="Sao chép ${esc(c)}">${l?`<i>${l}</i>`:''}<b>${c}</b>${IC.copy}</button>`;
-const spCard=s=>{const late=s[5]>s[4];return`<article class="sp"><h3>${s[1]}</h3><p>${s[2]}</p><div class="t"><span>Hẹn nhận từ<b>${dm(s[4])}</b></span><span>Hàng dự kiến về<b class="${late?'late':''}">${dm(s[5])}</b></span></div>${s[3].map(m=>skuRow(m[0]||'Mã',m[1])).join('')}${late?`<p class="m late">Hàng về sau ngày hẹn. Nên hẹn khách từ ${dm(s[5])}.</p>`:''}${s[6]?`<p class="m">${s[6]}</p>`:''}${s[7]?'<p class="m mut">'+(/^24/.test(s[3][0][1])?'Trang sức 24K':'Trang sức vàng tây (10K)')+': lập đơn chế tác riêng.</p>':''}</article>`};
+const kho=s=>{const k=KHO[s[3][0][1]];return k===undefined?'':k?`<p class="m mut">${k===1?'Hệ thống đã có tồn':'Chưa nhập kho'} (01/01).</p>`:'<p class="m chua">Mã chưa dùng được trên Odoo (01/01). Hỏi Phòng Cung ứng trước khi nhận cọc.</p>'};
+const spCard=s=>{const late=s[5]>s[4];return`<article class="sp"><h3>${s[1]}</h3><p>${s[2]}</p><div class="t"><span>Hẹn nhận từ<b>${dm(s[4])}</b></span><span>Hàng dự kiến về<b class="${late?'late':''}">${dm(s[5])}</b></span></div>${s[3].map(m=>skuRow(m[0]||'Mã',m[1])).join('')}${late?`<p class="m late">Hàng về sau ngày hẹn. Nên hẹn khách từ ${dm(s[5])}.</p>`:''}${s[6]?`<p class="m">${s[6]}</p>`:''}${s[7]?'<p class="m mut">'+(/^24/.test(s[3][0][1])?'Trang sức 24K':'Trang sức vàng tây (10K)')+': lập đơn chế tác riêng, dùng mã mẫu như trên, không thêm -001.</p>':/-001$/.test(s[3][0][1])&&KHO[s[3][0][1]]!==0?'<p class="m mut">Lập phiếu cọc tích trữ, dùng đúng mã -001.</p>':''}${kho(s)}</article>`};
 
 const S={date:TODAY<'2027-01-01'?'2027-01-01':TODAY>'2027-03-31'?'2027-03-31':TODAY,k:'mb',b:0,vip:false,g:1,cn:0,pre:false,other:false,nt:false,ts24:false,tsvt:false,cong:[0],sale:false,salev:0,po:false,pj:false,tn:false,v7:false,big:false,v8:false,v9:false};
 
@@ -518,9 +526,9 @@ const ol=(a,h,gon)=>`<ol class="steps">${a.map((x,i)=>`<li>${x}${h&&h[i]?(gon?`<
 // Các bước lên đơn. CT5 và CT12 trên Odoo chia theo loại đơn
 let LD='tt';
 const buoc=(p,gon)=>{const o=p.op;if(!p.don)return ol(OP[MAY](o),HINH[MAY](o),gon);
- if(MAY==='app')return`<p class="note w8 lo">Đơn cọc tích trữ và đơn chế tác trang sức: làm trên Odoo máy tính, file hướng dẫn chưa có bước trên App. <a href="#odoo" data-go="may">Xem bước trên Odoo</a></p><p class="lot">Trên App, màn chọn khuyến mãi làm như sau:</p>${ol(OP.app(o),HINH.app(o),gon)}`;
+ if(MAY==='app')return`<p class="note w8 lo">Hàng mã đuôi -001: trên App vào <b>Chọn nhanh sản phẩm</b>, chọn <b>Pre-order Tết 2027</b>. Chưa thấy thì đăng xuất rồi đăng nhập lại. Trang sức làm đơn chế tác trên Odoo máy tính. <a href="#odoo" data-go="may">Xem bước trên Odoo</a></p><p class="lot">Trên App, màn chọn khuyến mãi làm như sau:</p>${ol(OP.app(o),HINH.app(o),gon)}`;
  const l=p.don.includes(LD)?LD:'tt';
- return`<div class="lo" role="group" aria-label="Loại đơn">${p.don.map(k=>`<button data-lo="${k}" class="${l===k?'on':''}" aria-pressed="${l===k}"><b>${LDON[k][0]}</b><small>${LDON[k][1]}</small></button>`).join('')}</div>${l==='ban'?'':`<p class="lot">${l==='tt'?'Dùng cho miếng vàng, thẻ, lì xì, móc treo trong danh sách pre-order.':'Dùng cho charm, mini charm, mặt dây.'} Khách đặt cả hai loại thì tách hai đơn.</p>`}${ol(buocDon(o,l),hinhDon(o,l),gon)}`};
+ return`<div class="lo" role="group" aria-label="Loại đơn">${p.don.map(k=>`<button data-lo="${k}" class="${l===k?'on':''}" aria-pressed="${l===k}"><b>${LDON[k][0]}</b><small>${LDON[k][1]}</small></button>`).join('')}</div>${l==='ban'?'':`<p class="lot">${l==='tt'?'Hàng theo số lượng: miếng vàng, thẻ, lì xì, móc treo. Dùng <b>mã đuôi -001</b>.':'Trang sức theo serial: charm, mini charm, mặt dây, Dê Xỏ, Dê Treo, Thần Tài. Dùng <b>mã mẫu, không có -001</b>.'} Khách đặt cả hai loại thì tách hai đơn.</p>`}${ol(buocDon(o,l),hinhDon(o,l),gon)}`};
 function ops(p){const o=p.op;
  if(o)return`${skuRow('Chọn chương trình',o.ct,1)}${o.ma?skuRow('Nhập mã',o.ma,1):''}${p.vcNote?`<p class="mut" style="margin-top:8px">${p.vcNote}</p>`:''}
  <div class="may" role="group" aria-label="Thiết bị lên đơn">${[['may','Odoo máy tính'],['app','App HRM POS']].map(x=>`<button class="ch${MAY===x[0]?' on':''}" data-may="${x[0]}" aria-pressed="${MAY===x[0]}">${x[1]}</button>`).join('')}</div>${buoc(p,1)}
@@ -569,7 +577,7 @@ function answer(r,w){
  const step=/ct2|ct3|ct4|ct6/.test(p.id)&&!noChi(r),sp=say(r,w,t,p);
  return info(p,`<div class="ans">${head}<p class="tot">${step?vnd(t.v):vnd(t.v)}</p><p class="mut">${step?t.f:'mỗi bill'}</p>
  ${step?`<div class="qq"><span class="nb"><button data-q="-1" aria-label="Bớt 1">−</button><input id="qty" inputmode="decimal" value="${String(Q).replace('.',',')}" aria-label="Số ${un}"><button data-q="1" aria-label="Thêm 1">+</button></span><span>${un}</span>${r==='cn'?'':[2,5,10].map(x=>`<button class="ch" data-qs="${x}">${String(x).replace('.',',')}</button>`).join('')}</div>`:''}
- <div class="say"><p>${sp}</p><button data-copy="${esc(sp)}" data-m="Đã sao chép câu tư vấn">${IC.copy} Sao chép</button></div>${isTS(r)?price(r,t.v):''}${saleBox(r,p.id)}${vc?vouchers(t.v,r):''}${better(r,w)}</div>`)}
+ <div class="say"><p>${sp}</p><button data-copy="${esc(sp)}" data-m="Đã sao chép câu tư vấn">${IC.copy} Sao chép</button></div>${isTS(r)?price(r,t.v):''}${saleBox(r,p.id)}${vc?vouchers(t.v,r):''}${r==='tet'&&w!=='vip'&&S.date>='2027-01-01'?`<div class="cmp"><h3>So với KHACH27 trên phiếu cọc</h3><a href="#gold-${w}"><span>Máy vẫn nhận KHACH27, mỗi bill một mức cao nhất</span><b>Kiểm tra cả hai mã, chờ Marketing chốt</b></a></div>`:''}${better(r,w)}</div>`)}
 // Trang sức: nhắc thêm sale theo danh mục và đồng giá tiền công
 const saleBox=(r,id)=>!isTS(r)||!SL()?'':`<div class="cmp"><h3>Mức khác cho trang sức, chỉ lấy một mức cao nhất</h3>${r==='ts24'&&id!=='ct14'?'<a href="#ct14"><span>Tiền công trên 3.000.000đ</span><b class="hi">khách chỉ trả 3.000.000đ tiền công</b></a>':''}${id!=='ct13'?'<a href="#ct13"><span>Món trong danh mục sale</span><b class="hi">giảm theo từng món, mã SALET1</b></a>':''}<a href="#tra-ma"><span>Hàng giảm giá còn tồn</span><b>tra mã hoặc quét tem</b></a></div>`;
 const headP=p=>`<div class="ans"><p class="ctx">CT${p.no}. ${p.n}</p><p class="tot">${p.amt}</p><p class="mut">${p.per}</p><p style="margin-top:8px">${p.sum}.</p></div>`;
@@ -619,7 +627,7 @@ function maloi(keep){const y=scrollY;
  const B1=`<div class="hd"><h2>Bảng mã</h2><span>chạm để sao chép</span></div><div class="grid ma">${M.map(m=>`<div class="mc"><a href="#${m[2]}"><b>${m[0]}</b><span>${m[1]}</span></a>${skuRow('Chọn',m[3].ct,1)}${m[3].ma?skuRow('Nhập mã',m[3].ma,1):`<p>${m[3].ko?'Không nhập mã, chọn trong danh sách CTKM trên Odoo.':'Nhập '+m[3].rieng+', đúng SĐT.'}</p>`}</div>`).join('')}</div>`;
  const H1=`<div class="huy" id="huy"><div><div class="hd"><h2>Huỷ voucher đã áp</h2></div><p style="margin-bottom:14px">Dùng khi áp nhầm, sửa đơn, đổi khách hoặc bỏ đơn để làm đơn mới.</p><p class="note w8">Huỷ đơn hoặc bỏ dở đơn <b>không tự trả lượt</b>. Phải bấm Hủy voucher ở đơn đang giữ voucher trước, nếu không đơn mới sẽ báo khách đã dùng ưu đãi. App chưa có nút huỷ: làm trên Odoo máy tính hoặc nhờ quản lý cửa hàng.</p></div>${ol(HUY,HINH.huy(KH27))}</div>`;
  $('#view').innerHTML=`<section class="tt" id="tt"></section><div class="w pg" style="padding-top:0">${H1}
- <div class="cam"><div><div class="hd"><h2>Tra lỗi</h2></div><label class="find ln">${IC.find}<input id="lq" type="search" placeholder="Gõ vài chữ trong câu báo lỗi" aria-label="Tìm câu báo lỗi" value="${esc(LQ)}" autocomplete="off"></label><div class="bar" style="padding-top:12px">${[['','Tất cả'],['KHACH27','KHACH27'],['PRE50','PRE50'],['SALET1','SALET1']].map(x=>`<button class="ch" data-lt="${x[0]}">${x[1]}</button>`).join('')}</div><div id="loi"></div></div>
+ <div class="cam"><div><div class="hd"><h2>Tra lỗi</h2></div><label class="find ln">${IC.find}<input id="lq" type="search" placeholder="Gõ vài chữ trong câu báo lỗi" aria-label="Tìm câu báo lỗi" value="${esc(LQ)}" autocomplete="off"></label><div class="bar" style="padding-top:12px">${[['','Tất cả'],['KHACH27','KHACH27'],['PRE50','PRE50'],['Pre-order','Pre-order'],['SALET1','SALET1']].map(x=>`<button class="ch" data-lt="${x[0]}">${x[1]}</button>`).join('')}</div><div id="loi"></div></div>
  <div><div class="hd"><h2>Khi không áp được</h2></div><p class="note"><b>Không hứa với khách.</b> Chụp màn hình lỗi, ghi SĐT khách, gửi nhóm hỗ trợ để hỏi Marketing. Mọi ngoại lệ về ngày dùng, số bill, nhóm khách, nhóm hàng do Marketing quyết định. Chiết khấu tay chỉ dùng khi cửa hàng trưởng quyết định và xác nhận.</p>
 </div></div>${B1}</div>`;
  $('#lq').addEventListener('input',e=>{LQ=e.target.value.trim();loi()});loi();thaotac();if(keep===1)scrollTo(0,y)}
@@ -700,7 +708,7 @@ const CHE={gia:4266970,kl:2330936,cong:1936034};
 const DS=()=>[KH27,by.ct5.op,by.ct12.op,by.ct7.op,by.ct13.op,by.ct14.op];
 let D={m:'',b:'ct1',goi:true};
 const bai=()=>BAI.find(x=>x.id===D.b),bais=()=>BAI.filter(x=>D.m==='may'||!x.may);
-function moi(o={}){D={m:D.m||MAY,b:D.b,goi:D.goi,...o};if(!bais().some(x=>x.id===D.b))D.b='ct1';const b=bai(),od=D.m==='may';Object.assign(D,{loai:'',giu:false,cong:0,coc:0,s:od&&b.che?'che':od&&b.coc?'coc':'phieu',tab:'sp',ct:'',go:'',mo:false,ma:'',ok:false,chon:false,row:D.b==='huy'?'ap':'',e:0,msg:'',xong:''})}
+function moi(o={}){D={m:D.m||MAY,b:D.b,goi:D.goi,...o};if(!bais().some(x=>x.id===D.b))D.b='ct1';const b=bai(),od=D.m==='may';Object.assign(D,{loai:'',giu:false,aug:false,cong:0,coc:0,s:od&&b.che?'che':od&&b.coc?'coc':'phieu',tab:'sp',ct:'',go:'',mo:false,ma:'',ok:false,chon:false,row:D.b==='huy'?'ap':'',e:0,msg:'',xong:''})}
 // Nút cần bấm tiếp theo và lời nhắc
 function ke(){const b=bai();if(D.xong)return['',''];
  const maOk=D.ma.trim().toUpperCase()===b.ma,
@@ -709,6 +717,7 @@ function ke(){const b=bai();if(D.xong)return['',''];
   return!maOk?MA:D.ct!==b.ct?CT:['ap','Bấm <b>Áp dụng voucher hệ thống ngoài</b>']}
  if(D.s==='coc')return['lpb','Phiếu cọc đã có khách và sản phẩm. Bấm <b>Lập phiếu bán</b>'];
  if(D.s==='che')return D.loai!=='Hàng sẵn mẫu'?['loai','Loại sản phẩm: chọn <b>Hàng sẵn mẫu</b>']:!D.giu?['giu','Tích <b>Giữ đơn giá/chỉ</b>']:D.cong!==CHE.cong?['cong',`Tiền công = ${dots(CHE.gia)} − ${dots(CHE.kl)} = <b>${dots(CHE.cong)}</b>`]:D.coc!==CHE.gia?['coc',`Số tiền đặt cọc bằng Thành tiền: <b>${dots(CHE.gia)}</b>`]:['pct','Bấm <b>Phiếu chế tác</b>'];
+ if(D.s==='che2'&&!D.aug)return['aug','Bấm <b>Tạo đơn Augges</b>'];
  if(D.s==='che2')return['pdc','Bấm <b>Phiếu đặt cọc</b> để vào phiếu'];
  if(D.s==='loi')return['dong','Đọc kỹ câu báo lỗi, rồi bấm <b>Đóng</b>'];
  if(b.id==='ct6')return D.s==='km'?(D.chon?['kmok','Bấm <b>Xác nhận</b>']:['chon','Tích chọn <b>KGBG_canhan_hoa</b>']):D.s==='phieu'?['km','Bấm <b>Áp dụng CTKM</b>. Chương trình này không nhập mã']:['dong','Đóng hộp này. KGBG cá nhân hoá dùng nút Áp dụng CTKM'];
@@ -726,7 +735,7 @@ function may(){const b=bai();
  const bar=`<div class="ot"><b>POS</b><span>Đơn hàng</span><span>Sản phẩm</span><span>Báo cáo</span></div>`;
  if(D.s==='coc')return odDau('Phiếu cọc vàng tích trữ','PCVTT/DEMO/00001',nut('lpb','Lập phiếu bán','p')+nut('ktt','Kiểm tra tồn kho','p'))+`<div class="ob2"><p><span>Khách hàng</span>Khách Demo</p><p><span>Số điện thoại</span>0900 000 000</p></div><div class="otb"><button type="button" class="on">Sản phẩm</button></div><div class="dp"><p>${b.sp}</p></div>`;
  if(D.s==='che')return odDau('Phiếu chế tác','New',nut('pct','Phiếu chế tác','p'))+`<div class="dche"><label class="dl"><b>Loại sản phẩm</b><select data-dm="loai" data-di="loai">${['','Hàng đặt mẫu mới','Hàng sẵn mẫu'].map(x=>`<option${D.loai===x?' selected':''}>${x}</option>`).join('')}</select></label><label class="dgiu"><input type="checkbox" data-dm="giu" data-di="giu"${D.giu?' checked':''}> <b>Giữ đơn giá/chỉ</b></label><p class="dsp">${b.sp}<small>Hàm lượng 41,7. Khối lượng đúng theo mẫu</small></p><label class="dl"><b>Tiền công (Tạm tính)</b><input data-dm="cong" data-di="cong" inputmode="numeric" value="${D.cong?dots(D.cong):''}" placeholder="0" autocomplete="off"></label><div class="dt"><span>Tổng tiền kim loại</span><b>${dots(CHE.kl)}</b></div><div class="dt"><span>Thành tiền (tạm tính)</span><b id="dtt">${dots(CHE.kl+D.cong)}</b></div><label class="dl"><b>Số tiền đặt cọc</b><input data-dm="coc" data-di="coc" inputmode="numeric" value="${D.coc?dots(D.coc):''}" placeholder="0" autocomplete="off"></label></div>`;
- if(D.s==='che2')return bar+`<div class="or">${nut('pdc','Phiếu đặt cọc')}</div><div class="ob2"><p><span>Trạng thái</span>Chờ đặt cọc</p><p><span>Sản phẩm</span>${b.sp}</p></div>`;
+ if(D.s==='che2')return bar+`<div class="or">${nut('aug','Tạo đơn Augges','p')}${nut('pdc','Phiếu đặt cọc')}</div><div class="ob2"><p><span>Trạng thái</span>Chờ đặt cọc</p><p><span>Sản phẩm</span>${b.sp}</p></div>`;
  if(D.s==='d1')return bar+hop('Áp dụng Voucher',`<label class="dl"><b>Mã Voucher</b><input data-di="nb" placeholder="Nhập mã voucher mua hàng" autocomplete="off"></label><label class="dl"><b>Mã promotion</b><input placeholder="Nhập mã khuyến mại" autocomplete="off"></label>${nut('ngoai','Sử dụng voucher hệ thống ngoài')}`,nut('nbok','Xác nhận','p')+nut('dong','Hủy'));
  if(D.s==='d2')return bar+hop('Sử dụng Voucher',`<h6>VOUCHER HỆ THỐNG NGOÀI</h6><div class="dl"><label for="dct"><b>Mã chương trình</b></label><input id="dct" data-dm="ct" data-di="ct" value="${esc(D.go)}" placeholder="Gõ để tìm chương trình" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="dds">${goiY()}</div></div><label class="dl"><b>Mã voucher</b><input id="dma" data-dm="ma" data-di="ma" value="${esc(D.ma)}" placeholder="Nhập mã voucher" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>${nut('kt','Kiểm tra voucher/quà')}${D.ok?`<div class="ok2">Voucher có thể áp dụng. Tổng tiền giảm: ${b.tien}</div>`:''}`,nut('ap','Áp dụng voucher/quà ngoài','p')+nut('lui','Quay lại voucher nội bộ')+nut('dong','Hủy'));
  if(D.s==='km')return bar+hop('Chọn chương trình khuyến mãi',`<h6>CHƯƠNG TRÌNH KHUYẾN MÃI</h6>${b.id==='ct6'?`<button type="button" class="dk" data-dm="chon" aria-pressed="${D.chon}"><span class="cb${D.chon?'':' t'}">${D.chon?'✓':''}</span><b>KGBG_canhan_hoa</b><mark>Đang hoạt động</mark></button>`:'<p>Không có chương trình phù hợp với đơn này.</p>'}`,nut('kmok','Xác nhận','p')+nut('dong','Hủy'));
@@ -769,8 +778,8 @@ function bam(k){const b=bai();D.msg='';if(k==='lai'||k==='tu'){moi(k==='tu'?{goi
  const A={
   vc(){if(D.row)return sai('Đơn đã có voucher rồi, không áp thêm.');if(D.m==='may'&&b.id==='ct6')return sai('KGBG cá nhân hoá không nhập mã. Bấm <b>Áp dụng CTKM</b>.');D.s=D.m==='may'?'d1':'d2'},
   km(){if(D.row)return sai('Đơn đã có ưu đãi rồi, không áp thêm.');if(b.id!=='ct6')D.e++,D.msg='Chương trình này không nằm ở Áp dụng CTKM. Đóng hộp này rồi bấm <b>Sử dụng Voucher</b>.';D.s='km';D.chon=false},
-  lpb(){D.s='phieu'},ktt(){return sai('Không phải bước này. Bấm <b>Lập phiếu bán</b>.')},pdc(){D.s='phieu'},
-  pct(){if(D.loai!=='Hàng sẵn mẫu')return sai('Loại sản phẩm phải là <b>Hàng sẵn mẫu</b>.');if(!D.giu)return sai('Chưa tích <b>Giữ đơn giá/chỉ</b>, khách sẽ không giữ được giá.');if(D.cong!==CHE.cong)return sai('Tiền công chưa đúng. Lấy giá bán trọn gói trừ Thành tiền lúc chưa có tiền công.');if(D.coc!==CHE.gia)return sai('Số tiền đặt cọc phải bằng <b>Thành tiền (tạm tính)</b>.');D.s='che2'},
+  lpb(){D.s='phieu'},ktt(){return sai('Không phải bước này. Bấm <b>Lập phiếu bán</b>.')},aug(){D.aug=true},pdc(){if(!D.aug)return sai('Bấm <b>Tạo đơn Augges</b> trước, rồi mới vào Phiếu đặt cọc.');D.s='phieu'},
+  pct(){if(D.loai!=='Hàng sẵn mẫu')return sai('Loại sản phẩm phải là <b>Hàng sẵn mẫu</b>.');if(!D.giu)return sai('Chưa tích <b>Giữ đơn giá/chỉ</b>. Bỏ qua bước này thì phiếu cọc không áp được CT5.');if(D.cong!==CHE.cong)return sai('Tiền công chưa đúng. Lấy giá bán trọn gói trừ Thành tiền lúc chưa có tiền công.');if(D.coc!==CHE.gia)return sai('Số tiền đặt cọc phải bằng <b>Thành tiền (tạm tính)</b>.');D.s='che2'},
   ngoai(){D.s='d2'},lui(){D.s='d1'},nbok(){return sai('Hai ô này dành cho voucher nội bộ. Bấm <b>Sử dụng voucher hệ thống ngoài</b>.')},
   chon(){D.chon=!D.chon},kmok(){if(b.id!=='ct6')return sai('Không có chương trình để xác nhận. Đóng hộp này rồi bấm <b>Sử dụng Voucher</b>.');if(!D.chon)return sai('Chưa tích chọn KGBG_canhan_hoa.');D.s='phieu';D.row='km';D.xong='Tổng CK đã lên 150.000đ cho 1 sản phẩm.'},
   kt(){if(!soat())return 1;D.ok=true},
@@ -808,7 +817,7 @@ let T={q:'',l:'',g:'',n:20,quet:0};
 const chuan=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 const TX=TON.map(x=>({x,b:x[0],c:chuan(x[1]),f:fold(x[2]+' '+x[5])}));
 // Mã nằm trong chương trình khác: mẫu pre-order Tết (CT5) và KGBG cá nhân hoá (CT6)
-const khac=k=>{if(k.length<12)return'';const p=SP.find(s=>s[3].some(c=>chuan(c[1])===k));if(p)return[p[1],'Mẫu Tết Thần Tài, có ưu đãi pre-order.','pre-order','Xem ngày nhận hàng'];const g=by.ct6.sku.find(c=>chuan(c[1])===k);return g?[g[0],'KGBG cá nhân hoá, giảm 150.000đ mỗi sản phẩm.','ct6','Xem chương trình']:''};
+const khac=k=>{if(k.length<12)return'';const p=SP.find(s=>s[3].some(c=>chuan(c[1])===k||(s[7]&&k.startsWith(chuan(c[1])))));if(p)return[p[1],'Mẫu Tết Thần Tài, có ưu đãi pre-order.','pre-order','Xem ngày nhận hàng'];const g=by.ct6.sku.find(c=>chuan(c[1])===k);return g?[g[0],'KGBG cá nhân hoá, giảm 150.000đ mỗi sản phẩm.','ct6','Xem chương trình']:''};
 // Tìm đúng một món: trùng mã vạch hoặc mã hàng, kể cả khi tem chứa thêm chữ
 function dung(s){const k=chuan(s);if(k.length<8)return;return TX.find(t=>t.b===k||t.c===k)||TX.find(t=>k.length>12&&(k.includes(t.c)||new RegExp('(^|\\D)'+t.b+'(\\D|$)').test(s)))}
 const pct=n=>`−${String(n).replace('.',',')}%`;

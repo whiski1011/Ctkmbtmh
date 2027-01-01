@@ -5,14 +5,14 @@ const WHERE={mb:'Cửa hàng miền Bắc',mn:'Cửa hàng miền Nam',web:'Webs
 // Chương trình và mã nhập trên máy: ct = tên chọn, ten = tên đầy đủ trong danh sách, ma = mã chung, rieng = mã riêng của khách
 const KH27={ct:'KHACH27',ten:'KHACH27 – Khuyến mãi theo nhóm khách T1-T2/2027',ma:'KHACH27'};
 const OP={
- may:o=>['Tạo đơn bán, chọn khách, kiểm tra <b>đúng SĐT</b> của khách (cả ô Di động trên hồ sơ), thêm đủ sản phẩm. Đơn ở trạng thái <b>Đơn hàng</b>, bấm <b>Sử dụng Voucher</b>','Bấm <b>Sử dụng voucher hệ thống ngoài</b>. Các ô voucher nội bộ phía trên không dùng cho chương trình này',`Ô <b>Mã chương trình</b>: gõ <b>${o.go||o.ct}</b>, chọn <b>${o.ct}</b>`,`Ô mã voucher: nhập <b>${o.ma||o.rieng}</b>, bấm <b>Kiểm tra voucher/quà</b>. Bước này chưa trừ lượt của khách`,'Khung xanh <b>Voucher có thể áp dụng</b> ghi số tiền giảm. Đúng thì bấm <b>Áp dụng voucher/quà ngoài</b>','Mở tab <b>Voucher hệ thống ngoài</b>, thấy 1 dòng trạng thái <b>Đã áp dụng</b> là xong'],
+ may:o=>['Tạo đơn bán, chọn khách, kiểm tra <b>đúng SĐT</b> của khách (cả ô Di động trên hồ sơ), thêm đủ sản phẩm. Đơn ở trạng thái <b>Đơn hàng</b>, bấm <b>Sử dụng Voucher</b>','Bấm <b>Sử dụng voucher hệ thống ngoài</b>. Các ô voucher nội bộ phía trên không dùng cho chương trình này',`Ô <b>Mã chương trình</b>: gõ <b>${o.go||o.ct}</b>, chọn <b>${o.ct}</b>`,`Ô mã voucher: nhập <b>${o.ma||o.rieng}</b>, bấm <b>Kiểm tra voucher/quà</b>. Bước này chưa trừ lượt của khách`,'Khung xanh <b>Voucher có thể áp dụng</b> ghi số tiền giảm. Đúng thì bấm <b>Áp dụng voucher/quà ngoài</b>','Mở tab <b>Voucher hệ thống ngoài</b>, thấy dòng'+(o.dong?` <b>${o.dong}</b>,`:'')+' trạng thái <b>Đã áp dụng</b> là xong'],
  app:o=>['Tạo đơn bán, chọn khách, kiểm tra <b>đúng SĐT</b> của khách, thêm đủ sản phẩm, tiếp tục tới màn <b>Chọn chương trình khuyến mãi</b>','Bấm <b>Sử dụng Voucher</b>. Không bấm <b>Tự động áp dụng CTKM phù hợp</b>, nút đó không áp chương trình này',`Ô <b>Mã voucher</b>: nhập <b>${o.ma||o.rieng}</b>. Viết hoa hay thường đều được`,`Ô <b>Chương trình voucher hệ thống ngoài</b>: chọn <b>${o.ten}</b>`,'Bấm <b>Áp dụng voucher hệ thống ngoài</b>. Không bấm <b>Áp dụng voucher</b> phía trên, nút đó dành cho voucher Odoo','Báo xanh <b>Áp dụng voucher thành công</b>: bấm <b>Tiếp tục</b> để thanh toán. Báo đỏ: đọc lý do và tra lỗi ở mục Odoo']};
 // Loại đơn khi lên Odoo cho CT5, CT12: tt = đơn cọc tích trữ, ts = đơn chế tác trang sức, ban = mua trực tiếp
 const LDON={tt:['Vàng tích trữ','đơn cọc'],ts:['Trang sức','đơn chế tác'],ban:['Mua trực tiếp','đơn bán']};
 const XONG=o=>`Dòng sản phẩm hiện chương trình ở cột <b>Khuyến mãi áp dụng</b>, <b>Tổng CK</b> là <b>${o.tien}đ</b> là xong`;
 const DAU={
- tt:['Lập <b>Phiếu cọc vàng tích trữ</b>: chọn khách, kiểm tra <b>đúng SĐT</b>, thêm miếng vàng khách đặt. Bấm <b>Lập phiếu bán</b>'],
- ts:['Lập <b>đơn chế tác</b> riêng cho trang sức: Loại sản phẩm chọn <b>Hàng sẵn mẫu</b>, tích <b>Giữ đơn giá/chỉ</b>','Thêm sản phẩm: chọn đúng mẫu, hàm lượng, khối lượng','Điền <b>Tiền công</b> = giá bán trọn gói trừ Thành tiền (tạm tính). Ví dụ 4.266.970 − 2.330.936 = <b>1.936.034</b>','Điền <b>Số tiền đặt cọc</b> bằng <b>Thành tiền (tạm tính)</b> sau khi đã có tiền công','Bấm <b>Phiếu chế tác</b> để lập phiếu đặt cọc','Bấm <b>Phiếu đặt cọc</b> ở đầu trang để vào phiếu']};
+ tt:['Lập <b>Phiếu cọc vàng tích trữ</b>: chọn khách, kiểm tra <b>đúng SĐT</b>, thêm sản phẩm bằng <b>mã đuôi -001</b> và số lượng. Bấm <b>Lập phiếu bán</b>'],
+ ts:['Lập <b>đơn chế tác</b> riêng cho trang sức: Loại sản phẩm chọn <b>Hàng sẵn mẫu</b>, <b>bắt buộc tích Giữ đơn giá/chỉ</b>. Không tích thì phiếu cọc không áp được CT5','Thêm dòng, chọn sản phẩm <b>trong danh sách</b> bằng <b>mã mẫu</b> (không có đuôi -001), không gõ vào ô Mô tả. Chọn loại vàng, nhập khối lượng','Điền <b>Tiền công</b> = giá bán trọn gói trừ Thành tiền (tạm tính). Ví dụ 4.266.970 − 2.330.936 = <b>1.936.034</b>. Cửa hàng trưởng quyết định mức điền','Điền <b>Số tiền đặt cọc</b> bằng <b>Thành tiền (tạm tính)</b> sau khi đã có tiền công','Bấm <b>Phiếu chế tác</b>, đơn chuyển sang Chờ đặt cọc','Bấm <b>Tạo đơn Augges</b>','Bấm <b>Phiếu đặt cọc</b> ở đầu trang để vào phiếu']};
 const buocDon=(o,l)=>l==='ban'?OP.may(o):[...DAU[l],'Trên phiếu đặt cọc, bấm <b>Sử dụng Voucher</b>',...OP.may(o).slice(1,5),XONG(o)];
 const KL='Mức theo chỉ tính từ cột Khối lượng (chỉ) của dòng hàng. Dòng trống khối lượng thì không được tính.';
 const KHONGTL='Nhẫn tròn trơn 24K, vàng miếng SJC (không tính là vàng tích luỹ)';
@@ -23,14 +23,14 @@ const P=[
 {id:'ct1',no:1,g:'ngay',n:'Khách Mới miền Bắc, website',amt:'50K',per:'mỗi bill',who:['moi'],at:['mb','web','so'],win:[['2027-01-01','2027-02-28']],
  sum:'Có 0 hoặc 1 bill, mua ngay hoặc đặt cọc trên 100K',
  ai:'Khách có 0 hoặc 1 bill trên toàn hệ thống, tính từ 01/01/2026 đến ngày mua.',
- gi:'Tất cả nhóm hàng, bán ngay hoặc đơn cọc, giá trị trên 100.000đ.',
+ gi:'Tất cả nhóm hàng, bán ngay hoặc phiếu cọc tích trữ, giá trị trên 100.000đ.',
  dau:'Cửa hàng miền Bắc và toàn bộ đơn Socom, kể cả giao toàn quốc.',
  muc:'50.000đ mỗi bill.',gh:'1 bill mỗi khách mỗi ngày. Chỉ dùng một trong hai chương trình CT1 và CT2.',
  no_:[VIPX,'Hoá đơn của đơn đã được giảm lúc đặt cọc'],cong:ALONE,warn:'Đơn cọc cũng được giảm. Đã giảm ở đơn cọc thì không giảm lại khi ra hoá đơn.',vd:[['Mua lần đầu tại Hà Nội, 2 chỉ','50.000đ'],['Đặt cọc lần đầu, đã giảm lúc cọc','ra hoá đơn không giảm nữa']],op:KH27},
 {id:'ct2',no:2,g:'ngay',n:'Khách Mới TP.HCM',amt:'50K',per:'mỗi bill hoặc mỗi chỉ',who:['moi'],at:['mn'],win:[['2027-01-01','2027-02-28']],
  sum:'Có 0 hoặc 1 bill, lấy mức cao hơn trong hai mức',
  ai:'Khách có 0 hoặc 1 bill trên toàn hệ thống, tính từ 01/01/2026 đến ngày mua.',
- gi:'Đơn bán ngay hoặc đơn cọc, giá trị trên 100.000đ.',
+ gi:'Đơn bán ngay hoặc phiếu cọc tích trữ, giá trị trên 100.000đ.',
  dau:'Cửa hàng miền Nam.',
  muc:'Lấy mức cao hơn: 50.000đ mỗi bill (tất cả nhóm hàng) hoặc 50.000đ mỗi chỉ (vàng tích luỹ, KGBG), không giới hạn số chỉ.',
  gh:'1 bill mỗi khách mỗi ngày. Chỉ dùng một trong hai chương trình CT1 và CT2.',
@@ -57,8 +57,8 @@ const P=[
  dau:'31/12–18/01: cửa hàng, website và Socom. 06–10/02: chỉ mở trên website, cửa hàng khoá. Từ 19/01 đến 05/02 không nhận pre-order.',
  muc:'100.000đ mỗi bill, đặt 1 chỉ hay 5 chỉ đều như nhau. Giữ giá lúc khách trả tiền.',gh:'Không giới hạn số lần.',
  han:'Ngũ Phúc Vô Sự nhận đặt 31/12–18/01. Dương Dương Cát Lộc và Tứ Phương Tụ Lộc nhận đặt 08–18/01. Đợt Tết 06–10/02 chỉ có Tứ Phương Tụ Lộc, trên website.',
- no_:['Tứ Phương Tụ Lộc KGB Collection','Đơn mua ngay'],cong:'Thay cho mức mua ngay, không cộng KHACH27. Vẫn nhận thêm thếp lì xì (CT10) và hộp đựng (CT11).',
- warn:'Khách đặt cả vàng và trang sức thì tách hai đơn: một đơn cọc tích trữ và một đơn chế tác cho trang sức. Trang sức ngoài danh sách pre-order tách thêm đơn riêng để dễ kiểm kê.',
+ no_:['Tứ Phương Tụ Lộc KGB Collection','Đơn mua ngay'],cong:'Không cộng KHACH27. Phiếu cọc pre-order máy vẫn nhận KHACH27, mỗi bill chỉ lấy một mức cao nhất: bấm Kiểm tra cả hai mã để so. Quy tắc này đang chờ Marketing chốt chính thức. Vẫn nhận thêm thếp lì xì (CT10) và hộp đựng (CT11).',
+ warn:'Khách đặt cả vàng và trang sức thì tách hai đơn: một đơn cọc tích trữ và một đơn chế tác cho trang sức. Trang sức ngoài danh sách pre-order tách thêm đơn riêng để dễ kiểm kê. Giá trang sức pre-order trên phiếu chế tác đang theo công thức cũ, phần giá và mã do Phòng Cung ứng phụ trách.',
  vd:[['Pre-order 1 chỉ','100.000đ'],['Pre-order 5 chỉ','100.000đ'],['Khách Thân mua ngay 2 chỉ có sẵn, để so sánh','200.000đ (CT4)']],
  op:{ct:'Tet_2027',ten:'Tet_2027 – Đặt trước Tết Thần Tài T1-T2/2027',ma:'TET2027',tien:'100.000',kq:'CT5 - Đặt trước Tết Thần Tài'},don:['tt','ts']},
 {id:'ct6',no:6,g:'ngay',n:'KGBG cá nhân hoá',amt:'150K',per:'mỗi sản phẩm',who:['all'],at:['mb','mn','web','so'],win:[['2027-01-01','2027-02-28']],
@@ -78,7 +78,7 @@ const P=[
  no_:['Bill mua thêm dưới 1.500.000đ','Đơn giao tận nhà, khách không ra cửa hàng nhận'],cong:'Không cộng với KHACH27. Khách có cả hai thì trên Odoo bấm Kiểm tra từng mã để so tiền giảm, rồi chọn mức cao hơn. Mã chưa dùng vẫn giữ cho lần sau.',
  warn:'Mã gửi qua Zalo ZNS vài phút sau khi cửa hàng ấn Xuất kho/Xuất HDDT ở phiếu trả hàng. Chưa ấn thì khách chưa có mã.',
  vd:[['Khách Thân nhận hàng, mua thêm 0,3 chỉ','50.000đ thay vì 30.000đ']],
- op:{ct:'Nhanhang_Tet',ten:'Nhanhang_Tet',go:'Nhanhang',rieng:'mã PRE50… của khách'},vcNote:'Mã voucher: khách mở Zalo đọc mã <b>PRE50</b> và 7 ký tự. Mã gắn với SĐT của khách, đơn phải đúng SĐT đó.'},
+ op:{ct:'Nhanhang_Tet',ten:'Nhanhang_Tet',go:'Nhanhang',dong:'CT7 - Voucher khi nhận hàng',rieng:'mã PRE50… của khách'},vcNote:'Mã voucher: khách mở Zalo đọc mã <b>PRE50</b> và 7 ký tự. Mã gắn với SĐT của khách, đơn phải đúng SĐT đó.'},
 {id:'ct8',no:8,g:'voucher',n:'Voucher App Sổ Vàng',amt:'100K',per:'cho bill lần sau',who:['all'],at:['mb','mn','web'],win:[['2027-01-20','2027-03-31']],
  sum:'Khách đăng ký App lần đầu, 20/01–28/02',
  ai:'Khách đăng ký App Sổ Vàng lần đầu, từ 20/01 đến 28/02/2027.',gi:'Bill của lần mua sau.',dau:'Đăng ký trên App, dùng ở cửa hàng và website.',
@@ -106,7 +106,7 @@ const P=[
  cho:1,pend:CHOCAI},
 {id:'ct12',no:12,g:'pre',n:'Tết Thần Tài cho khách VIP',amt:'150K',per:'mỗi bill',who:['vip'],at:['mb','mn','web','so'],win:[['2026-12-31','2027-02-28']],
  sum:'Khách VIP pre-order hoặc mua trực tiếp mẫu Tết Thần Tài',
- ai:'Khách VIP được Marketing gửi mã riêng qua Zalo. Đơn phải đúng SĐT của khách.',gi:'Đơn có ít nhất 1 món thuộc Bộ sưu tập Tết Thần Tài 2027, bán ngay hoặc đặt trước đều được. Không cần mua đủ bộ mini charm.',
+ ai:'Khách VIP được Marketing gửi mã riêng qua Zalo. Đơn phải đúng SĐT của khách.',gi:'Đơn có ít nhất 1 món thuộc Bộ sưu tập Tết Thần Tài 2027 (dòng hàng có giá), bán ngay hoặc đặt trước đều được. Không cần mua đủ bộ mini charm.',
  dau:'Tất cả cửa hàng, website và Socom. Pre-order 06–10/02 chỉ mở trên website.',muc:'150.000đ mỗi bill. Giữ giá lúc khách trả tiền.',gh:'Một mã dùng được cho nhiều bill.',
  han:'Pre-order: 31/12–18/01 và 06–10/02, theo từng đợt. Mua trực tiếp: đến hết 28/02/2027.',
  no_:['Tứ Phương Tụ Lộc KGB Collection'],cong:'Thay cho mức mua ngay, không cộng với CTKM khác. Vẫn nhận thêm thếp lì xì (CT10) và hộp đựng (CT11).',
@@ -144,8 +144,8 @@ const BST=[
 const SP=[
 ['vs','Vô Sự Bài','Miếng vàng 24K, 1 chỉ',[['','QTMVV49KD0-612005-001']],'2027-01-10','2027-01-10','Có thể muộn tới 17/01'],
 ['vs','Vô Sự Khánh','Móc treo xe, 0,1 chỉ',[['','QTMVV49KD0-611011-001']],'2027-01-10','2027-01-05',''],
-['vs','Charm Vô Sự và Mặt dây Vô Sự','Vàng 10K. Charm 0,4 chỉ, mặt dây 0,7 chỉ',[['Charm','BTCHV10KD0-612001'],['Mặt dây','BTMAV10KD0-612001-001']],'2027-01-24','2027-01-24','',1],
-['vs','Mini charm Vô Sự','Vàng 10K, 0,4 chỉ, 5 mẫu',[['Khang Ninh','BTCHV10KD0-612002'],['Bảo Bối','BTCHV10KD0-612003'],['Duyên Viên','BTCHV10KD0-612004'],['Hưng Nghiệp','BTCHV10KD0-612005'],['Gia An','BTCHV10KD0-612006-001']],'2027-01-24','2027-01-24','',1],
+['vs','Charm Vô Sự và Mặt dây Vô Sự','Vàng 10K. Charm 0,4 chỉ, mặt dây 0,7 chỉ',[['Charm','BTCHV10KD0-612001'],['Mặt dây','BTMAV10KD0-612001']],'2027-01-24','2027-01-24','',1],
+['vs','Mini charm Vô Sự','Vàng 10K, 0,4 chỉ, 5 mẫu',[['Khang Ninh','BTCHV10KD0-612002'],['Bảo Bối','BTCHV10KD0-612003'],['Duyên Viên','BTCHV10KD0-612004'],['Hưng Nghiệp','BTCHV10KD0-612005'],['Gia An','BTCHV10KD0-612006']],'2027-01-24','2027-01-24','',1],
 ['dd','Kim Môn Đón Lộc','Đồng vàng 1 chỉ, Thần Tài',[['','QTDVV49KD0-611002-001']],'2027-01-15','2027-01-10','Có thể muộn tới 22/01'],
 ['dd','Kim Dương Bảo Lộc','Đồng vàng 1 chỉ, Dê',[['','QTDVV49KD0-611001-001']],'2027-01-15','2027-01-10','Có thể muộn tới 22/01'],
 ['dd','Kim Tài Phát Lộc','Thẻ vàng 0,3 chỉ, Thần Tài',[['','QTMVV49KD0-611004-001']],'2027-01-15','2027-01-21',''],
@@ -160,6 +160,8 @@ const SP=[
 ['dd','Charm 24K Dê, Thần Tài','Khoảng 0,3 chỉ',[['Dê Xỏ','24CHV49KD0-612007'],['Dê Treo','24CHV49KD0-612010'],['Thần Tài','24CHV49KD0-612008']],'2027-01-23','2027-01-23','',1],
 ['tp','Tứ Phương Tụ Lộc, bộ 4 miếng','4 miếng 0,1 chỉ',[['Thanh Long','QTMVV49KD0-612007'],['Bạch Hổ','QTMVV49KD0-612008'],['Chu Tước','QTMVV49KD0-612006'],['Huyền Vũ','QTMVV49KD0-612009']],'2027-01-18','2027-01-18',''],
 ['tp','Charm 24K tứ tượng','Khoảng 0,3 chỉ, 4 mẫu',[['Thanh Long','24CHV49KD0-612003'],['Bạch Hổ','24CHV49KD0-612006'],['Chu Tước','24CHV49KD0-612004'],['Huyền Vũ','24CHV49KD0-612005']],'2027-01-23','2027-01-23','',1]];
+// Tình trạng mã trên Odoo theo bảng ngày 01/01/2027: 0 = chưa dùng được, 1 = có tồn, 2 = chưa nhập kho
+const KHO={'QTMVV49KD0-611002-001':0,'QTMVV49KD0-611005-001':0,'QTMVV49KD0-611009-001':0,'QTMVV49KD0-611010-001':0,'QTMVV49KD0-611011-001':1,'QTMVV49KD0-611003-001':1,'QTMVV49KD0-611004-001':1,'QTMVV49KD0-611006-001':1,'QTMVV49KD0-611007-001':1,'QTMVV49KD0-611008-001':1,'QTMVV49KD0-612005-001':2,'QTDVV49KD0-611001-001':2,'QTDVV49KD0-611002-001':2};
 const NOPRE=[['Tứ Phương Tụ Lộc KGB Collection','Không giảm pre-order, không tặng hộp. Có sẵn hàng thì mua ngay vẫn được giảm.'],['Trang sức Thần Tài 24K','Hàng dự kiến về 02/02'],['Tượng 24K, nhẫn kim tiền 24K và 10K, set kim tiền 10K','Hàng dự kiến về 09/01']];
 const RULES=['Mỗi bill chỉ nhận <b>một mức giảm cao nhất</b>, không cộng chương trình, voucher hay ưu đãi hạng thẻ. Thếp lì xì và hộp đựng được tặng thêm.','<b>Hệ thống tự xếp nhóm khách</b> theo SĐT, đếm bill từ 01/01/2026 đến lúc mua, không tính bill năm 2025. Chỉ nhập KHACH27, không phải chọn mức, nên đơn phải có <b>đúng SĐT</b>.','Mua nhiều loại hàng thì <b>tách bill</b>: pre-order lấy CT5 (khách VIP lấy CT12), KGBG cá nhân hoá lấy CT6, món sale lấy CT13, trang sức 24K tiền công trên 3 triệu lấy CT14, còn lại theo nhóm khách.','CT1 đến CT4: <b>1 bill mỗi khách mỗi ngày</b>. Khách Mới chỉ được CT1 hoặc CT2, theo cửa hàng bán. Đơn đã giảm lúc đặt cọc thì <b>không giảm lại khi ra hoá đơn</b>.','Vàng tích luỹ, KGBG tính theo chỉ, từ 0,1 chỉ. <b>Nhẫn tròn trơn 24K và vàng miếng SJC không tính là vàng tích luỹ.</b>','Đơn đã áp một chương trình thì hệ thống chặn chương trình thứ hai. Muốn đổi, hoặc sửa đơn sau khi áp, thì <b>huỷ voucher rồi áp lại</b>.','Mã riêng (VIP, PRE50…) gắn với SĐT của khách. Mã chưa dùng <b>vẫn còn cho lần sau</b>, miễn còn hạn.','Huỷ đơn, hoàn tiền pre-order: theo quy định công ty.'];
 const LOI=[
@@ -172,6 +174,9 @@ const LOI=[
 ['PRE50','Voucher nhận hàng cần có món mua thêm từ 1.500.000đ','Tổng các món mua thêm dưới 1.500.000đ.','Thêm món để tổng từ 1.500.000đ, hoặc để khách giữ mã dùng lần sau. Mã chưa bị dùng.'],
 ['PRE50','Khách đã dùng ưu đãi này rồi','Mã PRE50… đã dùng (mã dùng 1 lần), hoặc đang áp ở đơn khác.','Đơn cũ bỏ hoặc làm lại thì huỷ voucher ở đơn cũ, rồi áp lại.'],
 ['Mọi mã','Đơn đã áp chương trình khuyến mãi …, mỗi đơn chỉ được giảm giá bởi một CTKM nên không áp thêm mã này','Đơn đã có một chương trình khác.','Chọn 1 mức cao hơn. Muốn đổi thì huỷ voucher đang áp trước.'],
+['Pre-order','API không trả về dữ liệu cho SKU','Thêm mã mẫu trang sức vào phiếu cọc tích trữ.','Trang sức (charm, mặt dây, Dê Xỏ, Dê Treo, Thần Tài) phải làm đơn chế tác riêng bằng mã mẫu.'],
+['Pre-order','Không tìm thấy mã mẫu','Để mã đuôi -001 trong phiếu chế tác.','Hàng mã -001 làm phiếu cọc tích trữ. Trang sức thì dùng mã mẫu, bỏ đuôi -001.'],
+['Pre-order','Đơn chưa có sản phẩm nào thuộc Bộ sưu tập Tết Thần Tài 2027','Đơn chế tác không tích Giữ đơn giá/chỉ nên phiếu cọc chỉ có dòng [SPCTDC], hoặc đơn không có mẫu Tết.','Làm lại đơn chế tác, tích Giữ đơn giá/chỉ, chọn sản phẩm trong danh sách.'],
 ['SALET1','Đơn chưa có sản phẩm thuộc chương trình','Không món nào trên đơn nằm trong danh mục sale.','Kiểm tra lại serial trên đơn với danh mục của Marketing. Món ngoài danh mục không giảm theo CT13, xét chương trình khác cho bill này.']];
 const HUY=['Trên Odoo máy tính, mở tab <b>Voucher hệ thống ngoài</b>, bấm <b>Hủy voucher</b>','Odoo hỏi có hoàn voucher và gỡ tiền giảm khỏi phiếu không: bấm <b>Ok</b>','Dòng voucher chuyển sang <b>Đã hoàn</b>, tiền giảm được gỡ, lượt của khách được trả lại','Sửa đơn xong thì áp mã lại từ đầu'];
 const FAQ=[
@@ -184,7 +189,7 @@ const FAQ=[
 ['Khách vừa mua xong thì bao lâu lên nhóm mới?','Số bill cập nhật sau khi hoàn thành đơn, khoảng 10–15 phút.'],
 ['Khách mới mua bill 1, bill 2, bill 3 thì hưởng gì?','Bill 1 và bill 2 vẫn hưởng mức Khách Mới (CT1 hoặc CT2). Đến bill 3, khách đã có 2 bill nên chuyển sang Khách Quen (CT3). Đến bill 6, khách đã có 5 bill nên chuyển sang Khách Thân (CT4).'],
 ['Khách mua bill 1 online, bill 2 ra cửa hàng có nhận ra không?','Có. Online và cửa hàng dùng chung hệ thống, đếm bill theo số điện thoại.'],
-['Khách pre-order có được cộng mức Mới, Quen, Thân không?','Không. Đơn pre-order chỉ lấy 100.000đ của CT5, hoặc 150.000đ của CT12 nếu là khách VIP, kèm thếp lì xì khi ra cửa hàng nhận hàng.'],
+['Khách pre-order có được cộng mức Mới, Quen, Thân không?','Không cộng. Mỗi bill chỉ lấy một mức cao nhất: 100.000đ của CT5 (khách VIP 150.000đ của CT12), hoặc KHACH27 nếu cao hơn. Trên phiếu cọc, bấm Kiểm tra từng mã để so trước khi áp. Quy tắc này đang chờ Marketing chốt chính thức. Khách vẫn nhận thếp lì xì khi ra cửa hàng nhận hàng.'],
 ['Khách VIP được hưởng gì?','Mẫu Tết Thần Tài: 150.000đ mỗi bill (CT12) từ 31/12 đến 28/02, cả pre-order lẫn mua trực tiếp. KGBG cá nhân hoá vẫn được 150.000đ mỗi sản phẩm (CT6). Khách VIP có mã riêng không dùng KHACH27 (CT1 đến CT4).'],
 ['Khách có nhiều đơn pre-order thì được mấy voucher 50K?','1 voucher. Mỗi khách chỉ được 1 lần dù có nhiều đơn pre-order, dùng cho bill mua thêm từ 1.500.000đ.'],
 ['Khách nên đặt trước hay mua ngay?','Đặt trước giảm 100.000đ mỗi bill, không tính theo chỉ. Nếu mẫu có sẵn, mua ngay lợi hơn khi khách Thân lấy trên 1 chỉ, khách Quen lấy trên 2 chỉ, hoặc khách mua lần đầu, lần hai tại TP.HCM lấy trên 2 chỉ. Đặt trước và mua ngay là hai bill riêng.'],
