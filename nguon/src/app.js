@@ -340,10 +340,10 @@ async function moQuet(){dongQuet();const el=document.createElement('div');el.cla
  if(cap.torch){const b=el.querySelector('#qden');b.hidden=false;let on=false;b.onclick=()=>{on=!on;tr.applyConstraints({advanced:[{torch:on}]}).catch(()=>{});b.textContent=on?'Tắt đèn':'Bật đèn'}}
  try{await nap}catch{return}noi('Đưa mã vạch hoặc mã QR trên tem vào khung');
  let n=0,cu='';const kh=el.querySelector('.qk');
- const lap=async()=>{if(QC!==c)return;if(v.videoWidth&&v.readyState>1){const g=GOC[n%7],ca=n%7===2;n++;
+ const lap=async()=>{if(QC!==c)return;if(v.videoWidth&&v.readyState>1){const ca=n%7===2,g=GOC[ca?(n/7|0)%7:n%7];n++;
    // Cắt đúng vùng khung trên màn hình; mỗi vòng có một lần đọc cả hình phòng khi tem nằm ngoài khung
-   const W=v.videoWidth,H=v.videoHeight,tl=Math.max(v.clientWidth/W,v.clientHeight/H),q=kh.getBoundingClientRect(),d=Math.min(q.width*1.1/tl,W,H),kep=(a,m)=>Math.max(0,Math.min(m,a)),X=kep(W/2+(q.left+q.width/2-v.clientWidth/2)/tl-d/2,W-d),Y=kep(H/2+(q.top+q.height/2-v.clientHeight/2)/tl-d/2,H-d);
-   let r=[];try{r=await docMa(ca?xoay(v,0,0,W,H,0,1600):xoay(v,X,Y,d,d,g,1100))}catch{}
+   const W=v.videoWidth,H=v.videoHeight,tl=Math.max(v.clientWidth/W,v.clientHeight/H),q=kh.getBoundingClientRect(),d=Math.min(q.width*1.3/tl,W,H),kep=(a,m)=>Math.max(0,Math.min(m,a)),X=kep(W/2+(q.left+q.width/2-v.clientWidth/2)/tl-d/2,W-d),Y=kep(H/2+(q.top+q.height/2-v.clientHeight/2)/tl-d/2,H-d);
+   let r=[];try{r=await docMa(ca?xoay(v,0,0,W,H,g,1600):xoay(v,X,Y,d,d,g,1100))}catch{}
    if(QC!==c)return;if(r.length){if(r.some(dung)||r[0]===cu)return nhanMa(r);cu=r[0]}
    if(n===70)noi('Chưa đọc được. Lau ống kính, đổi khoảng cách, bật đèn hoặc bấm Chụp ảnh mã.')}
   c.h=setTimeout(lap,40)};lap()}
