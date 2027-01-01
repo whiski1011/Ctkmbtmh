@@ -167,3 +167,7 @@ html,body,a,button,label,input,summary,.nb,.num,.qq{touch-action:manipulation}bu
 @media(min-width:900px){.tmo{max-width:760px}.tl{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.tl .tk{grid-column:1/-1}.tk{max-width:760px}}
 .tmg{white-space:nowrap}
 .qk{height:min(64vw,330px)}
+/* loại đơn CT5, CT12 */
+.lo[role]{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:0 0 12px;border:1px solid var(--red)}.lo button{min-height:54px;padding:5px 4px;text-align:center;background:#fff;color:var(--red);border-left:1px solid var(--red)}.lo button:first-child{border-left:0}.lo button.on{background:var(--red);color:#fff}.lo b{display:block;font-weight:600;font-size:16px;line-height:1.25}.lo small{font-size:13.5px}.lot{margin:0 0 14px}
+.fig .ld .t{font-size:12.5px;display:block}.tien p{justify-content:space-between}.tien p>span:first-child{width:auto!important}.tien .x{color:#2e8b2e}.ob.v{background:#fff;border:1px solid #d9d6d0;color:#6b4a66}.fig .ob2 .hl.bl{margin:11px 4px 6px;padding:3px 7px}.fig .ob2 .hl.bl p{margin:2px 0}.fig .cb{display:inline-block;font-style:normal}
+.dche{padding:14px}.dche select{width:100%;height:44px;font:500 16px Lx;border:1px solid #b9b9c0;background:#fff;padding:0 8px;color:#26262b}.dgiu{display:flex;align-items:center;gap:9px;min-height:44px;margin-bottom:8px}.dgiu input{width:22px;height:22px;accent-color:#6b4a66}.dsp{background:#f6f4f0;padding:9px 11px;margin:0 0 12px}.dsp small{display:block;color:#6b6b72}.dche .dt{padding:9px 2px}.dche .dt+.dl{margin-top:10px}

@@ -7,7 +7,13 @@ const KH27={ct:'KHACH27',ten:'KHACH27 – Khuyến mãi theo nhóm khách T1-T2/
 const OP={
  may:o=>['Tạo đơn bán, chọn khách, kiểm tra <b>đúng SĐT</b> của khách (cả ô Di động trên hồ sơ), thêm đủ sản phẩm. Đơn ở trạng thái <b>Đơn hàng</b>, bấm <b>Sử dụng Voucher</b>','Bấm <b>Sử dụng voucher hệ thống ngoài</b>. Các ô voucher nội bộ phía trên không dùng cho chương trình này',`Ô <b>Mã chương trình</b>: gõ <b>${o.go||o.ct}</b>, chọn <b>${o.ct}</b>`,`Ô mã voucher: nhập <b>${o.ma||o.rieng}</b>, bấm <b>Kiểm tra voucher/quà</b>. Bước này chưa trừ lượt của khách`,'Khung xanh <b>Voucher có thể áp dụng</b> ghi số tiền giảm. Đúng thì bấm <b>Áp dụng voucher/quà ngoài</b>','Mở tab <b>Voucher hệ thống ngoài</b>, thấy 1 dòng trạng thái <b>Đã áp dụng</b> là xong'],
  app:o=>['Tạo đơn bán, chọn khách, kiểm tra <b>đúng SĐT</b> của khách, thêm đủ sản phẩm, tiếp tục tới màn <b>Chọn chương trình khuyến mãi</b>','Bấm <b>Sử dụng Voucher</b>. Không bấm <b>Tự động áp dụng CTKM phù hợp</b>, nút đó không áp chương trình này',`Ô <b>Mã voucher</b>: nhập <b>${o.ma||o.rieng}</b>. Viết hoa hay thường đều được`,`Ô <b>Chương trình voucher hệ thống ngoài</b>: chọn <b>${o.ten}</b>`,'Bấm <b>Áp dụng voucher hệ thống ngoài</b>. Không bấm <b>Áp dụng voucher</b> phía trên, nút đó dành cho voucher Odoo','Báo xanh <b>Áp dụng voucher thành công</b>: bấm <b>Tiếp tục</b> để thanh toán. Báo đỏ: đọc lý do và tra lỗi ở mục Odoo']};
-const CHETAC=['Làm đơn chế tác: Loại sản phẩm chọn <b>Hàng sẵn mẫu</b>, tích <b>Giữ đơn giá/chỉ</b>','Chọn đúng sản phẩm, hàm lượng, khối lượng','Số tiền đặt cọc: điền bằng <b>Thành tiền (tạm tính)</b>','Ấn <b>Phiếu chế tác</b> để lập phiếu đặt cọc, rồi ấn <b>Phiếu đặt cọc</b> để vào phiếu','Ở phiếu đặt cọc, áp mã theo các bước phía trên'];
+// Loại đơn khi lên Odoo cho CT5, CT12: tt = đơn cọc tích trữ, ts = đơn chế tác trang sức, ban = mua trực tiếp
+const LDON={tt:['Vàng tích trữ','đơn cọc'],ts:['Trang sức','đơn chế tác'],ban:['Mua trực tiếp','đơn bán']};
+const XONG=o=>`Dòng sản phẩm hiện chương trình ở cột <b>Khuyến mãi áp dụng</b>, <b>Tổng CK</b> là <b>${o.tien}đ</b> là xong`;
+const DAU={
+ tt:['Lập <b>Phiếu cọc vàng tích trữ</b>: chọn khách, kiểm tra <b>đúng SĐT</b>, thêm miếng vàng khách đặt. Bấm <b>Lập phiếu bán</b>'],
+ ts:['Lập <b>đơn chế tác</b> riêng cho trang sức: Loại sản phẩm chọn <b>Hàng sẵn mẫu</b>, tích <b>Giữ đơn giá/chỉ</b>','Thêm sản phẩm: chọn đúng mẫu, hàm lượng, khối lượng','Điền <b>Tiền công</b> = giá bán trọn gói trừ Thành tiền (tạm tính). Ví dụ 4.266.970 − 2.330.936 = <b>1.936.034</b>','Điền <b>Số tiền đặt cọc</b> bằng <b>Thành tiền (tạm tính)</b> sau khi đã có tiền công','Bấm <b>Phiếu chế tác</b> để lập phiếu đặt cọc','Bấm <b>Phiếu đặt cọc</b> ở đầu trang để vào phiếu']};
+const buocDon=(o,l)=>l==='ban'?OP.may(o):[...DAU[l],'Trên phiếu đặt cọc, bấm <b>Sử dụng Voucher</b>',...OP.may(o).slice(1,5),XONG(o)];
 const KL='Mức theo chỉ tính từ cột Khối lượng (chỉ) của dòng hàng. Dòng trống khối lượng thì không được tính.';
 const KHONGTL='Nhẫn tròn trơn 24K, vàng miếng SJC (không tính là vàng tích luỹ)';
 const CHOCAI='Chưa cài xong trên hệ thống. Cách thao tác sẽ cập nhật khi có thông báo, chưa hứa với khách.';
@@ -52,9 +58,9 @@ const P=[
  muc:'100.000đ mỗi bill, đặt 1 chỉ hay 5 chỉ đều như nhau. Giữ giá lúc khách trả tiền.',gh:'Không giới hạn số lần.',
  han:'Ngũ Phúc Vô Sự nhận đặt 31/12–18/01. Dương Dương Cát Lộc và Tứ Phương Tụ Lộc nhận đặt 08–18/01. Đợt Tết 06–10/02 chỉ có Tứ Phương Tụ Lộc, trên website.',
  no_:['Tứ Phương Tụ Lộc KGB Collection','Đơn mua ngay'],cong:'Thay cho mức mua ngay, không cộng KHACH27. Vẫn nhận thêm thếp lì xì (CT10) và hộp đựng (CT11).',
- warn:'Trang sức pre-order phải tách đơn: một đơn cọc tích trữ và một đơn chế tác riêng. Trang sức ngoài danh sách pre-order cũng tách đơn riêng.',
+ warn:'Khách đặt cả vàng và trang sức thì tách hai đơn: một đơn cọc tích trữ và một đơn chế tác cho trang sức. Trang sức ngoài danh sách pre-order tách thêm đơn riêng để dễ kiểm kê.',
  vd:[['Pre-order 1 chỉ','100.000đ'],['Pre-order 5 chỉ','100.000đ'],['Khách Thân mua ngay 2 chỉ có sẵn, để so sánh','200.000đ (CT4)']],
- op:{ct:'Tet_2027',ten:'Tet_2027 – Đặt trước Tết Thần Tài T1-T2/2027',ma:'TET2027'},chetac:1},
+ op:{ct:'Tet_2027',ten:'Tet_2027 – Đặt trước Tết Thần Tài T1-T2/2027',ma:'TET2027',tien:'100.000',kq:'CT5 - Đặt trước Tết Thần Tài'},don:['tt','ts']},
 {id:'ct6',no:6,g:'ngay',n:'KGBG cá nhân hoá',amt:'150K',per:'mỗi sản phẩm',who:['all'],at:['mb','mn','web','so'],win:[['2027-01-01','2027-02-28']],
  sum:'2 mẫu 1 chỉ: Long Phụng và Khai Sinh',
  ai:'Mọi khách.',gi:'Hai mẫu loại 1 chỉ dưới đây. Có hàng khác trong đơn thì tách bill.',
@@ -107,7 +113,7 @@ const P=[
  warn:'Khách VIP không dùng KHACH27 (CT1 đến CT4). Trang sức vẫn tách đơn: một đơn cọc tích trữ và một đơn chế tác riêng.',
  vcNote:'Mã voucher: khách mở Zalo đọc <b>mã riêng</b> (dạng BTMH…). Mã gắn với SĐT, sai SĐT sẽ bị từ chối.',
  vd:[['Khách VIP pre-order','150.000đ'],['Khách VIP mua trực tiếp mẫu Tết có sẵn','150.000đ']],
- op:{ct:'Tet_VIP_2027',ten:'Tet_VIP_2027 – Voucher khách VIP T1-T2/2027',rieng:'mã riêng của khách'},chetac:1}];
+ op:{ct:'Tet_VIP_2027',ten:'Tet_VIP_2027 – Voucher khách VIP T1-T2/2027',rieng:'mã riêng BTMH… của khách',tien:'150.000'},don:['tt','ts','ban']}];
 // Đợt pre-order
 const BST=[
 {id:'vs',n:'Ngũ Phúc Vô Sự',open:'2026-12-31',close:'2027-01-18',at:'Cửa hàng và website',hen:'Từ 10/01. Trang sức từ 24/01',ve:'10/01, 17/01, 24/01, 31/01',q:'Khi đợt đã quá 200 sản phẩm: hẹn khách 17/01'},

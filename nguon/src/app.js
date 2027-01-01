@@ -30,10 +30,16 @@ const matrix=()=>`<table class="mx"><thead><tr><th scope="col">Khách mua</th>${
 // Thao tác: cùng một mã, khác nhau giữa Odoo và app HRM POS
 let MAY='may';try{if(localStorage.getItem('ctkm-may')==='app')MAY='app'}catch{}
 const ol=(a,h,gon)=>`<ol class="steps">${a.map((x,i)=>`<li>${x}${h&&h[i]?(gon?`<details class="xh"><summary>Xem hình</summary>${h[i]}</details>`:h[i]):''}</li>`).join('')}</ol>`;
+// Các bước lên đơn. CT5 và CT12 trên Odoo chia theo loại đơn
+let LD='tt';
+const buoc=(p,gon)=>{const o=p.op;if(!p.don)return ol(OP[MAY](o),HINH[MAY](o),gon);
+ if(MAY==='app')return`<p class="note w8 lo">Đơn cọc tích trữ và đơn chế tác trang sức: làm trên Odoo máy tính, file hướng dẫn chưa có bước trên App. <a href="#odoo" data-go="may">Xem bước trên Odoo</a></p><p class="lot">Trên App, màn chọn khuyến mãi làm như sau:</p>${ol(OP.app(o),HINH.app(o),gon)}`;
+ const l=p.don.includes(LD)?LD:'tt';
+ return`<div class="lo" role="group" aria-label="Loại đơn">${p.don.map(k=>`<button data-lo="${k}" class="${l===k?'on':''}" aria-pressed="${l===k}"><b>${LDON[k][0]}</b><small>${LDON[k][1]}</small></button>`).join('')}</div>${l==='ban'?'':`<p class="lot">${l==='tt'?'Dùng cho miếng vàng, thẻ, lì xì, móc treo trong danh sách pre-order.':'Dùng cho charm, mini charm, mặt dây.'} Khách đặt cả hai loại thì tách hai đơn.</p>`}${ol(buocDon(o,l),hinhDon(o,l),gon)}`};
 function ops(p){const o=p.op;
  if(o)return`${skuRow('Chọn chương trình',o.ct,1)}${o.ma?skuRow('Nhập mã',o.ma,1):''}${p.vcNote?`<p class="mut" style="margin-top:8px">${p.vcNote}</p>`:''}
- <div class="may" role="group" aria-label="Thiết bị lên đơn">${[['may','Odoo máy tính'],['app','App HRM POS']].map(x=>`<button class="ch${MAY===x[0]?' on':''}" data-may="${x[0]}" aria-pressed="${MAY===x[0]}">${x[1]}</button>`).join('')}</div>${ol(OP[MAY](o),HINH[MAY](o),1)}
- ${p.chetac?`<details class="ct2"><summary>Mẫu là trang sức: lập đơn chế tác riêng</summary>${ol(CHETAC)}</details>`:''}<a class="cta r" href="#${MAY==='may'?'odoo':'app'}">Máy báo lỗi, huỷ voucher</a>`;
+ <div class="may" role="group" aria-label="Thiết bị lên đơn">${[['may','Odoo máy tính'],['app','App HRM POS']].map(x=>`<button class="ch${MAY===x[0]?' on':''}" data-may="${x[0]}" aria-pressed="${MAY===x[0]}">${x[1]}</button>`).join('')}</div>${buoc(p,1)}
+ <a class="cta r" href="#${MAY==='may'?'odoo':'app'}">Máy báo lỗi, huỷ voucher</a>`;
  return(p.copy||[]).map(c=>skuRow(c[0],c[1],1)).join('')+(p.ghi?`<p style="margin:10px 0 14px">${p.ghi}</p>`:'')+(p.hd||[]).map(h=>ol(h.s,HINH.kgbg(),1)).join('')}
 // Thông tin đầy đủ của một chương trình, dùng chung cho mọi lối vào
 function info(p,top){
@@ -115,7 +121,7 @@ const tabs=k=>`<div class="tm2" role="group" aria-label="Loại thao tác">${[['
 function thaotac(){const p=by[OC],o=p.op;
  $('#tt').innerHTML=`<div class="w"><h1>Thao tác Odoo</h1>${tabs(MAY)}
  <div class="tp" role="group" aria-label="Chương trình">${[['ct1','Khách Mới, Quen, Thân','KHACH27'],['ct5','Pre-order Tết','Tet_2027'],['ct12','Khách VIP','Tet_VIP_2027'],['ct7','Nhận hàng, mua thêm','PRE50'],['ct6','KGBG cá nhân hoá','không nhập mã']].map(x=>`<button data-oc="${x[0]}" class="${OC===x[0]?'on':''}" aria-pressed="${OC===x[0]}"><b>${x[1]}</b><small>${x[2]}</small></button>`).join('')}</div>
- <div class="tb"><div class="tc">${o?skuRow('Chọn chương trình',o.ct,1)+(o.ma?skuRow('Nhập mã',o.ma,1):`<p>${p.vcNote}</p>`):skuRow('Chọn CTKM',p.copy[0][1],1)+`<p>${p.ghi}${MAY==='app'?' Hình dưới là màn Odoo.':''}</p>`}</div>${o?ol(OP[MAY](o),HINH[MAY](o)):ol(p.hd[0].s,HINH.kgbg())}${p.chetac?`<details class="ct2"><summary>Mẫu là trang sức: lập đơn chế tác riêng</summary>${ol(CHETAC)}</details>`:''}</div></div>`}
+ <div class="tb"><div class="tc">${o?skuRow('Chọn chương trình',o.ct,1)+(o.ma?skuRow('Nhập mã',o.ma,1):`<p>${p.vcNote}</p>`):skuRow('Chọn CTKM',p.copy[0][1],1)+`<p>${p.ghi}${MAY==='app'?' Hình dưới là màn Odoo.':''}</p>`}</div><div>${o?buoc(p):ol(p.hd[0].s,HINH.kgbg())}</div></div></div>`}
 function loi(){const l=LOI.filter(x=>(!LT||x[0]===LT||x[0]==='Mọi mã')&&(!LQ||hit(fold(x[1]),LQ)));
  $('#loi').innerHTML=l.map(x=>`<details><summary><span class="k">${x[0]}</span>${x[1]}</summary><p><b>Lý do:</b> ${x[2]}</p><p class="xl"><b>Cách xử lý:</b> ${x[3]}</p></details>`).join('')||'<div class="none">Không có lỗi này trong bảng. Chụp màn hình, ghi SĐT khách và gửi nhóm hỗ trợ.</div>';
  document.querySelectorAll('[data-lt]').forEach(b=>{const on=b.dataset.lt===LT;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
@@ -193,22 +199,27 @@ function cam(){
 // Demo: màn hình giả lập Odoo và HRM POS để tập thao tác. Không nối với hệ thống thật, khách và mã riêng là giả.
 const BAI=[
  {id:'ct1',n:'Khách Quen',de:'Khách có 3 bill, mua ngay 2 chỉ vàng tích luỹ.',sp:'Kim Gia Bảo tích luỹ, 2 chỉ',ct:'KHACH27',ma:'KHACH27',tien:'100.000'},
- {id:'ct5',n:'Pre-order Tết',de:'Khách đặt trước 1 miếng Vô Sự Bài.',sp:'Vô Sự Bài, 1 chỉ (pre-order)',ct:'Tet_2027',ma:'TET2027',tien:'100.000'},
+ {id:'ct5',coc:1,n:'Pre-order vàng',de:'Khách đặt trước 1 miếng Vô Sự Bài.',sp:'Vô Sự Bài, 1 chỉ (pre-order)',ct:'Tet_2027',ma:'TET2027',tien:'100.000'},
+ {id:'ct5t',che:1,may:1,n:'Pre-order trang sức',de:'Khách đặt 1 Charm Vô Sự, giá bán trọn gói <b>4.266.970đ</b>.',sp:'Charm Vô Sự (pre-order)',ct:'Tet_2027',ma:'TET2027',tien:'100.000'},
  {id:'ct12',n:'Khách VIP',de:'Khách VIP mua mẫu Tết, đọc mã riêng <b>BTMHDEMO</b>.',sp:'Vô Sự Khánh, 0,1 chỉ',ct:'Tet_VIP_2027',ma:'BTMHDEMO',tien:'150.000'},
  {id:'ct7',n:'Nhận hàng, mua thêm',de:'Khách ra nhận hàng pre-order, mua thêm 1.800.000đ, đọc mã <b>PRE50DEMO123</b>.',sp:'Món mua thêm, 1.800.000đ',ct:'Nhanhang_Tet',ma:'PRE50DEMO123',tien:'50.000'},
  {id:'ct6',n:'KGBG cá nhân hoá',de:'Khách mua 1 miếng Long Phụng (CN).',sp:'Vàng Một Đời Chung Đôi, Long Phụng (CN)',tien:'150.000',may:1},
  {id:'loi',n:'Máy báo lỗi',de:'Khách Quen đã có 1 bill được giảm trong hôm nay, giờ mua thêm 1 chỉ vàng tích luỹ.',sp:'Kim Gia Bảo tích luỹ, 1 chỉ',ct:'KHACH27',ma:'KHACH27',tien:'50.000',loi:'Khách đã dùng ưu đãi này cho 1 bill trong hôm nay'},
  {id:'huy',n:'Huỷ voucher',de:'Đơn đã áp KHACH27 nhưng khách đổi ý. Huỷ voucher để trả lượt cho khách.',sp:'Kim Gia Bảo tích luỹ, 2 chỉ',ct:'KHACH27',ma:'KHACH27',tien:'100.000',may:1}];
+const CHE={gia:4266970,kl:2330936,cong:1936034};
 const DS=()=>[KH27,by.ct5.op,by.ct12.op,by.ct7.op];
 let D={m:'',b:'ct1',goi:true};
 const bai=()=>BAI.find(x=>x.id===D.b),bais=()=>BAI.filter(x=>D.m==='may'||!x.may);
-function moi(o={}){D={m:D.m||MAY,b:D.b,goi:D.goi,...o};if(!bais().some(x=>x.id===D.b))D.b='ct1';Object.assign(D,{s:'phieu',tab:'sp',ct:'',go:'',mo:false,ma:'',ok:false,chon:false,row:D.b==='huy'?'ap':'',e:0,msg:'',xong:''})}
+function moi(o={}){D={m:D.m||MAY,b:D.b,goi:D.goi,...o};if(!bais().some(x=>x.id===D.b))D.b='ct1';const b=bai(),od=D.m==='may';Object.assign(D,{loai:'',giu:false,cong:0,coc:0,s:od&&b.che?'che':od&&b.coc?'coc':'phieu',tab:'sp',ct:'',go:'',mo:false,ma:'',ok:false,chon:false,row:D.b==='huy'?'ap':'',e:0,msg:'',xong:''})}
 // Nút cần bấm tiếp theo và lời nhắc
 function ke(){const b=bai();if(D.xong)return['',''];
  const maOk=D.ma.trim().toUpperCase()===b.ma,
   CT=['ct',D.m==='app'?`Ô Chương trình: chọn <b>${b.ct}</b>`:D.mo&&D.go?`Chọn <b>${b.ct}</b> trong danh sách vừa hiện`:`Ô Mã chương trình: gõ hoặc chạm để chọn <b>${b.ct}</b>`],MA=['ma',`Ô mã voucher: nhập <b>${b.ma}</b>`];
  if(D.m==='app'){if(D.s==='phieu')return D.row?['tt','Áp xong rồi. Bấm <b>Tiếp tục</b> để thanh toán']:['vc','Bấm <b>Sử dụng Voucher</b>'];
   return!maOk?MA:D.ct!==b.ct?CT:['ap','Bấm <b>Áp dụng voucher hệ thống ngoài</b>']}
+ if(D.s==='coc')return['lpb','Phiếu cọc đã có khách và sản phẩm. Bấm <b>Lập phiếu bán</b>'];
+ if(D.s==='che')return D.loai!=='Hàng sẵn mẫu'?['loai','Loại sản phẩm: chọn <b>Hàng sẵn mẫu</b>']:!D.giu?['giu','Tích <b>Giữ đơn giá/chỉ</b>']:D.cong!==CHE.cong?['cong',`Tiền công = ${dots(CHE.gia)} − ${dots(CHE.kl)} = <b>${dots(CHE.cong)}</b>`]:D.coc!==CHE.gia?['coc',`Số tiền đặt cọc bằng Thành tiền: <b>${dots(CHE.gia)}</b>`]:['pct','Bấm <b>Phiếu chế tác</b>'];
+ if(D.s==='che2')return['pdc','Bấm <b>Phiếu đặt cọc</b> để vào phiếu'];
  if(D.s==='loi')return['dong','Đọc kỹ câu báo lỗi, rồi bấm <b>Đóng</b>'];
  if(b.id==='ct6')return D.s==='km'?(D.chon?['kmok','Bấm <b>Xác nhận</b>']:['chon','Tích chọn <b>KGBG_canhan_hoa</b>']):D.s==='phieu'?['km','Bấm <b>Áp dụng CTKM</b>. Chương trình này không nhập mã']:['dong','Đóng hộp này. KGBG cá nhân hoá dùng nút Áp dụng CTKM'];
  if(D.s==='km')return['dong','Đóng hộp này, chương trình này dùng nút Sử dụng Voucher'];
@@ -223,13 +234,16 @@ const hop=(t,b,f)=>`<div class="om"><div class="ox" role="group" aria-label="${t
 const goiY=()=>{const l=DS().filter(o=>fold(o.ct).includes(fold(D.go)));return`<div class="ds" ${D.mo?'':'hidden'}>${l.map(o=>`<button type="button" data-dct="${o.ct}">${o.ct}</button>`).join('')||'<span>Không có chương trình này</span>'}</div>`};
 function may(){const b=bai();
  const bar=`<div class="ot"><b>POS</b><span>Đơn hàng</span><span>Sản phẩm</span><span>Báo cáo</span></div>`;
+ if(D.s==='coc')return odDau('Phiếu cọc vàng tích trữ','PCVTT/DEMO/00001',nut('lpb','Lập phiếu bán','p')+nut('ktt','Kiểm tra tồn kho','p'))+`<div class="ob2"><p><span>Khách hàng</span>Khách Demo</p><p><span>Số điện thoại</span>0900 000 000</p></div><div class="otb"><button type="button" class="on">Sản phẩm</button></div><div class="dp"><p>${b.sp}</p></div>`;
+ if(D.s==='che')return odDau('Phiếu chế tác','New',nut('pct','Phiếu chế tác','p'))+`<div class="dche"><label class="dl"><b>Loại sản phẩm</b><select data-dm="loai" data-di="loai">${['','Hàng đặt mẫu mới','Hàng sẵn mẫu'].map(x=>`<option${D.loai===x?' selected':''}>${x}</option>`).join('')}</select></label><label class="dgiu"><input type="checkbox" data-dm="giu" data-di="giu"${D.giu?' checked':''}> <b>Giữ đơn giá/chỉ</b></label><p class="dsp">${b.sp}<small>Hàm lượng 41,7. Khối lượng đúng theo mẫu</small></p><label class="dl"><b>Tiền công (Tạm tính)</b><input data-dm="cong" data-di="cong" inputmode="numeric" value="${D.cong?dots(D.cong):''}" placeholder="0" autocomplete="off"></label><div class="dt"><span>Tổng tiền kim loại</span><b>${dots(CHE.kl)}</b></div><div class="dt"><span>Thành tiền (tạm tính)</span><b id="dtt">${dots(CHE.kl+D.cong)}</b></div><label class="dl"><b>Số tiền đặt cọc</b><input data-dm="coc" data-di="coc" inputmode="numeric" value="${D.coc?dots(D.coc):''}" placeholder="0" autocomplete="off"></label></div>`;
+ if(D.s==='che2')return bar+`<div class="or">${nut('pdc','Phiếu đặt cọc')}</div><div class="ob2"><p><span>Trạng thái</span>Chờ đặt cọc</p><p><span>Sản phẩm</span>${b.sp}</p></div>`;
  if(D.s==='d1')return bar+hop('Áp dụng Voucher',`<label class="dl"><b>Mã Voucher</b><input data-di="nb" placeholder="Nhập mã voucher mua hàng" autocomplete="off"></label><label class="dl"><b>Mã promotion</b><input placeholder="Nhập mã khuyến mại" autocomplete="off"></label>${nut('ngoai','Sử dụng voucher hệ thống ngoài')}`,nut('nbok','Xác nhận','p')+nut('dong','Hủy'));
  if(D.s==='d2')return bar+hop('Sử dụng Voucher',`<h6>VOUCHER HỆ THỐNG NGOÀI</h6><div class="dl"><label for="dct"><b>Mã chương trình</b></label><input id="dct" data-dm="ct" data-di="ct" value="${esc(D.go)}" placeholder="Gõ để tìm chương trình" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="dds">${goiY()}</div></div><label class="dl"><b>Mã voucher</b><input id="dma" data-dm="ma" data-di="ma" value="${esc(D.ma)}" placeholder="Nhập mã voucher" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>${nut('kt','Kiểm tra voucher/quà')}${D.ok?`<div class="ok2">Voucher có thể áp dụng. Tổng tiền giảm: ${b.tien}</div>`:''}`,nut('ap','Áp dụng voucher/quà ngoài','p')+nut('lui','Quay lại voucher nội bộ')+nut('dong','Hủy'));
  if(D.s==='km')return bar+hop('Chọn chương trình khuyến mãi',`<h6>CHƯƠNG TRÌNH KHUYẾN MÃI</h6>${b.id==='ct6'?`<button type="button" class="dk" data-dm="chon" aria-pressed="${D.chon}"><span class="cb${D.chon?'':' t'}">${D.chon?'✓':''}</span><b>KGBG_canhan_hoa</b><mark>Đang hoạt động</mark></button>`:'<p>Không có chương trình phù hợp với đơn này.</p>'}`,nut('kmok','Xác nhận','p')+nut('dong','Hủy'));
  if(D.s==='loi')return bar+hop('Thao tác không hợp lệ',`<p>${D.loi}</p>`,nut('dong','Đóng','p'));
  if(D.s==='hoi')return bar+hop('Xác nhận','<p>Hoàn voucher này trên hệ thống ngoài và gỡ tiền giảm khỏi phiếu?</p>',nut('ok','Ok','p')+nut('dong','Hủy'));
  const ck=D.row==='ap'||D.row==='km'?b.tien:'0';
- return`${bar}<div class="oc2"><i>Mới</i><span><u>Đơn hàng</u>PBH/DEMO/00001</span></div><div class="or">${nut('sai-lui','Quay lại')}${nut('km','Áp dụng CTKM','p')}${nut('vc','Sử dụng Voucher','p')}${nut('xoa','Xóa CTKM')}${nut('ttoan','Chuyển thanh toán','p')}</div>
+ return`${bar}<div class="oc2"><i>Mới</i><span><u>${b.coc||b.che?'Phiếu cọc vàng tích trữ':'Đơn hàng'}</u>${b.coc||b.che?'PCVTT':'PBH'}/DEMO/00001</span></div><div class="or">${nut('sai-lui','Quay lại')}${nut('km','Áp dụng CTKM','p')}${nut('vc','Sử dụng Voucher','p')}${nut('xoa','Xóa CTKM')}${nut('ttoan','Chuyển thanh toán','p')}</div>
  <div class="ob2"><p><span>Khách hàng</span>Khách Demo</p><p><span>Số điện thoại</span>0900 000 000</p></div>
  <div class="otb">${[['tabsp','Sản phẩm',D.tab==='sp'],['tabv','Voucher hệ thống ngoài',D.tab==='v']].map(x=>`<button type="button" data-dm="${x[0]}" class="${x[2]?'on':''}" aria-pressed="${x[2]}">${x[1]}</button>`).join('')}</div>
  ${D.tab==='sp'?`<div class="dp"><p>${b.sp}</p>${D.row==='km'?'<p><small>Khuyến mãi áp dụng</small>KGBG_canhan_hoa</p>':''}</div>`:D.row&&D.row!=='km'?`<div class="ov"><p><small>Mã voucher</small>${b.ma}</p><p><small>Mã chương trình</small>${b.ct}</p><p><small>Tiền giảm</small>${b.tien}</p><p><small>Trạng thái</small><mark class="${D.row==='ho'?'g':''}">${D.row==='ho'?'Đã hoàn':'Đã áp dụng'}</mark></p>${D.row==='ap'?`<p>${nut('hv','Hủy voucher')}</p>`:''}</div>`:'<div class="dp"><p class="mut">Chưa có voucher</p></div>'}
@@ -265,6 +279,8 @@ function bam(k){const b=bai();D.msg='';if(k==='lai'||k==='tu'){moi(k==='tu'?{goi
  const A={
   vc(){if(D.row)return sai('Đơn đã có voucher rồi, không áp thêm.');if(D.m==='may'&&b.id==='ct6')return sai('KGBG cá nhân hoá không nhập mã. Bấm <b>Áp dụng CTKM</b>.');D.s=D.m==='may'?'d1':'d2'},
   km(){if(D.row)return sai('Đơn đã có ưu đãi rồi, không áp thêm.');if(b.id!=='ct6')D.e++,D.msg='Chương trình này không nằm ở Áp dụng CTKM. Đóng hộp này rồi bấm <b>Sử dụng Voucher</b>.';D.s='km';D.chon=false},
+  lpb(){D.s='phieu'},ktt(){return sai('Không phải bước này. Bấm <b>Lập phiếu bán</b>.')},pdc(){D.s='phieu'},
+  pct(){if(D.loai!=='Hàng sẵn mẫu')return sai('Loại sản phẩm phải là <b>Hàng sẵn mẫu</b>.');if(!D.giu)return sai('Chưa tích <b>Giữ đơn giá/chỉ</b>, khách sẽ không giữ được giá.');if(D.cong!==CHE.cong)return sai('Tiền công chưa đúng. Lấy giá bán trọn gói trừ Thành tiền lúc chưa có tiền công.');if(D.coc!==CHE.gia)return sai('Số tiền đặt cọc phải bằng <b>Thành tiền (tạm tính)</b>.');D.s='che2'},
   ngoai(){D.s='d2'},lui(){D.s='d1'},nbok(){return sai('Hai ô này dành cho voucher nội bộ. Bấm <b>Sử dụng voucher hệ thống ngoài</b>.')},
   chon(){D.chon=!D.chon},kmok(){if(b.id!=='ct6')return sai('Không có chương trình để xác nhận. Đóng hộp này rồi bấm <b>Sử dụng Voucher</b>.');if(!D.chon)return sai('Chưa tích chọn KGBG_canhan_hoa.');D.s='phieu';D.row='km';D.xong='Tổng CK đã lên 150.000đ cho 1 sản phẩm.'},
   kt(){if(!soat())return 1;D.ok=true},
@@ -292,7 +308,8 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('[data-dm],[dat
 document.addEventListener('focusin',e=>{if(cur==='demo'&&e.target.id==='dct'&&!D.mo){D.mo=true;if(D.ct)D.go=D.ct;$('#dds').innerHTML=goiY();nhac()}});
 document.addEventListener('input',e=>{if(cur!=='demo')return;const t=e.target,k=t.dataset.di;
  if(t.id==='dgoi'){D.goi=t.checked;nhac();return}
- if(k==='ma'){D.ma=t.value}else if(k==='ct'){D.go=t.value;D.mo=true;D.ct='';$('#dds').innerHTML=goiY()}else if(k==='sel'){D.ct=t.value}else return;
+ if(k==='loai')D.loai=t.value;else if(k==='giu')D.giu=t.checked;else if(k==='cong'||k==='coc'){D[k]=+t.value.replace(/\D/g,'');t.value=D[k]?dots(D[k]):'';if(k==='cong')$('#dtt').textContent=dots(CHE.kl+D.cong)}
+ else if(k==='ma'){D.ma=t.value}else if(k==='ct'){D.go=t.value;D.mo=true;D.ct='';$('#dds').innerHTML=goiY()}else if(k==='sel'){D.ct=t.value}else return;
  D.msg='';if(D.ok){D.ok=false;document.querySelector('#dsim .ok2')?.remove()}nhac()});
 // Tra mã, tra tồn: gõ mã hoặc quét camera, đối chiếu danh sách hàng giảm giá còn tồn (ton.js)
 const LH=[['','Tất cả'],['n','Nhẫn'],['c','Nhẫn cưới'],['b','Bông tai'],['m','Mặt dây'],['d','Dây cổ'],['v','Vòng, lắc'],['h','Chuỗi đá, ngọc trai'],['o','Ổ kim cương'],['k','Khác']];
@@ -391,6 +408,7 @@ document.addEventListener('click',e=>{const t=e.target,b=t.closest('button');
  else if(d.q||d.n)bump(b);
  else if(d.qs)qty(+d.qs);
  else if(b.id==='clr'){F.q='';$('#q').value='';results();$('#q').focus()}
+ else if(d.lo){LD=d.lo;if(cur==='tra-cuu')panel(1);else thaotac()}
  else if(d.may){MAY=d.may;try{localStorage.setItem('ctkm-may',MAY)}catch{}if(cur==='tra-cuu')panel(1);else thaotac()}
  else if(d.oc){OC=d.oc;thaotac();const x=$(`[data-oc=${OC}]`);x.focus({preventScroll:true});x.scrollIntoView({block:'nearest',inline:'center'})}
  else if(d.lt!==undefined){LT=d.lt;loi()}
