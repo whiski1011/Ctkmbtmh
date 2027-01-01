@@ -27,7 +27,7 @@ const ask=(r,w,q)=>{const m={...rowOf[r][3]};if(q!==undefined){if('g'in m)m.g=q;
 const unit=(r,id)=>id==='ct2'?(isTS(r)?'mỗi bill':'mỗi chỉ'):id==='ct6'?'mỗi món':by[id].per;
 const matrix=()=>`<table class="mx"><thead><tr><th scope="col">Khách mua</th>${COL.map(c=>`<th scope="col">${c[1]}<small>${c[2]}</small></th>`).join('')}</tr></thead><tbody>${ROW.map(r=>`<tr><th scope="row">${r[1]}<small>${r[2]}</small></th>${COL.map(c=>{const{t}=ask(r[0],c[0]);return`<td><a href="#${r[0]}-${c[0]}" class="${t?'g-'+by[t.id].g:'no0'}" aria-label="${r[1]} ${r[2]}, khách ${c[1]}: ${t?by[t.id].amt+' '+unit(r[0],t.id):'không giảm'}">${t?`<b>${by[t.id].amt}</b><small>${unit(r[0],t.id).replace('mỗi ','/')}</small>`:'<b>–</b>'}</a></td>`}).join('')}</tr>`).join('')}</tbody></table>`;
 
-const steps=p=>(p.hd||[]).map((h,n)=>`<h3>${p.hd.length>1?h.h:'Các bước trên hệ thống'}</h3><ol class="steps">${h.s.map(x=>`<li>${x.t}${(x.i||[]).length?`<details class="pic"><summary>Xem ảnh</summary>${x.i.map(i=>`<img src="img/${i}.webp" alt="Màn hình thao tác" loading="lazy" data-zoom>`).join('')}</details>`:''}</li>`).join('')}</ol>`).join('');
+const steps=p=>(p.hd||[]).map((h,n)=>`<h3>${p.hd.length>1?h.h:'Các bước trên hệ thống'}</h3><ol class="steps">${h.s.map(x=>`<li>${x.t}</li>`).join('')}</ol>`).join('');
 const codes=p=>{const m=new Map;(p.hd||[]).forEach(h=>h.s.forEach(s=>(s.copy||[]).forEach(c=>m.set(c[1],c[0]))));return[...m].map(([c,l])=>skuRow(l,c,1)).join('')+(p.vcNote?`<p class="mut" style="margin-top:8px">${p.vcNote}</p>`:p.id==='ct7'?'<p class="mut" style="margin-top:8px">Mã voucher: khách mở Zalo đọc mã <b>PRE50</b> và 7 ký tự.</p>':'')};
 // Thông tin đầy đủ của một chương trình, dùng chung cho mọi lối vào
 function info(p,top){
@@ -175,7 +175,6 @@ function route(){
 addEventListener('scroll',()=>{if(cur==='tra-cuu')lastY=scrollY},{passive:true});addEventListener('resize',()=>{if(cur==='tra-cuu')document.body.style.overflow=open&&!wide()?'hidden':''});
 let tt;const toast=m=>{const t=$('#ts');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
 async function copy(t,m){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return toast('Không sao chép được, hãy gõ tay: '+t)}toast(m||'Đã sao chép '+t)}
-let from;const zoom=(src)=>{const l=$('#lb');l.innerHTML=`<button aria-label="Đóng ảnh">${IC.x}</button><img src="${src}" alt="Ảnh thao tác phóng to">`;l.hidden=false;document.body.style.overflow='hidden';$('button',l).focus()},unzoom=()=>{$('#lb').hidden=true;document.body.style.overflow='';from&&from.focus&&from.focus()};
 const redo=()=>{const y=scrollY,f=document.activeElement?.id;tinh();scrollTo(0,y);if(f)document.getElementById(f)?.focus({preventScroll:true})};
 // Nhấn giữ +/−: sau 0,4 giây tự tăng giảm liên tục, càng giữ càng nhanh
 let held=false,ht;const stop=()=>{clearTimeout(ht);ht=0;if(held)setTimeout(()=>{if(!ht)held=false},350)};
@@ -187,8 +186,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('.nb button'))e.
 // Lần chạm thứ hai trong 400ms vào nút +/−: chặn phóng to của iPhone và tự bấm thay
 let tapT=0;document.addEventListener('touchend',e=>{const b=e.target.closest?.('.nb,.num,.qq'),n=Date.now(),fast=n-tapT<400;tapT=n;if(held&&b){e.cancelable&&e.preventDefault();return}if(!b||!fast||e.touches.length||!e.cancelable||e.target.closest('input'))return;e.preventDefault();e.target.closest('button')?.click()},{passive:false});
 document.addEventListener('click',e=>{const t=e.target,b=t.closest('button');
- if(t.closest('#lb')){if(b||t.id==='lb')unzoom();return}
- if(t.dataset.zoom!==undefined){from=t;return zoom(t.src)}if(t.id==='sd'){location.hash='tra-cuu';return}if(!b)return;if(held&&b.closest('.nb')){held=false;return}const d=b.dataset;
+ if(t.id==='sd'){location.hash='tra-cuu';return}if(!b)return;if(held&&b.closest('.nb')){held=false;return}const d=b.dataset;
  if(d.copy)copy(d.copy,d.m);
  else if(d.close!==undefined)location.hash='tra-cuu';
  else if(d.k){S.k=d.k;try{localStorage.setItem('ctkm-noi',d.k)}catch{}document.querySelectorAll('[data-k]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});results()}
@@ -199,6 +197,6 @@ document.addEventListener('click',e=>{const t=e.target,b=t.closest('button');
  else if(d.b!==undefined){B=d.b;const y=scrollY;pre();scrollTo(0,y)}
  else if(d.s){S[d.s]=d.s==='b'?+d.v:d.v;if(d.s==='k')try{localStorage.setItem('ctkm-noi',d.v)}catch{}document.querySelectorAll(`[data-s=${d.s}]`).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});out()}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='qty'){const v=parseFloat(t.value.replace(',','.'));if(v>0)qty(v,1)}else if(t.dataset.g){const k=t.dataset.g;if(k!=='chi'){const e=t.value.length-t.selectionStart;t.value=dots(t.value);const n=Math.max(0,t.value.length-e);t.setSelectionRange(n,n)}G[k]=t.value;const b=t.closest('.pri');$('#gout').innerHTML=priceOut(b.dataset.r,+b.dataset.v)}else if(t.id.startsWith('n-')){const k=t.id.slice(2),v=parseFloat(t.value.replace(',','.'));S[k]=v>0?(k==='cn'?Math.floor(v):v):0;out()}else if(t.dataset.c){S[t.dataset.c]=t.checked;if(t.dataset.c==='vip'&&!t.checked)S.tn=false;/vip|v7/.test(t.dataset.c)?redo():out()}else if(t.id==='d'&&t.value){S.date=t.value;if(cur==='tra-cuu'){results();$('#d').focus()}else out()}});
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#lb').hidden)unzoom();else if(open)location.hash='tra-cuu'}if(e.key==='/'&&!/INPUT/.test(document.activeElement.tagName)){e.preventDefault();if(cur!=='tra-cuu'){location.hash='tra-cuu';setTimeout(()=>$('#q').focus(),60)}else $('#q').focus()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(open)location.hash='tra-cuu'}if(e.key==='/'&&!/INPUT/.test(document.activeElement.tagName)){e.preventDefault();if(cur!=='tra-cuu'){location.hash='tra-cuu';setTimeout(()=>$('#q').focus(),60)}else $('#q').focus()}});
 addEventListener('hashchange',route);window.claude?.hot?.snapshot?.(()=>({S}));const go=d=>{if(d&&d.S)Object.assign(S,d.S);route()};window.claude?.hot?.ready?window.claude.hot.ready(go):go();
 }

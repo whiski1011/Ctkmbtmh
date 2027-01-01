@@ -3,8 +3,7 @@ from PIL import Image,ImageDraw,ImageFont
 S='src/';O='out/ctkm/';os.makedirs(O,exist_ok=True)
 rd=lambda f:open(S+f,encoding='utf-8').read();b6=lambda f,m:f'data:{m};base64,'+base64.b64encode(open(S+f,'rb').read()).decode()
 css=re.sub(r'url\(([\w-]+\.woff2)\)',lambda m:'url('+b6(m[1],'font/woff2')+')',rd('style.css'))
-js='const IMG='+json.dumps({f[:-5]:b6('img/'+f,'image/webp') for f in sorted(os.listdir(S+'img'))})+';\n'+rd('data.js')+rd('calc.js')+rd('app.js').replace('src="img/${i}.webp"','src="${IMG[i]}"')
-assert 'img/${' not in js
+js=rd('data.js')+rd('calc.js')+rd('app.js')
 pwa='<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CTKM Guide">'
 h=rd('index.html').replace('<!--PWA-->',pwa).replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>')
 h=re.sub(r'<meta name="claude:search"[^>]*>\n','',h)

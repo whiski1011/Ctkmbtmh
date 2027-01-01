@@ -2,17 +2,17 @@
 const GROUPS={ngay:'Mua ngay',pre:'Pre-order',voucher:'Voucher',qua:'Quà tặng'};
 const WHO={moi:'Khách Mới',quen:'Khách Quen',than:'Khách Thân',vip:'Khách VIP',all:'Mọi khách'};
 const WHERE={mb:'Cửa hàng miền Bắc',mn:'Cửa hàng miền Nam',web:'Website',so:'Socom'};
-const VOUCHER_STEPS=(ma,code,codeNote,imgs,kq)=>[
- {t:'Lên đơn bán hàng và ấn <b>Sử dụng Voucher</b>',i:['v1']},
- {t:'Ấn <b>Sử dụng voucher hệ thống ngoài</b>',i:['v2']},
- {t:`Chọn CTKM rồi nhập mã voucher${codeNote}`,copy:code?[['Chọn CTKM',ma],['Mã voucher',code]]:[['Chọn CTKM',ma]],i:imgs},
+const VOUCHER_STEPS=(ma,code,codeNote)=>[
+ {t:'Lên đơn bán hàng và ấn <b>Sử dụng Voucher</b>'},
+ {t:'Ấn <b>Sử dụng voucher hệ thống ngoài</b>'},
+ {t:`Chọn CTKM rồi nhập mã voucher${codeNote}`,copy:code?[['Chọn CTKM',ma],['Mã voucher',code]]:[['Chọn CTKM',ma]]},
  {t:'Ấn <b>Kiểm tra</b>, thấy báo áp dụng được thì ấn <b>Áp dụng</b>'},
- {t:'Đối chiếu dòng <b>Tổng CK</b> trước khi chuyển thanh toán',i:kq}];
-const MUANGAY=kq=>[{h:'Thao tác trên hệ thống',s:VOUCHER_STEPS('CTKM_MUANGAY_T1_2027','MUANGAY27','',['v3'],kq)}];
+ {t:'Đối chiếu dòng <b>Tổng CK</b> trước khi chuyển thanh toán'}];
+const MUANGAY=ma=>[{h:'Thao tác trên hệ thống',s:VOUCHER_STEPS(ma,'KHACH27','')}];
 // Thao tác mẫu Tết, dùng chung cho CT5 và CT12
-const tetHD=(copy,t,im,kq,ck)=>{const vc=[{t:'Ấn <b>Sử dụng voucher hệ thống ngoài</b>',i:['v2']},{t,copy,i:im},{t:'Ấn <b>Kiểm tra</b>, thấy báo áp dụng được thì ấn <b>Áp dụng</b>'},{t:`Đối chiếu dòng <b>Tổng CK</b> ${ck}`,i:kq}];
- return[{h:'Đơn cọc tích trữ',s:[{t:'Lập đơn cọc tích trữ',i:['t1']},{t:'Ấn <b>Lập phiếu bán</b>, rồi ấn <b>Sử dụng Voucher</b>',i:['t2']},...vc]},
- {h:'Đơn cọc trang sức (đơn chế tác)',s:[{t:'Làm đơn chế tác: Loại sản phẩm chọn <b>Hàng sẵn mẫu</b>, tích <b>Giữ đơn giá/chỉ</b>',i:['j1']},{t:'Chọn đúng sản phẩm, hàm lượng, khối lượng',i:['j2']},{t:'Số tiền đặt cọc: điền bằng <b>Thành tiền (tạm tính)</b>',i:['j3']},{t:'Ấn <b>Phiếu chế tác</b> để lập phiếu đặt cọc, rồi ấn <b>Phiếu đặt cọc</b> để vào phiếu',i:['j4','j5']},{t:'Ở phiếu đặt cọc, ấn <b>Sử dụng Voucher</b>'},...vc]}]};
+const tetHD=(copy,t,ck)=>{const vc=[{t:'Ấn <b>Sử dụng voucher hệ thống ngoài</b>'},{t,copy},{t:'Ấn <b>Kiểm tra</b>, thấy báo áp dụng được thì ấn <b>Áp dụng</b>'},{t:`Đối chiếu dòng <b>Tổng CK</b> ${ck}`}];
+ return[{h:'Đơn cọc tích trữ',s:[{t:'Lập đơn cọc tích trữ'},{t:'Ấn <b>Lập phiếu bán</b>, rồi ấn <b>Sử dụng Voucher</b>'},...vc]},
+ {h:'Đơn cọc trang sức (đơn chế tác)',s:[{t:'Làm đơn chế tác: Loại sản phẩm chọn <b>Hàng sẵn mẫu</b>, tích <b>Giữ đơn giá/chỉ</b>'},{t:'Chọn đúng sản phẩm, hàm lượng, khối lượng'},{t:'Số tiền đặt cọc: điền bằng <b>Thành tiền (tạm tính)</b>'},{t:'Ấn <b>Phiếu chế tác</b> để lập phiếu đặt cọc, rồi ấn <b>Phiếu đặt cọc</b> để vào phiếu'},{t:'Ở phiếu đặt cọc, ấn <b>Sử dụng Voucher</b>'},...vc]}]};
 const VIPX='Khách trong danh sách VIP (dùng CT12)';
 const ALONE='Không cộng với CTKM khác. Mỗi bill lấy một mức cao nhất, tính cả loyalty.';
 const P=[
@@ -22,7 +22,7 @@ const P=[
  gi:'Tất cả nhóm hàng. Đơn bán ngay, hàng có sẵn, giá trị trên 100.000đ.',
  dau:'Cửa hàng miền Bắc và toàn bộ đơn Socom, kể cả giao toàn quốc.',
  muc:'50.000đ mỗi bill.',gh:'1 bill mỗi khách mỗi ngày. Chỉ dùng một trong hai chương trình CT1 và CT2.',
- no_:[VIPX,'Đơn đặt trước'],cong:ALONE,vd:[['Mua lần đầu tại Hà Nội, 2 chỉ','50.000đ']],hd:MUANGAY(['r1'])},
+ no_:[VIPX,'Đơn đặt trước'],cong:ALONE,vd:[['Mua lần đầu tại Hà Nội, 2 chỉ','50.000đ']],hd:MUANGAY('Khach_moi_MB')},
 {id:'ct2',no:2,g:'ngay',n:'Khách Mới TP.HCM',amt:'50K',per:'mỗi bill hoặc mỗi chỉ',who:['moi'],at:['mn'],win:[['2027-01-01','2027-02-28']],
  sum:'Có 0 hoặc 1 bill, lấy mức cao hơn trong hai mức',
  ai:'Khách có 0 hoặc 1 bill trên toàn hệ thống, tính từ 01/01/2026 đến ngày mua.',
@@ -32,21 +32,21 @@ const P=[
  gh:'1 bill mỗi khách mỗi ngày. Chỉ dùng một trong hai chương trình CT1 và CT2.',
  no_:[VIPX,'Đơn đặt trước'],cong:ALONE,
  warn:'Bill có cả vàng tích luỹ và trang sức chỉ lấy một mức cao hơn, không cộng thêm 50K/bill.',
- vd:[['Mua 3 chỉ','150.000đ'],['Mua 0,5 chỉ, hoặc mua trang sức 24K hay vàng tây','50.000đ']],hd:MUANGAY(['r2'])},
+ vd:[['Mua 3 chỉ','150.000đ'],['Mua 0,5 chỉ, hoặc mua trang sức 24K hay vàng tây','50.000đ']],hd:MUANGAY('Khach_moi_HCM')},
 {id:'ct3',no:3,g:'ngay',n:'Khách Quen mua ngay',amt:'50K',per:'mỗi chỉ',who:['quen'],at:['mb','mn','so'],win:[['2027-01-01','2027-02-28']],
  sum:'Có 2, 3 hoặc 4 bill, mua vàng tích luỹ hoặc KGBG',
  ai:'Khách có 2, 3 hoặc 4 bill trên toàn hệ thống, tính từ 01/01/2026 đến ngày mua.',
  gi:'Vàng tích luỹ và KGBG, từ 0,1 chỉ. Đơn bán ngay hoặc đặt trước.',
  dau:'Tất cả cửa hàng và kênh Socom.',
  muc:'50.000đ mỗi chỉ, tức 5.000đ cho 0,1 chỉ. Không giới hạn số chỉ.',gh:'1 bill mỗi khách mỗi ngày.',
- no_:[VIPX,'Trang sức 24K và trang sức vàng tây'],cong:ALONE,vd:[['Có 3 bill, mua 0,5 chỉ','25.000đ'],['Có 3 bill, mua 5 chỉ','250.000đ']],hd:MUANGAY(['r3'])},
+ no_:[VIPX,'Trang sức 24K và trang sức vàng tây'],cong:ALONE,vd:[['Có 3 bill, mua 0,5 chỉ','25.000đ'],['Có 3 bill, mua 5 chỉ','250.000đ']],hd:MUANGAY('Khach_Quen50k')},
 {id:'ct4',no:4,g:'ngay',n:'Khách Thân mua ngay',amt:'100K',per:'mỗi chỉ',who:['than'],at:['mb','mn','so'],win:[['2027-01-01','2027-02-28']],
  sum:'Có từ 5 bill, mua vàng tích luỹ hoặc KGBG',
  ai:'Khách có từ 5 bill trên toàn hệ thống, tính từ 01/01/2026 đến ngày mua.',
  gi:'Vàng tích luỹ và KGBG, từ 0,1 chỉ. Đơn bán ngay hoặc đặt trước.',
  dau:'Tất cả cửa hàng và kênh Socom.',
  muc:'100.000đ mỗi chỉ, tức 10.000đ cho 0,1 chỉ. Không giới hạn số chỉ.',gh:'1 bill mỗi khách mỗi ngày.',
- no_:[VIPX,'Trang sức 24K và trang sức vàng tây'],cong:ALONE,vd:[['Có 6 bill, mua 3 chỉ','300.000đ']],hd:MUANGAY(['r4'])},
+ no_:[VIPX,'Trang sức 24K và trang sức vàng tây'],cong:ALONE,vd:[['Có 6 bill, mua 3 chỉ','300.000đ']],hd:MUANGAY('Khach_Than100k')},
 {id:'ct5',no:5,g:'pre',n:'Pre-order Tết Thần Tài',amt:'100K',per:'mỗi bill',who:['all'],at:['mb','mn','web','so'],win:[['2026-12-31','2027-01-18'],['2027-02-06','2027-02-10']],
  sum:'Chỉ áp dụng cho đơn cọc các mẫu Tết Thần Tài',
  ai:'Mọi khách. Khách VIP dùng CT12 (150.000đ) thay cho CT5.',gi:'Đơn cọc các sản phẩm trong danh sách pre-order Tết Thần Tài 2027, khách thanh toán đủ.',
@@ -57,7 +57,7 @@ const P=[
  warn:'Trang sức pre-order phải tách đơn: một đơn cọc tích trữ và một đơn chế tác riêng. Trang sức ngoài danh sách pre-order cũng tách đơn riêng.',
  vd:[['Pre-order 1 chỉ','100.000đ'],['Pre-order 5 chỉ','100.000đ'],['Khách Thân mua ngay 2 chỉ có sẵn, để so sánh','200.000đ (CT4)']],
  pend:'Phần thao tác CT5 đang được công ty chỉnh sửa, có thể còn thay đổi.',
- hd:tetHD([['Chọn CTKM','Tet_2027'],['Mã voucher','TET2027']],'Chọn CTKM và nhập mã voucher',['t3'],['t4'],'100.000đ')},
+ hd:tetHD([['Chọn CTKM','Tet_2027'],['Mã voucher','TET2027']],'Chọn CTKM và nhập mã voucher','100.000đ')},
 {id:'ct6',no:6,g:'ngay',n:'KGBG cá nhân hoá',amt:'150K',per:'mỗi sản phẩm',who:['all'],at:['mb','mn','web','so'],win:[['2027-01-01','2027-02-28']],
  sum:'2 mẫu 1 chỉ: Long Phụng và Khai Sinh',
  ai:'Mọi khách.',gi:'Hai mẫu loại 1 chỉ dưới đây. Có hàng khác trong đơn thì tách bill.',
@@ -65,7 +65,7 @@ const P=[
  dau:'Tất cả cửa hàng, website và Socom.',muc:'150.000đ mỗi sản phẩm, tính theo số sản phẩm.',gh:'Không giới hạn số lần.',
  no_:['Sản phẩm khác trong cùng bill'],cong:'Không áp dụng cùng CTKM khác.',
  vd:[['2 Long Phụng','300.000đ'],['1 Long Phụng và 1 Khai Sinh','300.000đ']],
- hd:[{h:'Thao tác trên hệ thống',s:[{t:'Lập đơn cọc tích trữ mới và ấn <b>Áp dụng CTKM</b>',i:['c1']},{t:'Tích chọn CTKM rồi ấn <b>Xác nhận</b>',copy:[['Chọn CTKM','KGBG_canhan_hoa']],i:['k2','k3']},{t:'Ở phiếu bán hàng, ấn <b>Áp dụng CTKM</b> lần nữa',i:['k4']},{t:'Chọn lại đúng CTKM đó, ấn <b>Xác nhận</b> và đối chiếu <b>Tổng CK</b>',copy:[['Chọn CTKM','KGBG_canhan_hoa']],i:['k5','k6']}]}]},
+ hd:[{h:'Thao tác trên hệ thống',s:[{t:'Lập đơn cọc tích trữ mới và ấn <b>Áp dụng CTKM</b>'},{t:'Tích chọn CTKM rồi ấn <b>Xác nhận</b>',copy:[['Chọn CTKM','KGBG_canhan_hoa']]},{t:'Ở phiếu bán hàng, ấn <b>Áp dụng CTKM</b> lần nữa'},{t:'Chọn lại đúng CTKM đó, ấn <b>Xác nhận</b> và đối chiếu <b>Tổng CK</b>',copy:[['Chọn CTKM','KGBG_canhan_hoa']]}]}]},
 {id:'ct7',no:7,g:'voucher',n:'Voucher bán thêm tại cửa hàng',amt:'50K',per:'cho bill mua thêm',who:['all'],at:['mb','mn'],win:[['2027-01-10','2027-02-28']],
  sum:'Khách ra nhận hàng pre-order, mua thêm từ 1,5 triệu',
  ai:'Khách pre-order Tết Thần Tài ra cửa hàng nhận hàng.',gi:'Bill mua thêm từ 1.500.000đ, dùng ngay lúc nhận hàng hoặc từ ngày hôm sau.',
@@ -74,7 +74,7 @@ const P=[
  no_:['Bill mua thêm dưới 1.500.000đ','Đơn giao tận nhà, khách không ra cửa hàng nhận'],cong:'Không cộng với mức mua ngay, lấy mức cao hơn.',
  warn:'Mã gửi qua Zalo ZNS vài phút sau khi cửa hàng ấn Xuất kho/Xuất HDDT ở phiếu trả hàng. Chưa ấn thì khách chưa có mã.',
  vd:[['Khách Thân nhận hàng, mua thêm 0,3 chỉ','50.000đ thay vì 30.000đ']],
- hd:[{h:'Thao tác trên hệ thống',s:VOUCHER_STEPS('VOUCHER_NHANHANG_T1_2027','',' khách nhận qua Zalo ZNS: <b>PRE50</b> và 7 ký tự',[],[])}]},
+ hd:[{h:'Thao tác trên hệ thống',s:VOUCHER_STEPS('Nhanhang_Tet','',' khách nhận qua Zalo ZNS: <b>PRE50</b> và 7 ký tự')}]},
 {id:'ct8',no:8,g:'voucher',n:'Voucher App Sổ Vàng',amt:'100K',per:'cho bill lần sau',who:['all'],at:['mb','mn','web'],win:[['2027-01-20','2027-03-31']],
  sum:'Khách đăng ký App lần đầu, 20/01–28/02',
  ai:'Khách đăng ký App Sổ Vàng lần đầu, từ 20/01 đến 28/02/2027.',gi:'Bill của lần mua sau.',dau:'Đăng ký trên App, dùng ở cửa hàng và website.',
@@ -109,7 +109,7 @@ const P=[
  warn:'Khách VIP không dùng CT1 đến CT4. Trang sức vẫn tách đơn: một đơn cọc tích trữ và một đơn chế tác riêng.',
  vcNote:'Mã voucher: khách mở Zalo đọc mã riêng, dạng <b>BTMH…</b>. Mỗi khách một mã.',
  vd:[['Khách VIP pre-order','150.000đ'],['Khách VIP mua trực tiếp mẫu Tết có sẵn','150.000đ']],
- hd:tetHD([['Chọn CTKM','Tet_VIP_2027']],'Chọn CTKM của khách VIP và nhập mã <b>BTMH…</b> trong Zalo của khách. Không chọn Tet_2027',['p1'],[],'150.000đ')}];
+ hd:tetHD([['Chọn CTKM','Tet_VIP_2027']],'Chọn CTKM của khách VIP và nhập mã <b>BTMH…</b> trong Zalo của khách. Không chọn Tet_2027','150.000đ')}];
 // Đợt pre-order
 const BST=[
 {id:'vs',n:'Ngũ Phúc Vô Sự',open:'2026-12-31',close:'2027-01-18',at:'Cửa hàng và website',hen:'Từ 10/01. Trang sức từ 24/01',ve:'10/01, 17/01, 24/01, 31/01',q:'Khi đợt đã quá 200 sản phẩm: hẹn khách 17/01'},
