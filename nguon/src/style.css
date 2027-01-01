@@ -166,3 +166,4 @@ html,body,a,button,label,input,summary,.nb,.num,.qq{touch-action:manipulation}bu
 @media(max-width:899px){#nav a{font-size:12.5px}}@media(max-width:359px){#nav a{font-size:11px}.tmo .cta svg{display:none}.tmo .cta{padding:0 11px}}
 @media(min-width:900px){.tmo{max-width:760px}.tl{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.tl .tk{grid-column:1/-1}.tk{max-width:760px}}
 .tmg{white-space:nowrap}
+.qk{height:min(64vw,330px)}

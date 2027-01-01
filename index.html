@@ -170,6 +170,7 @@ html,body,a,button,label,input,summary,.nb,.num,.qq{touch-action:manipulation}bu
 @media(max-width:899px){#nav a{font-size:12.5px}}@media(max-width:359px){#nav a{font-size:11px}.tmo .cta svg{display:none}.tmo .cta{padding:0 11px}}
 @media(min-width:900px){.tmo{max-width:760px}.tl{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.tl .tk{grid-column:1/-1}.tk{max-width:760px}}
 .tmg{white-space:nowrap}
+.qk{height:min(64vw,330px)}
 </style></head><body>
 <header id="top"><div class="w"><a class="brand" href="#tra-cuu" style="text-decoration:none">Bảo Tín Mạnh Hải<small>CTKM Guide</small></a>
 <nav id="nav" aria-label="Điều hướng chính"><a href="#tra-cuu"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Tra nhanh</a><a href="#tra-ma"><svg class="i" viewBox="0 0 24 24"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M8 8v8M12 8v8M16 8v8"/></svg>Tra mã</a><a href="#tinh"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 12h2m4 0h2M8 16h2m4 0h2"/></svg>Nhiều món</a><a href="#pre-order"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16v12H4zM3 5h18v4H3zM12 5v16"/></svg>Pre-order</a><a href="#odoo"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>Odoo</a><a href="#cam-nang"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7l1 1 1-1h7v15h-7l-1 1-1-1H4zM12 5v15"/></svg>Cẩm nang</a></nav></div></header>
@@ -738,7 +739,7 @@ function traKq(){const q=T.q,k=chuan(q),d=q&&dung(q),h=$('#tkq');
  const r=TX.filter(t=>(!T.l||t.x[4]===T.l)&&t.x[3]>=g[2]&&t.x[3]<=g[3]&&(!q||(k.length>2&&/\d/.test(k)&&(t.b.includes(k)||t.c.includes(k)))||w.every(a=>t.f.includes(a)||t.c.includes(chuan(a)||'~')))).sort((a,b)=>b.x[3]-a.x[3]);
  const ma=/\d{5}/.test(k);
  h.innerHTML=r.length?`<div class="hd"><h2>${r.length} mã</h2><span>giảm nhiều xếp trước</span></div><div class="tl">${r.slice(0,T.n).map(t=>`<button data-tma="${t.b}"><span><b>${t.x[2]}</b><small>${t.x[1]}</small><small>${t.b}${t.x[5]?', '+t.x[5]:''}</small></span><em>${pct(t.x[3])}</em></button>`).join('')}</div>${r.length>T.n?`<button class="cta" id="tthem">Xem thêm ${Math.min(40,r.length-T.n)} mã</button>`:''}`
- :`<div class="tk"><h2>Không có trong danh sách giảm giá</h2><p>${q?`Mã hoặc tên tìm: <b>${esc(q)}</b>. `:''}${ma||T.quet?'Danh sách chỉ gồm hàng đang giảm, nên chưa kết luận được là hết hàng. Xem tồn của mã này trên Odoo.':'Thử bỏ bớt từ, hoặc chọn lại loại hàng và mức giảm.'}</p></div>${qn}`}
+ :`<div class="tk"><h2>Không có trong danh sách giảm giá</h2><p>${q?`${T.quet?'Mã vừa quét':'Đang tìm'}: <b>${esc(q)}</b>. `:''}${ma||T.quet?'Danh sách chỉ gồm hàng đang giảm, nên chưa kết luận được là hết hàng. Xem tồn của mã này trên Odoo.':'Thử bỏ bớt từ, hoặc chọn lại loại hàng và mức giảm.'}</p></div>${qn}`}
 function traMa(){$('#view').innerHTML=`<section class="tt tm"><div class="w"><h1>Tra mã, tra tồn</h1><div class="tmo"><div class="find">${IC.find}<input id="tq" type="search" value="${esc(T.q)}" placeholder="Mã hoặc tên hàng" aria-label="Tìm mã vạch, mã hàng hoặc tên hàng" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="tx" aria-label="Xoá ô tìm" ${T.q?'':'hidden'}>${IC.x}</button></div><button class="cta" id="tquet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg>Quét mã</button></div><p>${TON.length} mã hàng giảm giá còn tồn, danh sách ngày ${TONN}.</p></div></section>
  <div class="w pg" style="padding-top:0"><div class="bar" role="group" aria-label="Loại hàng">${LH.map(l=>`<button class="ch${T.l===l[0]?' on':''}" data-tl="${l[0]}" aria-pressed="${T.l===l[0]}">${l[1]}</button>`).join('')}</div><label class="tmg">Mức giảm <select id="tg">${MG.map(m=>`<option value="${m[0]}"${T.g===m[0]?' selected':''}>${m[1]}</option>`).join('')}</select></label>
  <div id="tkq" aria-live="polite"></div><p class="note w8" style="margin-top:24px">Chưa có thông báo hàng này có được dùng thêm KHACH27 hay voucher khác không. Hỏi Marketing trước khi báo khách.</p></div>`;traKq()}
@@ -746,6 +747,10 @@ function traMa(){$('#view').innerHTML=`<section class="tt tm"><div class="w"><h1
 let QC=null,ZX;
 const napZX=()=>ZX=ZX||new Promise((ok,no)=>{const s=document.createElement('script');s.src='zxing.js';s.onload=()=>{ZXingWASM.prepareZXingModule({overrides:{locateFile:()=>new URL('zxing.wasm',location.href).href},fireImmediately:true}).then(ok,no)};s.onerror=no;document.head.append(s)}).catch(e=>{ZX=null;throw e});
 const docMa=async im=>(await ZXingWASM.readBarcodes(im,{formats:['Code128','Code39','Code93','EAN13','EAN8','ITF','QRCode','DataMatrix'],tryHarder:true,maxNumberOfSymbols:4})).filter(r=>r.isValid&&r.text).map(r=>r.text.trim());
+// Mã vạch chỉ đọc được khi gần thẳng, nên xoay thử nhiều góc để tem nằm xéo vẫn đọc được (QR không cần)
+const GOC=[0,45,0,60,30,75,15];
+function xoay(im,sx,sy,w,h,g,to){const s=Math.min(1,to/Math.max(w,h)),a=g*Math.PI/180,c=Math.cos(a),n=Math.sin(a),W=w*s,H=h*s,cv=xoay.c=xoay.c||document.createElement('canvas'),x=cv.getContext('2d',{willReadFrequently:true});cv.width=Math.ceil(W*c+H*n);cv.height=Math.ceil(W*n+H*c);x.fillStyle='#888';x.fillRect(0,0,cv.width,cv.height);x.translate(cv.width/2,cv.height/2);x.rotate(a);x.drawImage(im,sx,sy,w,h,-W/2,-H/2,W,H);return x.getImageData(0,0,cv.width,cv.height)}
+async function docAnh(f){const im=await new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)}),W=im.naturalWidth,H=im.naturalHeight;try{for(const to of[2560,1280])for(const g of[0,45,60,30,75,15]){if(!QC)return[];const r=await docMa(xoay(im,0,0,W,H,g,to));if(r.length)return r;await new Promise(k=>setTimeout(k))}return[]}finally{URL.revokeObjectURL(im.src)}}
 function dongQuet(){if(!QC)return;const c=QC;QC=null;clearTimeout(c.h);c.st?.getTracks().forEach(t=>t.stop());c.el.remove();document.body.style.overflow='';$('#tquet')?.focus({preventScroll:true})}
 function nhanMa(ds){const m=ds.find(dung)||ds.find(s=>khac(chuan(s)))||ds[0],d=dung(m);dongQuet();navigator.vibrate?.(60);T={...T,q:d?d.b:m,quet:1,l:'',g:''};traMa();$('.tm').scrollIntoView()}
 async function moQuet(){dongQuet();const el=document.createElement('div');el.className='qc';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Quét mã sản phẩm');
@@ -758,15 +763,17 @@ async function moQuet(){dongQuet();const el=document.createElement('div');el.cla
  const v=el.querySelector('video'),tr=c.st.getVideoTracks()[0],cap=tr.getCapabilities?.()||{};v.srcObject=c.st;v.play().catch(()=>{});
  if(cap.focusMode?.includes('continuous'))tr.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{});
  if(cap.torch){const b=el.querySelector('#qden');b.hidden=false;let on=false;b.onclick=()=>{on=!on;tr.applyConstraints({advanced:[{torch:on}]}).catch(()=>{});b.textContent=on?'Tắt đèn':'Bật đèn'}}
- try{await nap}catch{return}noi('Đưa mã vạch vào khung, giữ cách 10–15 cm');
- const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});let n=0,cu='';
- const lap=async()=>{if(QC!==c)return;if(v.videoWidth&&v.readyState>1){n++;const W=v.videoWidth,H=v.videoHeight,f=n%3?.6:1,w=W*f,h=H*f,s=Math.min(1,1280/Math.max(w,h));cv.width=w*s;cv.height=h*s;cx.drawImage(v,(W-w)/2,(H-h)/2,w,h,0,0,cv.width,cv.height);
-   let r=[];try{r=await docMa(cx.getImageData(0,0,cv.width,cv.height))}catch{}
+ try{await nap}catch{return}noi('Đưa mã vạch hoặc mã QR trên tem vào khung');
+ let n=0,cu='';const kh=el.querySelector('.qk');
+ const lap=async()=>{if(QC!==c)return;if(v.videoWidth&&v.readyState>1){const g=GOC[n%7],ca=n%7===2;n++;
+   // Cắt đúng vùng khung trên màn hình; mỗi vòng có một lần đọc cả hình phòng khi tem nằm ngoài khung
+   const W=v.videoWidth,H=v.videoHeight,tl=Math.max(v.clientWidth/W,v.clientHeight/H),q=kh.getBoundingClientRect(),d=Math.min(q.width*1.1/tl,W,H),kep=(a,m)=>Math.max(0,Math.min(m,a)),X=kep(W/2+(q.left+q.width/2-v.clientWidth/2)/tl-d/2,W-d),Y=kep(H/2+(q.top+q.height/2-v.clientHeight/2)/tl-d/2,H-d);
+   let r=[];try{r=await docMa(ca?xoay(v,0,0,W,H,0,1600):xoay(v,X,Y,d,d,g,1100))}catch{}
    if(QC!==c)return;if(r.length){if(r.some(dung)||r[0]===cu)return nhanMa(r);cu=r[0]}
-   if(n===60)noi('Chưa đọc được. Lau ống kính, đổi khoảng cách, bật đèn hoặc bấm Chụp ảnh mã.')}
-  c.h=setTimeout(lap,90)};lap()}
+   if(n===70)noi('Chưa đọc được. Lau ống kính, đổi khoảng cách, bật đèn hoặc bấm Chụp ảnh mã.')}
+  c.h=setTimeout(lap,40)};lap()}
 document.addEventListener('change',async e=>{const t=e.target;if(t.id==='tg'){T.g=t.value;T.n=20;traKq()}
- if(t.id==='qf'&&t.files[0]){const s=$('#qs');s.textContent='Đang đọc ảnh…';try{await napZX();const r=await docMa(t.files[0]);if(!QC)return;if(r.length)return nhanMa(r);s.textContent='Ảnh chưa đọc được mã. Chụp gần hơn, đủ sáng, mã nằm thẳng.'}catch{if(QC)s.textContent='Chưa đọc được ảnh. Kiểm tra mạng rồi thử lại.'}t.value=''}});
+ if(t.id==='qf'&&t.files[0]){const s=$('#qs');s.textContent='Đang đọc ảnh…';try{await napZX();const r=await docAnh(t.files[0]);if(!QC)return;if(r.length)return nhanMa(r);s.textContent='Ảnh chưa đọc được mã. Chụp gần hơn, đủ sáng, tem không bị cong.'}catch{if(QC)s.textContent='Chưa đọc được ảnh. Kiểm tra mạng rồi thử lại.'}t.value=''}});
 document.addEventListener('input',e=>{if(e.target.id==='tq'){T.q=e.target.value.trim();T.n=20;T.quet=0;$('#tx').hidden=!T.q;traKq()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&QC)dongQuet();if(e.key==='Enter'&&e.target.id==='tq')e.target.blur()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&QC&&QC.st)dongQuet()});
