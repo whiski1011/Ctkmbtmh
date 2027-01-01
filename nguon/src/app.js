@@ -99,6 +99,7 @@ function results(){
  if(F.q){const l=P.filter(p=>hit(p.key,F.q)),sp=SP.filter(s=>hit(spKey(s),F.q));
   L.innerHTML=(l.length?`<div class="hd"><h2>Chương trình</h2><span>${l.length} kết quả</span></div><div class="prs">${l.map(rowP).join('')}</div>`:'')+(sp.length?`<div class="hd"><h2>Mẫu pre-order</h2><span>${sp.length} mẫu</span></div><div class="grid g2">${sp.map(spCard).join('')}</div>`:'')||'<div class="none" style="margin-top:22px">Không tìm thấy chương trình hoặc mã sản phẩm phù hợp.</div>'}
  else L.innerHTML=`<div class="mh"><h1>Khách nào, mua gì?</h1><label>Ngày <input class="date" id="d" type="date" value="${S.date}" min="2026-12-31" max="2027-03-31"></label></div>${matrix()}
+ <div class="go"><a href="#ma-loi" data-go="may"><b>Thao tác Odoo</b><small>máy tính</small></a><a href="#ma-loi" data-go="app"><b>Thao tác App</b><small>HRM POS</small></a></div>
  <div class="hd"><h2>Voucher, khách VIP và quà tặng</h2></div><div class="tiles">${[['ct7','Mã PRE50','nhận hàng, mua thêm'],['ct8','App Sổ Vàng','đăng ký lần đầu'],['ct9','Voucher tháng 3','Kim Gia Bảo tích luỹ'],['ct12','Khách VIP','mẫu Tết Thần Tài'],['ct10','Thếp lì xì','nhận hàng pre-order'],['ct11','Hộp tứ phương','đủ bộ 4 món']].map(x=>`<a class="ti g-${by[x[0]].g}" href="#${x[0]}"><b>${by[x[0]].amt}</b><strong>${x[1]}</strong><small>${x[2]}</small></a>`).join('')}</div>
  ${[['Đang áp dụng',p=>!p.cho&&status(p)[0]==='run'],['Sắp áp dụng',p=>p.cho?status(p)[0]!=='end':status(p)[0]==='soon'],['Đã kết thúc',p=>status(p)[0]==='end']].map(([t,f])=>{const l=P.filter(f);return l.length?`<div class="hd"><h2>${t}</h2><span>${l.length} chương trình</span></div><div class="prs">${l.map(rowP).join('')}</div>`:''}).join('')}`;
  panel(1)}
@@ -108,19 +109,23 @@ function home(){
  <div class="w two"><div id="list"></div><div id="sd" data-close></div><aside id="pn" aria-label="Chi tiết ưu đãi" tabindex="-1"></aside></div>`;
  $('#q').addEventListener('input',e=>{F.q=e.target.value.trim();results()});$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});results()}
 
-let LT='',LQ='';
+let LT='',LQ='',OC='ct1';
+// Khung thao tác: chọn thiết bị, chọn chương trình, ra đúng mã và các bước
+function thaotac(){const p=by[OC],o=p.op;
+ $('#tt').innerHTML=`<div class="w"><h1>Thao tác lên đơn</h1><div class="tm2" role="group" aria-label="Thiết bị lên đơn">${[['may','Odoo','máy tính'],['app','App HRM POS','điện thoại']].map(x=>`<button data-may="${x[0]}" class="${MAY===x[0]?'on':''}" aria-pressed="${MAY===x[0]}"><b>${x[1]}</b><small>${x[2]}</small></button>`).join('')}</div>
+ <div class="tp" role="group" aria-label="Chương trình">${[['ct1','Khách Mới, Quen, Thân','KHACH27'],['ct5','Pre-order Tết','Tet_2027'],['ct12','Khách VIP','Tet_VIP_2027'],['ct7','Nhận hàng, mua thêm','PRE50'],['ct6','KGBG cá nhân hoá','không nhập mã']].map(x=>`<button data-oc="${x[0]}" class="${OC===x[0]?'on':''}" aria-pressed="${OC===x[0]}"><b>${x[1]}</b><small>${x[2]}</small></button>`).join('')}</div>
+ <div class="tb"><div class="tc">${o?skuRow('Chọn chương trình',o.ct,1)+(o.ma?skuRow('Nhập mã',o.ma,1):`<p>${p.vcNote}</p>`):skuRow('Chọn CTKM',p.copy[0][1],1)+`<p>${p.ghi}</p>`}</div>${ol(o?OP[MAY](o):p.hd[0].s)}${p.chetac?`<details class="ct2"><summary>Mẫu là trang sức: lập đơn chế tác riêng</summary>${ol(CHETAC)}</details>`:''}</div></div>`}
 function loi(){const l=LOI.filter(x=>(!LT||x[0]===LT||x[0]==='Mọi mã')&&(!LQ||hit(fold(x[1]),LQ)));
  $('#loi').innerHTML=l.map(x=>`<details><summary><span class="k">${x[0]}</span>${x[1]}</summary><p><b>Lý do:</b> ${x[2]}</p><p class="xl"><b>Cách xử lý:</b> ${x[3]}</p></details>`).join('')||'<div class="none">Không có lỗi này trong bảng. Chụp màn hình, ghi SĐT khách và gửi nhóm hỗ trợ.</div>';
  document.querySelectorAll('[data-lt]').forEach(b=>{const on=b.dataset.lt===LT;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function maloi(keep){const y=scrollY;
  const M=[['CT1–CT4','Khách Mới, Quen, Thân','ct1',KH27],['CT5','Pre-order Tết','ct5',by.ct5.op],['CT12','Khách VIP, mẫu Tết','ct12',by.ct12.op],['CT7','Nhận hàng, mua thêm','ct7',by.ct7.op],['CT6','KGBG cá nhân hoá','ct6',{ct:'KGBG_canhan_hoa',ko:1}]];
- $('#view').innerHTML=`<div class="w pg"><h1>Mã và lỗi</h1><p>Chọn đúng chương trình, nhập đúng mã. Máy báo lỗi thì tra câu báo lỗi bên dưới.</p>
+ $('#view').innerHTML=`<section class="tt" id="tt"></section><div class="w pg" style="padding-top:0">
  <div class="hd"><h2>Bảng mã</h2><span>chạm để sao chép</span></div><div class="grid ma">${M.map(m=>`<div class="mc"><a href="#${m[2]}"><b>${m[0]}</b><span>${m[1]}</span></a>${skuRow('Chọn',m[3].ct,1)}${m[3].ma?skuRow('Nhập mã',m[3].ma,1):`<p>${m[3].ko?'Không nhập mã, chọn trong danh sách CTKM trên Odoo.':'Nhập '+m[3].rieng+', đúng SĐT.'}</p>`}</div>`).join('')}</div>
  <div class="cam"><div><div class="hd"><h2>Tra lỗi</h2></div><label class="find ln">${IC.find}<input id="lq" type="search" placeholder="Gõ vài chữ trong câu báo lỗi" aria-label="Tìm câu báo lỗi" value="${esc(LQ)}" autocomplete="off"></label><div class="bar" style="padding-top:12px">${[['','Tất cả'],['KHACH27','KHACH27'],['PRE50','PRE50']].map(x=>`<button class="ch" data-lt="${x[0]}">${x[1]}</button>`).join('')}</div><div id="loi"></div></div>
  <div><div class="hd"><h2>Khi không áp được</h2></div><p class="note"><b>Không hứa với khách.</b> Chụp màn hình lỗi, ghi SĐT khách, gửi nhóm hỗ trợ để hỏi Marketing. Mọi ngoại lệ về ngày dùng, số bill, nhóm khách, nhóm hàng do Marketing quyết định. Chiết khấu tay chỉ dùng khi cửa hàng trưởng quyết định và xác nhận.</p>
- <div class="hd"><h2>Huỷ voucher đã áp</h2></div><p style="margin-bottom:14px">Dùng khi áp nhầm, sửa đơn, đổi khách hoặc bỏ đơn để làm đơn mới.</p>${ol(HUY)}<p class="note w8">Huỷ đơn hoặc bỏ dở đơn <b>không tự trả lượt</b>. Phải bấm Hủy voucher ở đơn đang giữ voucher trước, nếu không đơn mới sẽ báo khách đã dùng ưu đãi. App chưa có nút huỷ: làm trên Odoo máy tính hoặc nhờ quản lý cửa hàng.</p></div></div>
- <div class="hd"><h2>Các bước áp mã</h2></div><div class="may">${[['may','Odoo máy tính'],['app','App HRM POS']].map(x=>`<button class="ch${MAY===x[0]?' on':''}" data-may="${x[0]}" aria-pressed="${MAY===x[0]}">${x[1]}</button>`).join('')}</div><p class="mut" style="margin:10px 0 16px">Ví dụ với KHACH27. Các mã khác làm giống vậy, chỉ đổi tên chương trình và mã nhập.</p>${ol(OP[MAY](KH27))}</div>`;
- $('#lq').addEventListener('input',e=>{LQ=e.target.value.trim();loi()});loi();if(keep===1)scrollTo(0,y)}
+ <div class="hd"><h2>Huỷ voucher đã áp</h2></div><p style="margin-bottom:14px">Dùng khi áp nhầm, sửa đơn, đổi khách hoặc bỏ đơn để làm đơn mới.</p>${ol(HUY)}<p class="note w8">Huỷ đơn hoặc bỏ dở đơn <b>không tự trả lượt</b>. Phải bấm Hủy voucher ở đơn đang giữ voucher trước, nếu không đơn mới sẽ báo khách đã dùng ưu đãi. App chưa có nút huỷ: làm trên Odoo máy tính hoặc nhờ quản lý cửa hàng.</p></div></div></div>`;
+ $('#lq').addEventListener('input',e=>{LQ=e.target.value.trim();loi()});loi();thaotac();if(keep===1)scrollTo(0,y)}
 function tinh(){
  const seg=(k,o)=>`<div class="seg">${o.map(([v,t])=>`<button class="ch${String(S[k])===String(v)?' on':''}" data-s="${k}" data-v="${v}" aria-pressed="${String(S[k])===String(v)}">${t}</button>`).join('')}</div>`,
  num=(k,t,d,st)=>`<div class="num"><label for="n-${k}">${t}<small>${d}</small></label><span class="nb"><button data-n="${k}" data-d="-${st}" aria-label="Giảm">−</button><input id="n-${k}" inputmode="decimal" value="${String(S[k]).replace('.',',')}"><button data-n="${k}" data-d="${st}" aria-label="Tăng">+</button></span></div>`,
@@ -190,7 +195,7 @@ function route(){
  if(same)panel();else{document.body.style.overflow='';V[v]();cur=v;scrollTo(0,v==='tra-cuu'?lastY:0)}
  if(o&&!wide())$('#pn').focus({preventScroll:true});
  document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+(v==='tu-van'?'pre-order':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- document.title=(by[o]?`CT${by[o].no}. ${by[o].n}`:{tinh:'Tính nhiều món','pre-order':'Pre-order','tu-van':'Tư vấn và chốt đơn','ma-loi':'Mã và lỗi','cam-nang':'Cẩm nang'}[v]||'Tra nhanh')+' | BTMH CTKM Guide'}
+ document.title=(by[o]?`CT${by[o].no}. ${by[o].n}`:{tinh:'Tính nhiều món','pre-order':'Pre-order','tu-van':'Tư vấn và chốt đơn','ma-loi':'Thao tác và lỗi','cam-nang':'Cẩm nang'}[v]||'Tra nhanh')+' | BTMH CTKM Guide'}
 addEventListener('scroll',()=>{if(cur==='tra-cuu')lastY=scrollY},{passive:true});addEventListener('resize',()=>{if(cur==='tra-cuu')document.body.style.overflow=open&&!wide()?'hidden':''});
 let tt;const toast=m=>{const t=$('#ts');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
 async function copy(t,m){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return toast('Không sao chép được, hãy gõ tay: '+t)}toast(m||'Đã sao chép '+t)}
@@ -205,14 +210,16 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('.nb button'))e.
 // Lần chạm thứ hai trong 400ms vào nút +/−: chặn phóng to của iPhone và tự bấm thay
 let tapT=0;document.addEventListener('touchend',e=>{const b=e.target.closest?.('.nb,.num,.qq'),n=Date.now(),fast=n-tapT<400;tapT=n;if(held&&b){e.cancelable&&e.preventDefault();return}if(!b||!fast||e.touches.length||!e.cancelable||e.target.closest('input'))return;e.preventDefault();e.target.closest('button')?.click()},{passive:false});
 document.addEventListener('click',e=>{const t=e.target,b=t.closest('button');
- if(t.id==='sd'){location.hash='tra-cuu';return}if(!b)return;if(held&&b.closest('.nb')){held=false;return}const d=b.dataset;
+ if(t.id==='sd'){location.hash='tra-cuu';return}const gl=t.closest('a[data-go]');if(gl){MAY=gl.dataset.go;try{localStorage.setItem('ctkm-may',MAY)}catch{}}
+ if(!b)return;if(held&&b.closest('.nb')){held=false;return}const d=b.dataset;
  if(d.copy)copy(d.copy,d.m);
  else if(d.close!==undefined)location.hash='tra-cuu';
  else if(d.k){S.k=d.k;try{localStorage.setItem('ctkm-noi',d.k)}catch{}document.querySelectorAll('[data-k]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});results()}
  else if(d.q||d.n)bump(b);
  else if(d.qs)qty(+d.qs);
  else if(b.id==='clr'){F.q='';$('#q').value='';results();$('#q').focus()}
- else if(d.may){MAY=d.may;try{localStorage.setItem('ctkm-may',MAY)}catch{}if(cur==='tra-cuu')panel(1);else maloi(1)}
+ else if(d.may){MAY=d.may;try{localStorage.setItem('ctkm-may',MAY)}catch{}if(cur==='tra-cuu')panel(1);else thaotac()}
+ else if(d.oc){OC=d.oc;thaotac();const x=$(`[data-oc=${OC}]`);x.focus({preventScroll:true});x.scrollIntoView({block:'nearest',inline:'center'})}
  else if(d.lt!==undefined){LT=d.lt;loi()}
  else if(d.th){TH=d.th;moc();$('#cal').scrollTo({left:dn(`2027-${TH}-01`)*DW,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
  else if(d.b!==undefined){B=d.b;const y=scrollY;pre();scrollTo(0,y)}
