@@ -1,6 +1,7 @@
 // Hình minh hoạ màn hình thao tác, vẽ theo Odoo và app HRM POS. Mã trong hình đổi theo chương trình.
 // tiền giảm ví dụ trong hình
-const MAU={KHACH27:'50.000',Tet_2027:'100.000',Tet_VIP_2027:'150.000',Nhanhang_Tet:'50.000'};
+const MAU={KHACH27:'50.000',Tet_2027:'100.000',Tet_VIP_2027:'150.000',Nhanhang_Tet:'50.000',SALE_DANH_MUC_T1_2027:'350.000'};
+MAU['Ưu đãi tiền công TS 24K – tiền công trên 3.000.000đ/sản phẩm chỉ trả 3.000.000đ']='1.500.000';
 const maMau=o=>o.ma||(o.ct==='Nhanhang_Tet'?'PRE50•••••••':'BTMH••••••••');
 const hl=(h,n,c='')=>`<span class="hl ${c}${n?'':' no'}">${n?`<em>${n}</em>`:''}${h}</span>`;
 const hinh=(ten,loai,ruot)=>`<figure class="fig ${loai}" role="img" aria-label="Hình minh hoạ: ${ten}"><div aria-hidden="true">${ruot}</div><figcaption>Hình minh hoạ${/iền giảm/.test(ruot)?', số tiền là ví dụ':''}</figcaption></figure>`;

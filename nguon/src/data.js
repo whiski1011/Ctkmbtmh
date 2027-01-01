@@ -21,21 +21,21 @@ const VIPX='Khách VIP có mã riêng (dùng CT12)';
 const ALONE='Không cộng với CTKM khác. Mỗi bill lấy một mức cao nhất, tính cả ưu đãi hạng thẻ.';
 const P=[
 {id:'ct1',no:1,g:'ngay',n:'Khách Mới miền Bắc, website',amt:'50K',per:'mỗi bill',who:['moi'],at:['mb','web','so'],win:[['2027-01-01','2027-02-28']],
- sum:'Có 0 hoặc 1 bill, mua hàng có sẵn trên 100K',
+ sum:'Có 0 hoặc 1 bill, mua ngay hoặc đặt cọc trên 100K',
  ai:'Khách có 0 hoặc 1 bill trên toàn hệ thống, tính từ 01/01/2026 đến ngày mua.',
- gi:'Tất cả nhóm hàng. Đơn bán ngay, hàng có sẵn, giá trị trên 100.000đ.',
+ gi:'Tất cả nhóm hàng, bán ngay hoặc đơn cọc, giá trị trên 100.000đ.',
  dau:'Cửa hàng miền Bắc và toàn bộ đơn Socom, kể cả giao toàn quốc.',
  muc:'50.000đ mỗi bill.',gh:'1 bill mỗi khách mỗi ngày. Chỉ dùng một trong hai chương trình CT1 và CT2.',
- no_:[VIPX,'Đơn đặt trước'],cong:ALONE,vd:[['Mua lần đầu tại Hà Nội, 2 chỉ','50.000đ']],op:KH27},
+ no_:[VIPX,'Hoá đơn của đơn đã được giảm lúc đặt cọc'],cong:ALONE,warn:'Đơn cọc cũng được giảm. Đã giảm ở đơn cọc thì không giảm lại khi ra hoá đơn.',vd:[['Mua lần đầu tại Hà Nội, 2 chỉ','50.000đ'],['Đặt cọc lần đầu, đã giảm lúc cọc','ra hoá đơn không giảm nữa']],op:KH27},
 {id:'ct2',no:2,g:'ngay',n:'Khách Mới TP.HCM',amt:'50K',per:'mỗi bill hoặc mỗi chỉ',who:['moi'],at:['mn'],win:[['2027-01-01','2027-02-28']],
  sum:'Có 0 hoặc 1 bill, lấy mức cao hơn trong hai mức',
  ai:'Khách có 0 hoặc 1 bill trên toàn hệ thống, tính từ 01/01/2026 đến ngày mua.',
- gi:'Đơn bán ngay, hàng có sẵn, giá trị trên 100.000đ.',
+ gi:'Đơn bán ngay hoặc đơn cọc, giá trị trên 100.000đ.',
  dau:'Cửa hàng miền Nam.',
  muc:'Lấy mức cao hơn: 50.000đ mỗi bill (tất cả nhóm hàng) hoặc 50.000đ mỗi chỉ (vàng tích luỹ, KGBG), không giới hạn số chỉ.',
  gh:'1 bill mỗi khách mỗi ngày. Chỉ dùng một trong hai chương trình CT1 và CT2.',
- no_:[VIPX,'Đơn đặt trước'],kt:'Nhẫn tròn trơn 24K và vàng miếng SJC không tính theo chỉ, chỉ được 50.000đ mỗi bill.',cong:ALONE,
- kl:KL,warn:'Bill có cả vàng tích luỹ và trang sức chỉ lấy một mức cao hơn, không cộng thêm 50K/bill.',
+ no_:[VIPX,'Hoá đơn của đơn đã được giảm lúc đặt cọc'],kt:'Nhẫn tròn trơn 24K và vàng miếng SJC không tính theo chỉ, chỉ được 50.000đ mỗi bill.',cong:ALONE,
+ kl:KL,warn:'Bill có cả vàng tích luỹ và trang sức chỉ lấy một mức cao hơn, không cộng thêm 50K/bill. Đơn cọc cũng được giảm. Đã giảm ở đơn cọc thì không giảm lại khi ra hoá đơn.',
  vd:[['Mua 3 chỉ','150.000đ'],['Mua 0,5 chỉ, hoặc mua trang sức 24K hay vàng tây','50.000đ']],op:KH27},
 {id:'ct3',no:3,g:'ngay',n:'Khách Quen mua ngay',amt:'50K',per:'mỗi chỉ',who:['quen'],at:['mb','mn','so'],win:[['2027-01-01','2027-02-28']],
  sum:'Có 2, 3 hoặc 4 bill, mua vàng tích luỹ hoặc KGBG',
@@ -113,7 +113,28 @@ const P=[
  warn:'Khách VIP không dùng KHACH27 (CT1 đến CT4). Trang sức vẫn tách đơn: một đơn cọc tích trữ và một đơn chế tác riêng.',
  vcNote:'Mã voucher: khách mở Zalo đọc <b>mã riêng</b> (dạng BTMH…). Mã gắn với SĐT, sai SĐT sẽ bị từ chối.',
  vd:[['Khách VIP pre-order','150.000đ'],['Khách VIP mua trực tiếp mẫu Tết có sẵn','150.000đ']],
- op:{ct:'Tet_VIP_2027',ten:'Tet_VIP_2027 – Voucher khách VIP T1-T2/2027',rieng:'mã riêng BTMH… của khách',tien:'150.000'},don:['tt','ts','ban']}];
+ op:{ct:'Tet_VIP_2027',ten:'Tet_VIP_2027 – Voucher khách VIP T1-T2/2027',rieng:'mã riêng BTMH… của khách',tien:'150.000'},don:['tt','ts','ban']},
+{id:'ct13',no:13,g:'ngay',n:'Sale trang sức theo danh mục',amt:'Sale',per:'mức riêng từng món',mx:['Sale','theo món'],who:['all'],at:['mb','mn','web','so'],win:[['2027-01-01','2027-02-15']],
+ sum:'Món có trong danh mục của Marketing, nhập SALET1',
+ ai:'Mọi khách. Thể lệ không giới hạn nhóm khách.',gi:'Đơn có món thuộc danh mục sale. Xét theo từng sản phẩm (serial), không phải cả mẫu.',
+ dau:'Thể lệ không ghi riêng cửa hàng hay kênh. Đơn website, Socom: hỏi Marketing trước khi báo khách.',
+ muc:'Mỗi món có mức riêng: giảm % trên tổng giá trị hoặc % trên tiền công. Đơn nhiều món thì cộng số tiền giảm của từng dòng.',gh:'Thể lệ không ghi giới hạn số lần.',
+ han:'Gia hạn từ tháng 12, đến hết 15/02/2027.',
+ no_:['Món ngoài danh mục','Mã cũ SALET12, không dùng nữa'],cong:ALONE,
+ warn:'Nhập mã mới <b>SALET1</b>. Mã cũ SALET12 không dùng nữa.',
+ kt:'Danh sách và mức giảm theo thông báo của Marketing trên 1Office. Cửa hàng trưởng không vào được link thì hỏi ASM.',
+ vd:[['Đơn 2 món đều trong danh mục','cộng số giảm của 2 dòng'],['Đơn không có món nào trong danh mục','máy báo chưa có sản phẩm thuộc chương trình']],
+ op:{ct:'SALE_DANH_MUC_T1_2027',ten:'SALE_DANH_MUC_T1_2027',ma:'SALET1'}},
+{id:'ct14',no:14,g:'ngay',n:'Đồng giá 3 triệu tiền công trang sức 24K',amt:'Công 3tr',per:'tối đa mỗi sản phẩm',mx:['Công','tối đa 3 triệu'],who:['all'],at:['mb','mn','web','so'],win:[['2027-01-01','2027-02-15']],
+ sum:'Trang sức 24K có tiền công trên 3 triệu, khách chỉ trả 3 triệu tiền công',
+ ai:'Mọi khách. Thể lệ không giới hạn nhóm khách.',gi:'Trang sức vàng 24K có tiền công bán niêm yết trên 3.000.000đ mỗi sản phẩm, kể cả sản phẩm gắn đá.',
+ dau:'Thể lệ không ghi riêng cửa hàng hay kênh. Đơn website, Socom: hỏi Marketing trước khi báo khách.',
+ muc:'Số tiền giảm = tiền công bán niêm yết − 3.000.000đ, tính theo từng sản phẩm.',gh:'Thể lệ không ghi giới hạn số lần.',
+ han:'Gia hạn, đến hết 15/02/2027.',
+ no_:['Sản phẩm có tiền công từ 3.000.000đ trở xuống','Trang sức vàng tây'],cong:ALONE,
+ vd:[['Tiền công niêm yết 4.500.000đ','1.500.000đ'],['Tiền công niêm yết 2.800.000đ','không giảm']],
+ op:{ct:'Ưu đãi tiền công TS 24K – tiền công trên 3.000.000đ/sản phẩm chỉ trả 3.000.000đ',ten:'Ưu đãi tiền công TS 24K – tiền công trên 3.000.000đ/sản phẩm chỉ trả 3.000.000đ',go:'Ưu đãi tiền công',ma:'TC24K3TR'}},
+{id:'ct15',no:15,g:'voucher',n:'Đối tác The Coffee House',amt:'TCH',per:'chờ thể lệ',who:['all'],at:[],win:[],sum:'Mới có tên chương trình, chờ thể lệ',ai:'',gi:'',dau:'',muc:'',no_:[],vd:[],cho:1,trong:1,pend:'Marketing mới đưa tên chương trình, chưa có mức ưu đãi, điều kiện và thời gian. Chưa tư vấn cho khách.'}];
 // Đợt pre-order
 const BST=[
 {id:'vs',n:'Ngũ Phúc Vô Sự',open:'2026-12-31',close:'2027-01-18',at:'Cửa hàng và website',hen:'Từ 10/01. Trang sức từ 24/01',ve:'10/01, 17/01, 24/01, 31/01',q:'Khi đợt đã quá 200 sản phẩm: hẹn khách 17/01'},
@@ -140,7 +161,7 @@ const SP=[
 ['tp','Tứ Phương Tụ Lộc, bộ 4 miếng','4 miếng 0,1 chỉ',[['Thanh Long','QTMVV49KD0-612007'],['Bạch Hổ','QTMVV49KD0-612008'],['Chu Tước','QTMVV49KD0-612006'],['Huyền Vũ','QTMVV49KD0-612009']],'2027-01-18','2027-01-18',''],
 ['tp','Charm 24K tứ tượng','Khoảng 0,3 chỉ, 4 mẫu',[['Thanh Long','24CHV49KD0-612003'],['Bạch Hổ','24CHV49KD0-612006'],['Chu Tước','24CHV49KD0-612004'],['Huyền Vũ','24CHV49KD0-612005']],'2027-01-23','2027-01-23','',1]];
 const NOPRE=[['Tứ Phương Tụ Lộc KGB Collection','Không giảm pre-order, không tặng hộp. Có sẵn hàng thì mua ngay vẫn được giảm.'],['Trang sức Thần Tài 24K','Hàng dự kiến về 02/02'],['Tượng 24K, nhẫn kim tiền 24K và 10K, set kim tiền 10K','Hàng dự kiến về 09/01']];
-const RULES=['Mỗi bill chỉ nhận <b>một mức giảm cao nhất</b>, không cộng chương trình, voucher hay ưu đãi hạng thẻ. Thếp lì xì và hộp đựng được tặng thêm.','<b>Hệ thống tự xếp nhóm khách</b> theo SĐT, đếm bill từ 01/01/2026 đến lúc mua, không tính bill năm 2025. Chỉ nhập KHACH27, không phải chọn mức, nên đơn phải có <b>đúng SĐT</b>.','Mua nhiều loại hàng thì <b>tách bill</b>: pre-order lấy CT5 (khách VIP lấy CT12), KGBG cá nhân hoá lấy CT6, còn lại theo nhóm khách.','CT1 đến CT4: <b>1 bill mỗi khách mỗi ngày</b>. Khách Mới chỉ được CT1 hoặc CT2, theo cửa hàng bán.','Vàng tích luỹ, KGBG tính theo chỉ, từ 0,1 chỉ. <b>Nhẫn tròn trơn 24K và vàng miếng SJC không tính là vàng tích luỹ.</b>','Đơn đã áp một chương trình thì hệ thống chặn chương trình thứ hai. Muốn đổi, hoặc sửa đơn sau khi áp, thì <b>huỷ voucher rồi áp lại</b>.','Mã riêng (VIP, PRE50…) gắn với SĐT của khách. Mã chưa dùng <b>vẫn còn cho lần sau</b>, miễn còn hạn.','Huỷ đơn, hoàn tiền pre-order: theo quy định công ty.'];
+const RULES=['Mỗi bill chỉ nhận <b>một mức giảm cao nhất</b>, không cộng chương trình, voucher hay ưu đãi hạng thẻ. Thếp lì xì và hộp đựng được tặng thêm.','<b>Hệ thống tự xếp nhóm khách</b> theo SĐT, đếm bill từ 01/01/2026 đến lúc mua, không tính bill năm 2025. Chỉ nhập KHACH27, không phải chọn mức, nên đơn phải có <b>đúng SĐT</b>.','Mua nhiều loại hàng thì <b>tách bill</b>: pre-order lấy CT5 (khách VIP lấy CT12), KGBG cá nhân hoá lấy CT6, món sale lấy CT13, trang sức 24K tiền công trên 3 triệu lấy CT14, còn lại theo nhóm khách.','CT1 đến CT4: <b>1 bill mỗi khách mỗi ngày</b>. Khách Mới chỉ được CT1 hoặc CT2, theo cửa hàng bán. Đơn đã giảm lúc đặt cọc thì <b>không giảm lại khi ra hoá đơn</b>.','Vàng tích luỹ, KGBG tính theo chỉ, từ 0,1 chỉ. <b>Nhẫn tròn trơn 24K và vàng miếng SJC không tính là vàng tích luỹ.</b>','Đơn đã áp một chương trình thì hệ thống chặn chương trình thứ hai. Muốn đổi, hoặc sửa đơn sau khi áp, thì <b>huỷ voucher rồi áp lại</b>.','Mã riêng (VIP, PRE50…) gắn với SĐT của khách. Mã chưa dùng <b>vẫn còn cho lần sau</b>, miễn còn hạn.','Huỷ đơn, hoàn tiền pre-order: theo quy định công ty.'];
 const LOI=[
 ['KHACH27','Vui lòng nhập mã KHACH27','Để trống ô mã khi chọn KHACH27.','Nhập KHACH27. Khách VIP thì chọn Tet_VIP_2027 và nhập mã riêng.'],
 ['KHACH27','Mã voucher không đúng hoặc không phải của số điện thoại này. Khách không có mã riêng thì nhập KHACH27','Gõ sai mã, hoặc mã VIP không phải của SĐT trên đơn.','Kiểm tra lại mã và SĐT trên đơn. Khách không có mã riêng thì nhập KHACH27.'],
@@ -150,13 +171,15 @@ const LOI=[
 ['PRE50','Mã voucher không đúng, không phải của số điện thoại này hoặc đã bị thu hồi','Sai mã PRE50…, SĐT trên đơn khác SĐT nhận mã, hoặc mã đã bị thu hồi.','Kiểm tra mã và SĐT. Vẫn lỗi thì chụp màn hình gửi nhóm hỗ trợ.'],
 ['PRE50','Voucher nhận hàng cần có món mua thêm từ 1.500.000đ','Tổng các món mua thêm dưới 1.500.000đ.','Thêm món để tổng từ 1.500.000đ, hoặc để khách giữ mã dùng lần sau. Mã chưa bị dùng.'],
 ['PRE50','Khách đã dùng ưu đãi này rồi','Mã PRE50… đã dùng (mã dùng 1 lần), hoặc đang áp ở đơn khác.','Đơn cũ bỏ hoặc làm lại thì huỷ voucher ở đơn cũ, rồi áp lại.'],
-['Mọi mã','Đơn đã áp chương trình khuyến mãi …, mỗi đơn chỉ được giảm giá bởi một CTKM nên không áp thêm mã này','Đơn đã có một chương trình khác.','Chọn 1 mức cao hơn. Muốn đổi thì huỷ voucher đang áp trước.']];
+['Mọi mã','Đơn đã áp chương trình khuyến mãi …, mỗi đơn chỉ được giảm giá bởi một CTKM nên không áp thêm mã này','Đơn đã có một chương trình khác.','Chọn 1 mức cao hơn. Muốn đổi thì huỷ voucher đang áp trước.'],
+['SALET1','Đơn chưa có sản phẩm thuộc chương trình','Không món nào trên đơn nằm trong danh mục sale.','Kiểm tra lại serial trên đơn với danh mục của Marketing. Món ngoài danh mục không giảm theo CT13, xét chương trình khác cho bill này.']];
 const HUY=['Trên Odoo máy tính, mở tab <b>Voucher hệ thống ngoài</b>, bấm <b>Hủy voucher</b>','Odoo hỏi có hoàn voucher và gỡ tiền giảm khỏi phiếu không: bấm <b>Ok</b>','Dòng voucher chuyển sang <b>Đã hoàn</b>, tiền giảm được gỡ, lượt của khách được trả lại','Sửa đơn xong thì áp mã lại từ đầu'];
 const FAQ=[
 ['Hệ thống không áp được mã thì làm gì?','Không hứa với khách. Tra câu báo lỗi ở mục Odoo. Chưa xử lý được thì chụp màn hình lỗi, ghi SĐT khách, gửi nhóm hỗ trợ để hỏi Marketing. Mọi ngoại lệ do Marketing quyết định.'],
 ['Nhẫn tròn trơn và vàng miếng SJC có được giảm không?','Hai loại này không tính là vàng tích luỹ. Khách mua lần đầu, lần hai vẫn được 50.000đ mỗi bill. Khách Quen, khách Thân không được mức giảm theo chỉ.'],
 ['Báo giá trang sức 24K và vàng tây khác nhau thế nào?','Trang sức 24K: tiền vàng (số chỉ × giá vàng thời điểm mua) cộng tiền công. Khuyến mãi trang sức 24K thường giảm vào tiền công. Trang sức vàng tây: giá trọn gói cả sản phẩm, không tách tiền vàng và tiền công.'],
-['Trang sức đang được giảm gì?','Khách Mới được 50.000đ mỗi bill (CT1 hoặc CT2), cả 24K và vàng tây. Mức Khách Quen, Khách Thân chỉ tính cho vàng tích luỹ và KGBG. Các CTKM tháng 1–3 chưa có mức giảm riêng vào tiền công.'],
+['Trang sức đang được giảm gì?','Có ba mức, mỗi bill chỉ lấy một mức cao nhất. Món trong danh mục sale: giảm theo từng món (CT13, mã SALET1). Trang sức 24K có tiền công trên 3.000.000đ: khách chỉ trả 3.000.000đ tiền công (CT14, mã TC24K3TR). Khách Mới: 50.000đ mỗi bill (CT1, CT2). CT13 và CT14 đến hết 15/02.'],
+['Khách đặt cọc đã được giảm, lúc lấy hàng có giảm nữa không?','Không. Đơn đã giảm lúc đặt cọc thì không giảm tiếp khi ra hoá đơn. Báo rõ với khách ngay lúc nhận cọc.'],
 ['Làm sao biết khách là Mới, Quen hay Thân?','Nhập số điện thoại khách, hệ thống tự nhận nhóm theo số bill từ 01/01/2026: 0–1 bill là Mới, 2–4 bill là Quen, từ 5 bill là Thân.'],
 ['Khách vừa mua xong thì bao lâu lên nhóm mới?','Số bill cập nhật sau khi hoàn thành đơn, khoảng 10–15 phút.'],
 ['Khách mới mua bill 1, bill 2, bill 3 thì hưởng gì?','Bill 1 và bill 2 vẫn hưởng mức Khách Mới (CT1 hoặc CT2). Đến bill 3, khách đã có 2 bill nên chuyển sang Khách Quen (CT3). Đến bill 6, khách đã có 5 bill nên chuyển sang Khách Thân (CT4).'],
@@ -172,7 +195,7 @@ const FAQ=[
 ['Sau ngày 18/01 khách còn pre-order được không?','Không. Cả ba bộ sưu tập đóng pre-order hết ngày 18/01. Từ 19/01, mẫu nào có sẵn thì bán theo mức mua ngay. Riêng Tứ Phương Tụ Lộc mở thêm 06–10/02, chỉ trên website, nhận hàng từ 15/02.']];
 // Lịch chạy: [nhóm, [[tên, chương trình mở khi chạm, màu, [[từ, đến, chữ trên thanh, nhạt?]]]]]
 const CAL=[
-['Mua ngay',[['CT1. Khách Mới miền Bắc, website','ct1','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT2. Khách Mới TP.HCM','ct2','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT3. Khách Quen','ct3','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT4. Khách Thân','ct4','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT6. KGBG cá nhân hoá','ct6','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]]]],
+['Mua ngay',[['CT1. Khách Mới miền Bắc, website','ct1','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT2. Khách Mới TP.HCM','ct2','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT3. Khách Quen','ct3','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT4. Khách Thân','ct4','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT6. KGBG cá nhân hoá','ct6','ngay',[['2027-01-01','2027-02-28','01/01–28/02']]],['CT13. Sale theo danh mục','ct13','ngay',[['2027-01-01','2027-02-15','01/01–15/02']]],['CT14. Tiền công 24K','ct14','ngay',[['2027-01-01','2027-02-15','01/01–15/02']]]]],
 ['Pre-order Tết Thần Tài',[['CT5. Hạn áp ưu đãi','ct5','pre',[['2026-12-31','2027-01-18','31/12–18/01'],['2027-02-06','2027-02-10','06–10/02, chỉ website']]],['CT5. Ngũ Phúc Vô Sự','ct5','pre',[['2026-12-31','2027-01-18','31/12–18/01']]],['CT5. Dương Dương Cát Lộc','ct5','pre',[['2027-01-08','2027-01-18','08–18/01']]],['CT5. Tứ Phương Tụ Lộc','ct5','pre',[['2027-01-08','2027-01-18','08–18/01'],['2027-02-06','2027-02-10','06–10/02, chỉ website']]],['CT12. Khách VIP, mẫu Tết','ct12','pre',[['2026-12-31','2027-02-28','31/12–28/02, gồm cả mua trực tiếp']]]]],
 ['Nhận hàng pre-order',[['Ngũ Phúc Vô Sự','pre-order','nhan',[['2027-01-10','2027-01-31','10–31/01']]],['Dương Dương Cát Lộc','pre-order','nhan',[['2027-01-15','2027-01-22','15–22/01, charm 23/01']]],['Tứ Phương Tụ Lộc','pre-order','nhan',[['2027-01-18','2027-01-23','18–23/01'],['2027-02-15','2027-02-15','15/02, đợt Tết']]]]],
 ['Voucher và quà',[['CT7. Voucher bán thêm','ct7','voucher',[['2027-01-10','2027-02-28','10/01–28/02']]],['CT8. Voucher App Sổ Vàng','ct8','voucher',[['2027-01-20','2027-02-28','Đăng ký 20/01–28/02'],['2027-03-01','2027-03-31','Chỉ dùng mã, đến 31/03',1]]],['CT9. Voucher tháng 3','ct9','voucher',[['2027-03-01','2027-03-31','01–31/03']]],['CT10. Thếp lì xì','ct10','qua',[['2027-01-10','2027-02-10','10/01–10/02']]],['CT11. Hộp tứ phương','ct11','qua',[['2027-01-08','2027-03-31','Từ 08/01, đến khi có thông báo mới']]]]],
