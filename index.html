@@ -178,6 +178,11 @@ html,body,a,button,label,input,summary,.nb,.num,.qq{touch-action:manipulation}bu
 .now b small.ng{color:#8a5a00;font-weight:500;font-size:13px}
 @media(max-width:899px){.hero.s{padding:8px 0}.hero.s .find{height:46px}.hd.dau{margin:10px 0 6px}.hd.dau h1,.hd.dau h2{font-size:21px;white-space:nowrap}.now a{padding:5px 8px 6px}}@media(max-width:359px){.now a{padding:5px 6px}.hd.dau h1,.hd.dau h2{font-size:19px}.hd.dau span{font-size:12px}}
 @media(max-width:380px){.now{gap:5px}.hero.s{padding:7px 0}}
+/* tóm tắt */
+.xtt{margin:-8px 0 -1px auto;background:var(--red);color:#fff;text-decoration:none;font-weight:500;font-size:14.5px;min-height:36px;padding:0 13px;display:flex;align-items:center;position:relative}.xtt:after{content:'';position:absolute;inset:-5px 0}
+.tth{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin-bottom:10px}.tth a{color:var(--red);text-underline-offset:3px;padding:8px 0}
+.tom{border-top:1px solid var(--line);padding:13px 0 14px}.tom h3{margin:0;font:600 17px/1.35 Lx;display:flex;gap:2px 12px;justify-content:space-between;flex-wrap:wrap}.tom h3 a{color:var(--red);text-decoration:none}.tom h3 span{font-weight:400;font-size:14.5px;color:var(--mut)}.tom p{margin-top:4px;font-size:16px;line-height:1.5}.tom .cc{color:#8a5a00;font-weight:500;font-size:14.5px}.tmm{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px}.tmm button,.tmm span{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 11px;border:1px solid var(--champ);background:#fff;font-size:15px;color:var(--ink)}.tmm b{font-weight:600;color:var(--red)}
+@media(min-width:900px){.toms{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}}
 </style></head><body>
 <header id="top"><div class="w"><a class="brand" href="#tra-cuu" style="text-decoration:none">Bảo Tín Mạnh Hải<small>CTKM Guide</small></a>
 <nav id="nav" aria-label="Điều hướng chính"><a href="#tra-cuu"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Tra nhanh</a><a href="#tra-ma"><svg class="i" viewBox="0 0 24 24"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M8 8v8M12 8v8M16 8v8"/></svg>Tra mã</a><a href="#tinh"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 12h2m4 0h2M8 16h2m4 0h2"/></svg>Nhiều món</a><a href="#pre-order"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16v12H4zM3 5h18v4H3zM12 5v16"/></svg>Pre-order</a><a href="#odoo"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>Odoo</a><a href="#cam-nang"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7l1 1 1-1h7v15h-7l-1 1-1-1H4zM12 5v15"/></svg>Cẩm nang</a></nav></div></header>
@@ -598,8 +603,34 @@ const bump=b=>{const d=b.dataset;
 const rowP=p=>{const s=status(p);return`<a class="pr g-${p.g}" href="#${p.id}"><b>${p.amt}</b><span><strong>CT${p.no}. ${p.n}</strong><small>${p.sum}</small></span><span class="st ${p.cho?'cho':s[0]}">${p.trong?s[1]:p.cho?(s[0]==='soon'?s[1]+', chờ cài hệ thống':'Chờ cài hệ thống'):s[1]}</span></a>`};
 // Chương trình đang chạy và sắp chạy tính theo hôm nay, xếp đầu trang Tra nhanh
 const TEN={ct1:['Khách Mới miền Bắc','/bill'],ct2:['Khách Mới TP.HCM','/bill, chỉ'],ct3:['Khách Quen','/chỉ'],ct4:['Khách Thân','/chỉ'],ct5:['Pre-order Tết','/bill'],ct6:['KGBG cá nhân hoá','/món'],ct7:['Voucher PRE50','/bill'],ct8:['App Sổ Vàng','/bill'],ct9:['Voucher tháng 3','/chỉ'],ct10:['Thếp lì xì','/bill'],ct11:['Hộp tứ phương','/bộ'],ct12:['VIP mua mẫu Tết','/bill'],ct13:['Sale danh mục','/món'],ct14:['Tiền công 24K','','Công 3tr'],ct15:['Coffee House','']};
-const luoi=(t,f,h)=>{const l=P.filter(f).sort((a,b)=>h==='h1'?0:(a.win[0]?.[0]||'9').localeCompare(b.win[0]?.[0]||'9'));return l.length?`<div class="hd dau"><${h}>${t}</${h}><span>${h==='h1'?l.length+' chương trình':'* chưa cài hệ thống'}</span></div><div class="now">${l.map(p=>{const s=status(p),[n,u,a]=TEN[p.id];return`<a class="g-${p.g}" href="#${p.id}"><b>${a||p.amt}<small${h==='h1'?'':' class="ng"'}>${h==='h1'?u:p.trong?'chờ':s[0]==='soon'?dm((p.win.find(w=>w[0]>TODAY)||p.win[0])[0])+(p.cho?'*':''):'chờ*'}</small></b><strong>CT${p.no}. ${n}</strong></a>`}).join('')}</div>`:''};
-const dauTrang=()=>luoi('Đang áp dụng',p=>!p.cho&&status(p)[0]==='run','h1')+luoi('Sắp áp dụng',p=>p.cho?status(p)[0]!=='end':status(p)[0]==='soon','h2');
+const luoi=(t,f,h)=>{const l=P.filter(f).sort((a,b)=>h==='h1'?0:(a.win[0]?.[0]||'9').localeCompare(b.win[0]?.[0]||'9'));return l.length?`<div class="hd dau"><${h}>${t}</${h}>${h==='h1'?'<a class="xtt" href="#tom-tat">Xem tóm tắt</a>':'<span>* chưa cài hệ thống</span>'}</div><div class="now">${l.map(p=>{const s=status(p),[n,u,a]=TEN[p.id];return`<a class="g-${p.g}" href="#${p.id}"><b>${a||p.amt}<small${h==='h1'?'':' class="ng"'}>${h==='h1'?u:p.trong?'chờ':s[0]==='soon'?dm((p.win.find(w=>w[0]>TODAY)||p.win[0])[0])+(p.cho?'*':''):'chờ*'}</small></b><strong>CT${p.no}. ${n}</strong></a>`}).join('')}</div>`:''};
+const dangC=p=>!p.cho&&status(p)[0]==='run',sapC=p=>p.cho?status(p)[0]!=='end':status(p)[0]==='soon';
+const dauTrang=()=>luoi('Đang áp dụng',dangC,'h1')+luoi('Sắp áp dụng',sapC,'h2');
+// Trang Tóm tắt: mọi chương trình hiện sẵn, không phải bấm. [tên, thời gian, nội dung, cách nhập khi gửi tin]
+const TOM={
+ct1:['Khách Mới miền Bắc, website','1/1-28/2','Khách có 0-1 bill tính từ 1/1/2026: giảm 50.000đ/bill cho hoá đơn trên 100.000đ, tất cả các loại hàng, mua ngay hoặc cọc tích trữ.','Mã KHACH27'],
+ct2:['Khách Mới TP.HCM','1/1-28/2','Điều kiện như CT1. Giảm 50.000đ/bill, hoặc 50.000đ/chỉ với vàng tích luỹ, KGBG, lấy mức cao hơn.','Mã KHACH27'],
+ct3:['Khách Quen','1/1-28/2','Khách có 2-4 bill: giảm 50.000đ/chỉ vàng tích luỹ, KGBG từ 0,1 chỉ, không giới hạn số chỉ. Không áp dụng nhẫn tròn trơn, SJC, trang sức.','Mã KHACH27'],
+ct4:['Khách Thân','1/1-28/2','Khách có từ 5 bill: giảm 100.000đ/chỉ vàng tích luỹ, KGBG. Điều kiện như CT3.','Mã KHACH27'],
+ct5:['Pre-order Tết Thần Tài','','Giảm 100.000đ/bill đơn cọc, khách thanh toán đủ. Vô Sự nhận đặt 31/12-18/1; Cát Lộc, Tứ Phương 8/1-18/1 (Tứ Phương mở thêm 6/2-10/2 trên website). Vàng và trang sức tách 2 đơn.','Mã TET2027'],
+ct6:['KGBG cá nhân hoá','1/1-28/2','Giảm 150.000đ/sản phẩm cho 2 mẫu 1 chỉ Long Phụng và Khai Sinh. Có hàng khác thì tách bill.','Không cần mã, chọn KGBG_canhan_hoa ở Áp dụng CTKM'],
+ct7:['Khách pre-order ra nhận hàng','10/1-28/2','Mua thêm từ 1.500.000đ được giảm 50.000đ, mỗi khách 1 lần.','Dùng mã riêng PRE50... của khách'],
+ct8:['Voucher App Sổ Vàng','20/1-31/3','Khách đăng ký App lần đầu từ 20/1 đến 28/2: voucher 100.000đ cho bill lần sau, kèm mã The Coffee House.',''],
+ct9:['Voucher tháng 3','1/3-31/3','Khách có bill trong 1/1-28/2: giảm 80.000đ/chỉ Kim Gia Bảo tích luỹ cho 1 bill trong tháng 3. Không tính KGBG.',''],
+ct10:['Tặng thếp lì xì','10/1-10/2','Khách pre-order Tết Thần Tài ra cửa hàng nhận hàng: tặng 1 thếp lì xì mỗi bill, hết quà thì dừng.',''],
+ct11:['Hộp đựng bộ tứ phương','từ 8/1','Đặt trước đủ 4 món Tứ Phương Tụ Lộc trong một đơn: tặng 1 hộp đựng mỗi bộ. Không áp dụng KGB Collection.',''],
+ct12:['Khách VIP mua mẫu Tết','31/12-28/2','Khách có mã riêng nhận qua Zalo: giảm 150.000đ/bill có ít nhất 1 món BST Tết Thần Tài, mua ngay hoặc đặt trước theo lịch CT5, dùng nhiều bill. Không dùng KHACH27.','Dùng mã riêng BTMH... của khách'],
+ct13:['Sale theo danh mục','1/1-15/2','Giảm theo từng sản phẩm trong danh mục Mer, tính % tổng giá trị hoặc % tiền công.','Mã SALET1 (mã cũ SALET12 không dùng nữa)'],
+ct14:['Tiền công 24K','1/1-15/2','Trang sức 24K có tiền công trên 3.000.000đ/sản phẩm: giảm phần vượt, khách trả 3.000.000đ tiền công.','Mã TC24K3TR'],
+ct15:['Đối tác The Coffee House','','Mới có tên chương trình, chưa có thể lệ. Chưa tư vấn cho khách.','']};
+const LUUY='Các mức giảm không cộng với nhau, mỗi bill chỉ lấy 1 mức cao nhất. Kiểm tra đúng SĐT khách trước khi áp mã. Đơn đã giảm lúc cọc thì không giảm lại khi ra hoá đơn.';
+function tomTat(){
+ const chay=P.filter(dangC),sap=P.filter(sapC),d=dm(TODAY),
+ tin=`CTKM cập nhật ngày ${d}:\n\n`+[...chay,...sap.filter(p=>!p.cho)].map((p,i)=>{const[n,t,x,m]=TOM[p.id];return`${i+1}. CT${p.no} ${n}${t?` (${t})`:''}: ${x}${m?' '+m:''}`}).join('\n\n')+`\n\nLưu ý: ${LUUY}\n\nTra cứu nhanh và xem thao tác tại: https://whiski1011.github.io/Ctkmbtmh/`,
+ the=p=>{const[n,t,x]=TOM[p.id],o=p.op,c=(h,v)=>`<button data-copy="${esc(v)}">${h} <b>${v}</b>${IC.copy}</button>`,ma=o?(o.ct!==o.ma&&o.ct.length<25?c('Chọn',o.ct):'')+(o.ma?c('Mã',o.ma):`<span>Mã ${p.id==='ct7'?'PRE50…':'BTMH…'} của khách</span>`):p.copy?c('Chọn',p.copy[0][1]):'';
+  return`<article class="tom"><h3><a href="#${p.id}">CT${p.no}. ${n}</a>${t?`<span>${t.replace('-','–')}</span>`:''}</h3><p>${x}</p>${p.cho&&!p.trong?'<p class="cc">Chưa cài hệ thống, chưa hứa với khách.</p>':ma?`<div class="tmm">${ma}</div>`:''}</article>`},
+ nh=(t,l)=>l.length?`<div class="hd"><h2>${t}</h2><span>${l.length} chương trình</span></div><div class="toms">${l.map(the).join('')}</div>`:'';
+ $('#view').innerHTML=`<div class="w pg"><div class="tth"><h1>Tóm tắt chương trình</h1><a href="#tra-cuu">Về Tra nhanh</a></div><button class="cta" data-copy="${esc(tin)}" data-m="Đã sao chép, dán vào Zalo để gửi">${IC.copy} Sao chép gửi Zalo</button>${nh('Đang áp dụng',chay)}<p class="note w8" style="margin-top:16px">${LUUY}</p>${nh('Sắp áp dụng',sap)}</div>`}
 function results(){
  $('#clr').hidden=!F.q;const L=$('#list');
  if(F.q){const l=P.filter(p=>hit(p.key,F.q)),sp=SP.filter(s=>hit(spKey(s),F.q));
@@ -760,15 +791,15 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('button');if(!t
  else if(t.id==='tthem'){T.n+=40;traKq()}
  else if(t.dataset.tl!==undefined){T.l=t.dataset.tl;T.n=20;if(T.q&&dung(T.q))T.q='';const x=$('.bar').scrollLeft;traMa();$('.bar').scrollLeft=x}
  else if(t.dataset.tma){const d=TX.find(y=>y.b===t.dataset.tma),s=t.nextElementSibling;if(s?.classList.contains('tk'))s.remove();else{document.querySelectorAll('.tl .tk').forEach(y=>y.remove());t.insertAdjacentHTML('afterend',theMa(d))}}});
-const V={'tra-cuu':home,tinh,'pre-order':pre,'tu-van':tuvan,odoo:maloi,app:maloi,'tra-ma':traMa,'cam-nang':cam};let cur='',lastY=0;
+const V={'tra-cuu':home,'tom-tat':tomTat,tinh,'pre-order':pre,'tu-van':tuvan,odoo:maloi,app:maloi,'tra-ma':traMa,'cam-nang':cam};let cur='',lastY=0;
 function route(){
  dongQuet();
  const h=location.hash.slice(1).replace(/^(ma-loi|demo)$/,'odoo'),v=V[h]?h:'tra-cuu',o=v==='tra-cuu'&&(by[h]||/^(gold|dat|nt|ts24|tsvt|cn|tet|tetn)-(moi|quen|than|vip)$/.test(h))?h:'',same=cur==='tra-cuu'&&v===cur;
  if(o!==open&&!(open.split('-')[0]===o.split('-')[0]))Q=1;open=o;
  if(same)panel();else{document.body.style.overflow='';if(v==='odoo'||v==='app'){MAY=v==='app'?'app':'may';try{localStorage.setItem('ctkm-may',MAY)}catch{}}V[v]();cur=v;scrollTo(0,v==='tra-cuu'?lastY:0);}
  if(o&&!wide())$('#pn').focus({preventScroll:true});
- document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+(v==='tu-van'?'pre-order':v==='app'?'odoo':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- document.title=(by[o]?`CT${by[o].no}. ${by[o].n}`:{tinh:'Tính nhiều món','pre-order':'Pre-order','tu-van':'Tư vấn và chốt đơn',odoo:'Thao tác Odoo',app:'Thao tác Odoo trên điện thoại','tra-ma':'Tra mã, tra tồn','cam-nang':'Cẩm nang'}[v]||'Tra nhanh')+' | BTMH CTKM Guide'}
+ document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+(v==='tu-van'?'pre-order':v==='app'?'odoo':v==='tom-tat'?'tra-cuu':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.title=(by[o]?`CT${by[o].no}. ${by[o].n}`:{tinh:'Tính nhiều món','pre-order':'Pre-order','tu-van':'Tư vấn và chốt đơn',odoo:'Thao tác Odoo',app:'Thao tác Odoo trên điện thoại','tra-ma':'Tra mã, tra tồn','tom-tat':'Tóm tắt chương trình','cam-nang':'Cẩm nang'}[v]||'Tra nhanh')+' | BTMH CTKM Guide'}
 addEventListener('scroll',()=>{if(cur==='tra-cuu')lastY=scrollY},{passive:true});addEventListener('resize',()=>{if(cur==='tra-cuu')document.body.style.overflow=open&&!wide()?'hidden':''});
 let tt;const toast=m=>{const t=$('#ts');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
 async function copy(t,m){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return toast('Không sao chép được, hãy gõ tay: '+t)}toast(m||'Đã sao chép '+t)}
