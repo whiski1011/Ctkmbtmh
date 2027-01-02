@@ -40,21 +40,22 @@ const buoc=(p,gon)=>{const o=p.op;if(!p.don)return ol(OP[MAY](o),HINH[MAY](o),go
  if(MAY==='app')return`<p class="note w8 lo">Hàng mã đuôi -001: trên App vào <b>Chọn nhanh sản phẩm</b>, chọn <b>Pre-order Tết 2027</b>. Chưa thấy thì đăng xuất rồi đăng nhập lại. Trang sức làm đơn chế tác trên Odoo máy tính. <a href="#odoo" data-go="may">Xem bước trên Odoo</a></p><p class="lot">Trên App, màn chọn khuyến mãi làm như sau:</p>${ol(OP.app(o),HINH.app(o),gon)}`;
  const l=p.don.includes(LD)?LD:'tt';
  return`<div class="lo" role="group" aria-label="Loại đơn">${p.don.map(k=>`<button data-lo="${k}" class="${l===k?'on':''}" aria-pressed="${l===k}"><b>${LDON[k][0]}</b><small>${LDON[k][1]}</small></button>`).join('')}</div>${l==='ban'?'':`<p class="lot">${l==='tt'?'Hàng theo số lượng: miếng vàng, thẻ, lì xì, móc treo. Dùng <b>mã đuôi -001</b>.':'Trang sức theo serial: charm, mini charm, mặt dây, Dê Xỏ, Dê Treo, Thần Tài. Dùng <b>mã mẫu, không có -001</b>.'} Khách đặt cả hai loại thì tách hai đơn.</p>`}${ol(buocDon(o,l),hinhDon(o,l),gon)}`};
-function ops(p){const o=p.op;
- if(o)return`${skuRow('Chọn chương trình',o.ct,1)}${o.ma?skuRow('Nhập mã',o.ma,1):''}${p.vcNote?`<p class="mut" style="margin-top:8px">${p.vcNote}</p>`:''}
- <div class="may" role="group" aria-label="Thiết bị lên đơn">${[['may','Odoo máy tính'],['app','App HRM POS']].map(x=>`<button class="ch${MAY===x[0]?' on':''}" data-may="${x[0]}" aria-pressed="${MAY===x[0]}">${x[1]}</button>`).join('')}</div>${buoc(p,1)}
+const maNhap=p=>{const o=p.op;return o?`${skuRow('Chọn chương trình',o.ct,1)}${o.ma?skuRow('Nhập mã',o.ma,1):''}${p.vcNote?`<p class="mut" style="margin-top:8px">${p.vcNote}</p>`:''}`:(p.copy||[]).map(c=>skuRow(c[0],c[1],1)).join('')+(p.ghi?`<p style="margin-top:8px">${p.ghi}</p>`:'')};
+function ops(p){
+ if(p.op)return`<div class="may" role="group" aria-label="Thiết bị lên đơn">${[['may','Odoo máy tính'],['app','App HRM POS']].map(x=>`<button class="ch${MAY===x[0]?' on':''}" data-may="${x[0]}" aria-pressed="${MAY===x[0]}">${x[1]}</button>`).join('')}</div>${buoc(p,1)}
  <a class="cta r" href="#${MAY==='may'?'odoo':'app'}">Máy báo lỗi, huỷ voucher</a>`;
- return(p.copy||[]).map(c=>skuRow(c[0],c[1],1)).join('')+(p.ghi?`<p style="margin:10px 0 14px">${p.ghi}</p>`:'')+(p.hd||[]).map(h=>ol(h.s,HINH.kgbg(),1)).join('')}
+ return(p.hd||[]).map(h=>ol(h.s,HINH.kgbg(),1)).join('')}
 // Thông tin đầy đủ của một chương trình, dùng chung cho mọi lối vào
 function info(p,top){
  if(p.trong)return top+`<p class="note w8" style="margin-top:16px">${p.pend}</p>`;
  const s=status(p),li=(ic,c,x)=>`<li class="${c}">${ic}<span>${x}</span></li>`,row=(t,v)=>v?`<div><dt>${t}</dt><dd>${v}</dd></div>`:'';
- return`${top}${p.pend?`<p class="note w8">${p.pend}</p>`:''}${p.warn?`<p class="note">${p.warn}</p>`:''}
- ${p.op||p.hd?`<section class="blk"><h2>Nhập trên hệ thống</h2>${ops(p)}</section>`:''}
- <section class="blk"><h2>Kiểm tra điều kiện</h2><ul class="ck">${li(IC.ok,'y',p.ai)}${li(IC.ok,'y',p.gi)}${li(IC.ok,'y',p.dau)}${p.no_.map(x=>li(IC.x,'n','Không áp dụng: '+x)).join('')}</ul>${p.kt||p.kl?`<p class="mut" style="margin-top:8px">${[p.kt,p.kl].filter(Boolean).join(' ')}</p>`:''}
+ const tt=p.op||p.hd;
+ return`${top}${p.pend?`<p class="note w8">${p.pend}</p>`:''}${tt?`<section class="blk"><h2>Nhập trên hệ thống</h2>${maNhap(p)}<button class="toi" data-toi>Xem các bước thao tác</button></section>`:''}
+ <section class="blk"><h2>Thông tin chương trình</h2><dl class="fa">${row('Chương trình',`CT${p.no}. ${p.n}`)}${row('Mức ưu đãi',p.muc)}${row('Thời gian',range(p.win)+' ('+s[1].toLowerCase()+')')}${row('Thời hạn',p.han)}${row('Giới hạn',p.gh)}${row('Cộng với CTKM khác',p.cong)}</dl>
+ <h3>Ví dụ</h3><ul class="vd">${p.vd.map(v=>`<li><span>${v[0]}</span><b>${v[1]}</b></li>`).join('')}</ul></section>
+ <section class="blk"><h2>Điều kiện áp dụng</h2>${p.warn?`<p class="note">${p.warn}</p>`:''}<ul class="ck">${li(IC.ok,'y',p.ai)}${li(IC.ok,'y',p.gi)}${li(IC.ok,'y',p.dau)}${p.no_.map(x=>li(IC.x,'n','Không áp dụng: '+x)).join('')}</ul>${p.kt||p.kl?`<p class="mut" style="margin-top:8px">${[p.kt,p.kl].filter(Boolean).join(' ')}</p>`:''}
  ${p.sku?`<h3>Mã sản phẩm</h3>${p.sku.map(x=>skuRow(x[0],x[1])).join('')}`:''}${/ct5|ct10|ct11|ct12/.test(p.id)?'<a class="cta r" href="#pre-order">Tra mẫu và ngày nhận hàng</a>':''}</section>
- <section class="blk"><h2>Thông tin đầy đủ</h2><dl class="fa">${row('Chương trình',`CT${p.no}. ${p.n}`)}${row('Mức ưu đãi',p.muc)}${row('Thời gian',range(p.win)+' ('+s[1].toLowerCase()+')')}${row('Thời hạn',p.han)}${row('Giới hạn',p.gh)}${row('Cộng với CTKM khác',p.cong)}</dl>
- <h3>Ví dụ</h3><ul class="vd">${p.vd.map(v=>`<li><span>${v[0]}</span><b>${v[1]}</b></li>`).join('')}</ul></section>`}
+ ${tt?`<section class="blk" id="tts"><h2>Các bước thao tác</h2>${ops(p)}</section>`:''}`}
 let Q=1,open='';
 const WHY={moi:'có 0–1 hoá đơn từ đầu năm 2026',quen:'đã có 2–4 hoá đơn từ đầu năm 2026',than:'đã có từ 5 hoá đơn từ đầu năm 2026'};
 function say(r,w,t,p){const q=Q.toLocaleString('vi-VN'),v=vnd(t.v);
@@ -92,7 +93,7 @@ function answer(r,w){
 // Trang sức: nhắc thêm sale theo danh mục và đồng giá tiền công
 const saleBox=(r,id)=>!isTS(r)||!SL()?'':`<div class="cmp"><h3>Mức khác cho trang sức, chỉ lấy một mức cao nhất</h3>${r==='ts24'&&id!=='ct14'?'<a href="#ct14"><span>Tiền công trên 3.000.000đ</span><b class="hi">khách chỉ trả 3.000.000đ tiền công</b></a>':''}${id!=='ct13'?'<a href="#ct13"><span>Món trong danh mục sale</span><b class="hi">giảm theo từng món, mã SALET1</b></a>':''}<a href="#tra-ma"><span>Hàng giảm giá còn tồn</span><b>tra mã hoặc quét tem</b></a></div>`;
 const headP=p=>`<div class="ans"><p class="ctx">CT${p.no}. ${p.n}</p><p class="tot">${p.amt}</p><p class="mut">${p.per}</p><p style="margin-top:8px">${p.sum}.</p></div>`;
-const HINT=`<div class="ans hint"><h2>Chọn một ô trong bảng</h2><p>Mức giảm, câu nói với khách, mã nhập máy và điều kiện sẽ hiện ở đây.</p><ol class="rl">${RULES.slice(0,3).map(x=>`<li><span>${x}</span></li>`).join('')}</ol></div>`;
+const HINT=`<div class="ans hint"><h2>Chọn chương trình hoặc một ô trong bảng</h2><p>Mức giảm, câu nói với khách, mã nhập máy và điều kiện sẽ hiện ở đây.</p><ol class="rl">${RULES.slice(0,3).map(x=>`<li><span>${x}</span></li>`).join('')}</ol></div>`;
 const wide=()=>innerWidth>=900;
 function panel(keep){
  const el=$('#pn');if(!el)return;const m=/^(gold|dat|nt|ts24|tsvt|cn|tet|tetn)-(moi|quen|than|vip)$/.exec(open),y=el.scrollTop,ty=!!open&&!wide();
@@ -108,14 +109,17 @@ const bump=b=>{const d=b.dataset;
  if(d.q){const n=+d.q,st=!open.startsWith('cn')&&(Q<1||(Q===1&&n<0))?.1:1;qty(Q+n*st)}
  else{S[d.n]=Math.max(0,Math.round((S[d.n]+ +d.d)*100)/100);$('#n-'+d.n).value=String(S[d.n]).replace('.',',');out()}};
 const rowP=p=>{const s=status(p);return`<a class="pr g-${p.g}" href="#${p.id}"><b>${p.amt}</b><span><strong>CT${p.no}. ${p.n}</strong><small>${p.sum}</small></span><span class="st ${p.cho?'cho':s[0]}">${p.trong?s[1]:p.cho?(s[0]==='soon'?s[1]+', chờ cài hệ thống':'Chờ cài hệ thống'):s[1]}</span></a>`};
+// Chương trình đang chạy hôm nay, xếp đầu trang Tra nhanh
+const TEN={ct1:'Khách Mới miền Bắc, website',ct2:'Khách Mới TP.HCM',ct3:'Khách Quen',ct4:'Khách Thân',ct5:'Pre-order Tết Thần Tài',ct6:'KGBG cá nhân hoá',ct7:'Nhận hàng, mua thêm',ct12:'Khách VIP, mẫu Tết',ct13:'Sale theo danh mục',ct14:'Tiền công 24K'};
+const dangChay=()=>{const l=P.filter(p=>!p.cho&&status(p)[0]==='run');return l.length?`<div class="hd dau"><h1>Đang áp dụng</h1><span>${l.length} chương trình</span></div><div class="tiles now">${l.map(p=>`<a class="ti g-${p.g}" href="#${p.id}"><small>CT${p.no}</small><strong>${TEN[p.id]||p.n}</strong><b>${p.amt}</b><small>${p.per}</small></a>`).join('')}</div>`:''};
 function results(){
  $('#clr').hidden=!F.q;const L=$('#list');
  if(F.q){const l=P.filter(p=>hit(p.key,F.q)),sp=SP.filter(s=>hit(spKey(s),F.q));
   L.innerHTML=(l.length?`<div class="hd"><h2>Chương trình</h2><span>${l.length} kết quả</span></div><div class="prs">${l.map(rowP).join('')}</div>`:'')+(sp.length?`<div class="hd"><h2>Mẫu pre-order</h2><span>${sp.length} mẫu</span></div><div class="grid g2">${sp.map(spCard).join('')}</div>`:'')||'<div class="none" style="margin-top:22px">Không tìm thấy chương trình hoặc mã sản phẩm phù hợp.</div>'}
- else L.innerHTML=`<div class="mh"><h1>Khách nào, mua gì?</h1><label>Ngày <input class="date" id="d" type="date" value="${S.date}" min="2026-12-31" max="2027-03-31"></label></div>${matrix()}
+ else L.innerHTML=`${dangChay()}<div class="mh"><h2>Khách nào, mua gì?</h2><label>Ngày <input class="date" id="d" type="date" value="${S.date}" min="2026-12-31" max="2027-03-31"></label></div>${matrix()}
  <div class="go"><a href="#odoo" data-go="may"><b>Odoo máy tính</b><small>thao tác lên đơn</small></a><a href="#app" data-go="app"><b>Odoo điện thoại</b><small>App HRM POS</small></a></div>
  <div class="hd"><h2>Voucher, khách VIP và quà tặng</h2></div><div class="tiles">${[['ct7','Mã PRE50','nhận hàng, mua thêm'],['ct8','App Sổ Vàng','đăng ký lần đầu'],['ct9','Voucher tháng 3','Kim Gia Bảo tích luỹ'],['ct12','Khách VIP','mẫu Tết Thần Tài'],['ct10','Thếp lì xì','nhận hàng pre-order'],['ct11','Hộp tứ phương','đủ bộ 4 món']].map(x=>`<a class="ti g-${by[x[0]].g}" href="#${x[0]}"><b>${by[x[0]].amt}</b><strong>${x[1]}</strong><small>${x[2]}</small></a>`).join('')}</div>
- ${[['Đang áp dụng',p=>!p.cho&&status(p)[0]==='run'],['Sắp áp dụng',p=>p.cho?status(p)[0]!=='end':status(p)[0]==='soon'],['Đã kết thúc',p=>status(p)[0]==='end']].map(([t,f])=>{const l=P.filter(f);return l.length?`<div class="hd"><h2>${t}</h2><span>${l.length} chương trình</span></div><div class="prs">${l.map(rowP).join('')}</div>`:''}).join('')}`;
+ ${[['Sắp áp dụng',p=>p.cho?status(p)[0]!=='end':status(p)[0]==='soon'],['Đã kết thúc',p=>status(p)[0]==='end']].map(([t,f])=>{const l=P.filter(f);return l.length?`<div class="hd"><h2>${t}</h2><span>${l.length} chương trình</span></div><div class="prs">${l.map(rowP).join('')}</div>`:''}).join('')}`;
  panel(1)}
 function home(){
  $('#view').innerHTML=`<section class="hero s"><div class="w"><label class="find">${IC.find}<input id="q" type="search" placeholder="Tìm tên, sản phẩm, mã SKU" aria-label="Tìm kiếm" value="${esc(F.q)}" autocomplete="off"><button id="clr" aria-label="Xoá tìm kiếm">${IC.x}</button></label>
@@ -303,6 +307,7 @@ document.addEventListener('click',e=>{const t=e.target,b=t.closest('button');
  else if(d.qs)qty(+d.qs);
  else if(b.id==='clr'){F.q='';$('#q').value='';results();$('#q').focus()}
  else if(d.lo){LD=d.lo;if(cur==='tra-cuu')panel(1);else thaotac()}
+ else if(d.toi!==undefined)$('#tts').scrollIntoView({behavior:'smooth',block:'start'});
  else if(d.may){MAY=d.may;try{localStorage.setItem('ctkm-may',MAY)}catch{}if(cur==='tra-cuu')panel(1);else thaotac()}
  else if(d.oc){OC=d.oc;thaotac();const x=$(`[data-oc=${OC}]`);x.focus({preventScroll:true});x.scrollIntoView({block:'nearest',inline:'center'})}
  else if(d.lt!==undefined){LT=d.lt;loi()}

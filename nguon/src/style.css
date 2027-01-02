@@ -164,3 +164,9 @@ html,body,a,button,label,input,summary,.nb,.num,.qq{touch-action:manipulation}bu
 .od2{white-space:normal;max-width:100%;overflow-wrap:anywhere}.od2 .hl{display:block}.oi,.af{overflow-wrap:anywhere}.sku.lg{display:grid;grid-template-columns:1fr auto;text-align:left;gap:2px 10px;padding-block:9px}.sku.lg i{grid-column:1/-1;width:auto;max-width:none}.sku.lg b{text-align:left;font-size:16px}
 .ma .mc{min-width:0}.ma .sku.lg b,.sku.lg b{white-space:normal!important;min-width:0}
 .sp .m.chua{background:#fbe3dc;color:#8b0012;font-weight:500;padding:8px 10px;font-size:15px}
+/* đang áp dụng, lên đầu trang */
+.hd.dau{margin-top:16px}.hd.dau h1{font-size:clamp(23px,6.4vw,36px);color:var(--red)}.mh h2{font-size:clamp(23px,6.4vw,36px);color:var(--red)}.dau+.now{margin-bottom:26px}.tiles.now{grid-template-columns:1fr 1fr}.now .ti{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;padding:9px 11px;align-content:space-between}.now .ti strong{grid-column:1/-1;margin:1px 0 4px}.now .ti b{grid-column:1;font-size:22px;white-space:nowrap}.now .ti>small:first-child{grid-column:1/-1;color:var(--red);font-weight:600}.now .ti small:last-child{align-self:end;text-align:right;padding-bottom:3px}
+@media(min-width:900px){.tiles.now{grid-template-columns:repeat(3,1fr)}}@media(max-width:359px){.now .ti{grid-template-columns:1fr}.now .ti small:last-child{text-align:left}}
+.toi{min-height:44px;color:var(--red);text-decoration:underline;text-underline-offset:3px;font-weight:500}#tts{scroll-margin-top:60px}
+.now .ti small{line-height:1.25}
+@media(max-width:359px){.now .ti{grid-template-columns:1fr}}
